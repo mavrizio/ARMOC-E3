@@ -1,0 +1,23 @@
+partdown 3
+part "Triangolo di livellamento" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param bearing_d = 22.08 mm in 21.9..22.4 mm "Sede cuscinetto 608"
+  let t1 = [29.7 mm, 29.7 mm]
+  let t2 = [-18 mm, 31.2 mm]
+  sketch side_view on yz(-25 mm) {
+    tri_shape = round(circle(r: 14.5 mm) + slot(from: [0, 0], to: t1, width: 16 mm) + slot(from: [0, 0], to: t2, width: 16 mm) + slot(from: t1, to: t2, width: 16 mm), 2 mm) - circle(d: 11 mm, center: [3 mm, 24 mm])
+  }
+  tri = extrude(side_view, 7 mm)
+  // Il cuscinetto sporge 0.8: solo il suo anello tocca il dado
+  elbow_seat = hole(tri.start, at: [0, 0], d: 18 mm, counterbore_d: bearing_d, counterbore_depth: 6.2 mm)
+  sketch boss_plan on yz(-24.5 mm) { bosses = circle(d: 9.4 mm, center: t1) + circle(d: 9.4 mm, center: t2) }
+  bosses = extrude(boss_plan, 2.5 mm, down: true)
+  pins = hole(tri.end, at: [t1, t2], d: 5.2 mm)
+  frame print_bed = place(tri.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_a = place(origin: [-32 mm, 29.7 mm, 29.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_b = place(origin: [-32 mm, -18 mm, 31.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

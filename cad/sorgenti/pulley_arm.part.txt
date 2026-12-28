@@ -1,0 +1,24 @@
+partdown 3
+part "Puleggia spalla 100 denti" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  param bearing_d = 22.08 mm in 21.9..22.4 mm "Sede cuscinetto 608"
+  // Dentatura GT2, 100 denti, per cinghia larga 10
+  sketch rim_plan on yz(-46 mm) { rim_shape = circle(r: 33.2 mm) }
+  body = extrude(rim_plan, 13 mm)
+  sketch gap_plan on yz(-44.8 mm) { gap_shape = circle(r: 36 mm) - (circle(d: 63.15 mm) - spin(circle(d: 1.3 mm, center: [31.5 mm, 0]), count: 100)) }
+  teeth = cut(gap_plan, from: -10.6 mm, depth: 10.6 mm)
+  // Bordo smussato: si stampa senza supporti sui denti
+  sketch lip_view on xz { lip_cut = polygon([[-44.7 mm, 31.93 mm], [-44.8 mm, 31.93 mm], [-45.7 mm, 32.83 mm], [-46.5 mm, 32.83 mm], [-46.5 mm, 36 mm], [-44.7 mm, 36 mm]]) }
+  lip_slope = cut(lip_view, axis: x)
+  // Cava a settore: con il perno della guancia limita la corsa della spalla
+  sketch slot_plan on body.start { slot_shape = mirror((circle(r: 27.6 mm) - circle(r: 14 mm)) & polygon([[0, 0], [-57.0634 mm, 18.5410 mm], [-59.7238 mm, -5.7507 mm], [-52.4772 mm, -29.0886 mm], [-36.5257 mm, -47.6012 mm], [-14.5153 mm, -58.2177 mm], [9.9029 mm, -59.1771 mm], [32.6783 mm, -50.3202 mm]]), across: y) }
+  stop_slot = cut(slot_plan, depth: 7 mm)
+  bearing_seat_cut = hole(body.start, at: [0, 0], d: 17 mm, counterbore_d: bearing_d, counterbore_depth: 7 mm)
+  screws = hole(body.start, at: [[-15.155 mm, -8.750 mm], [-16.445 mm, 5.985 mm], [-3.039 mm, 17.234 mm], [11.249 mm, 13.406 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 9 mm)
+  frame screw_seats = axis(screws, at: body.start)
+  frame print_bed = place(body.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

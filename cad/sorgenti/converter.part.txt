@@ -1,0 +1,29 @@
+partdown 3
+part "Convertitore 24 V - 5 V" {
+  use holder = part("floor.part")
+  // Modulo LM2596: basetta misurata col calibro, fori ricavati dalla foto
+  param board_l = 43.4 mm in 42..45 mm "Lunghezza basetta"
+  param board_w = 21.4 mm in 20..23 mm "Larghezza basetta"
+  color "#2f5fa8"
+  mass 11 g
+  bought
+  designation "Modulo step-down LM2596 regolabile, 43 x 21 mm, regolato a 5 V"
+  sketch plan on xy { pcb_shape = rect(board_l, board_w, center: [0.33 mm, 0.25 mm]) }
+  pcb = extrude(plan, 1.6 mm)
+  // I due fori stanno su angoli opposti: ingresso e lato uscita
+  screw_holes = hole(pcb.top, at: [[-holder.conv_x / 2, holder.conv_y / 2], [holder.conv_x / 2, -holder.conv_y / 2]], d: 3.1 mm)
+  sketch caps_plan on pcb.top { capacitors = circle(d: 8 mm, center: [-17 mm, -1.2 mm]) + circle(d: 8 mm, center: [17.6 mm, -1.2 mm]) }
+  capacitors = extrude(caps_plan, 10.5 mm)
+  color capacitors "#b8bcc2"
+  sketch coil_plan on pcb.top { coil_shape = rect(12 mm, 12 mm, center: [6.2 mm, -4.4 mm], corner: 1.5 mm) }
+  coil = extrude(coil_plan, 7 mm)
+  color coil "#33373d"
+  sketch chip_plan on pcb.top { chip_shape = rect(10 mm, 9 mm, center: [-6.6 mm, 4.2 mm]) }
+  chip = extrude(chip_plan, 4.5 mm)
+  color chip "#26292e"
+  sketch trimmer_plan on pcb.top { trimmer_shape = rect(9.5 mm, 4.8 mm, center: [7.2 mm, 6.6 mm]) }
+  trimmer = extrude(trimmer_plan, 10 mm)
+  color trimmer "#2563eb"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: pcb.top)
+}

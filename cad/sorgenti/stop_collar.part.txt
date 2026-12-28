@@ -1,0 +1,10 @@
+partdown 3
+part "Disco giallo del fungo" {
+  color "#f2c230"
+  mass 5 g
+  bought
+  designation "Disco giallo per fungo di emergenza, foro 16 mm"
+  sketch plan on xy { disc_shape = circle(d: 36 mm) - circle(d: 20.2 mm) }
+  disc = extrude(plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

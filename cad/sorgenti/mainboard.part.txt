@@ -1,0 +1,45 @@
+partdown 3
+part "Scheda Creality V1.1.5" {
+  use holder = part("floor.part")
+  // rough: contorno e fori dal disegno verificato; componenti solo indicativi
+  color "#2c6e4f"
+  mass 75 g
+  bought
+  designation "Creality V1.1.5 (gia disponibile)"
+  let long = holder.board_l
+  let wide = holder.board_w
+  let ex = holder.edge_x
+  let ey = holder.edge_y
+  let rx = holder.row_x
+  sketch pcb_plan on xy { pcb_shape = rect(long, wide, center: [-long / 2, wide / 2], corner: 1 mm) }
+  pcb = extrude(pcb_plan, 1.6 mm)
+  screw_holes = hole(pcb.top, at: [[-rx, ey], [-rx - 62.15 mm, ey], [-ex, ey + 34.98 mm], [-ex - 31.8 mm, ey + 37.63 mm], [-ex - 95.68 mm, ey + 64.47 mm]], d: 3.4 mm)
+  sketch sd_plan on pcb.top { sd_shape = rect(14 mm, 14 mm, center: [-93.7 mm, 10.5 mm]) }
+  sd = extrude(sd_plan, 2 mm)
+  sketch usb_plan on pcb.top { usb_shape = rect(9 mm, 8 mm, center: [-96.2 mm, 26 mm]) }
+  usb = extrude(usb_plan, 4 mm)
+  sketch sink_plan on pcb.top { sink_shape = repeat(rect(9 mm, 9 mm), at: row(from: [-10 mm, 18 mm], to: [-70 mm, 18 mm], count: 4)) }
+  sinks = extrude(sink_plan, 9 mm)
+  sketch chip_plan on pcb.top { chip_shape = rect(12 mm, 12 mm, center: [-56 mm, 36 mm]) }
+  chip = extrude(chip_plan, 1.6 mm)
+  sketch cap_plan on pcb.top { cap_shape = repeat(circle(d: 8 mm), at: [[-6 mm, 49 mm], [-40.5 mm, 11.5 mm], [-60 mm, 11.5 mm]]) }
+  caps = extrude(cap_plan, 12 mm)
+  sketch jst_plan on pcb.top { jst_shape = repeat(rect(12 mm, 6 mm), at: [[-10 mm, 3.6 mm], [-30.5 mm, 3.6 mm], [-44 mm, 3.6 mm], [-57.5 mm, 3.6 mm], [-71 mm, 3.6 mm]]) }
+  jst = extrude(jst_plan, 7 mm)
+  sketch small_plan on pcb.top { small_shape = repeat(rect(7 mm, 5.5 mm), at: row(from: [-50 mm, 66 mm], to: [-88 mm, 66 mm], count: 5)) }
+  small = extrude(small_plan, 7 mm)
+  sketch term_plan on pcb.top { term_shape = repeat(rect(10 mm, 9.5 mm), at: [[-5.5 mm, 65 mm], [-18 mm, 65 mm], [-29.5 mm, 65 mm], [-40.5 mm, 65 mm]]) }
+  terms = extrude(term_plan, 11 mm)
+  sketch exp_plan on pcb.top { exp_shape = rect(8.5 mm, 20 mm, center: [-96 mm, 50 mm]) }
+  exp = extrude(exp_plan, 9 mm)
+  color usb + sd "#c9ccd0"
+  color sinks "#9aa3aa"
+  color chip "#2a2c2f"
+  color caps "#33373d"
+  color jst "#efece2"
+  color small "#efece2"
+  color terms "#3f8f5a"
+  color exp "#2a2c2f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: pcb.top)
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Puleggia motore 20 denti" {
+  material "6061-T6"
+  color "#c9ccd0"
+  bought
+  designation "Puleggia GT2 20 denti, foro 5 mm, cinghia 6 mm (dalla Ender, se sfilabile)"
+  sketch half on xz { half_shape = polygon([[2.5 mm, 0 mm], [8 mm, 0 mm], [8 mm, 7 mm], [8.01 mm, 7 mm], [8.01 mm, 8 mm], [6.11 mm, 8 mm], [6.11 mm, 15 mm], [8 mm, 15 mm], [8 mm, 16 mm], [2.5 mm, 16 mm]]) }
+  body = revolve(half, axis: y)
+  sketch gap_plan on xy(15 mm) { gaps = spin(circle(d: 1.3 mm, center: [6.05 mm, 0]), count: 20) }
+  gaps = cut(gap_plan, depth: 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

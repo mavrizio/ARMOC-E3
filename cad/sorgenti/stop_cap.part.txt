@@ -1,0 +1,11 @@
+partdown 3
+part "Testa rossa del fungo" {
+  color "#d3302f"
+  mass 6 g
+  bought
+  designation ""
+  sketch cap_half on xz { cap_shape = path([0, 9 mm], line([15 mm, 9 mm]), line([15 mm, 14 mm]), arc([0, 19 mm], radius: 25 mm, way: ccw)) }
+  cap = revolve(cap_half, axis: y)
+  cap_soft = fillet(edges(cap, circular, convex), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

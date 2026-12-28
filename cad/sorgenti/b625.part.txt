@@ -1,0 +1,13 @@
+partdown 3
+part "Cuscinetto 625" {
+  color "#c9ccd0"
+  mass 5 g
+  bought
+  designation "Cuscinetto 625-2RS, 5 x 16 x 5 mm"
+  sketch plan on xy { ring_shape = circle(d: 16 mm) - circle(d: 5 mm) }
+  body = extrude(plan, 5 mm)
+  sketch seal_plan on body.top { seal = circle(r: 6.62 mm) - circle(r: 4.04 mm) }
+  seal_top = cut(seal_plan, depth: 0.4 mm)
+  color seal_top.floor "#33373d"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

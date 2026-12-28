@@ -1,0 +1,16 @@
+partdown 3
+part "Traversa posteriore" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // why: senza, l'asse della puleggia motrice si inclina di circa 1,3 gradi in uno scossone da 3 g
+  sketch plan on xz(-73 mm) { panel_shape = rect(93.8 mm, 98 mm, center: [0, 66 mm], corner: 2 mm) - rect(62 mm, 28 mm, center: [0, 41 mm], corner: 6 mm) - rect(62 mm, 28 mm, center: [0, 87 mm], corner: 6 mm) }
+  panel = extrude(plan, 6 mm)
+  sketch boss_plan on xz(-73 mm) { bosses = rect(11 mm, 12 mm, center: [41.4 mm, 24 mm]) + rect(11 mm, 12 mm, center: [41.4 mm, 50 mm]) + rect(11 mm, 11 mm, center: [41.4 mm, 109 mm]) + rect(11 mm, 12 mm, center: [-41.4 mm, 24 mm]) + rect(11 mm, 12 mm, center: [-41.4 mm, 50 mm]) + rect(11 mm, 11 mm, center: [-41.4 mm, 109 mm]) }
+  bosses = extrude(boss_plan, 10 mm)
+  right_inserts = hole(bosses.right, at: [[68 mm, 24 mm], [68 mm, 50 mm], [68 mm, 109 mm]], d: 4 mm, depth: 9 mm)
+  left_inserts = hole(bosses.left, at: [[-68 mm, 24 mm], [-68 mm, 50 mm], [-68 mm, 109 mm]], d: 4 mm, depth: 9 mm)
+  frame print_bed = place(panel.start, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

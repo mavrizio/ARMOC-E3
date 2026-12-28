@@ -1,0 +1,50 @@
+partdown 3
+part "Guancia" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 5, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+  // why: battute meccaniche dell'arto, in gradi dalla verticale in basso
+  let peg_half = 18 deg
+  let sy = -12 mm
+  let sz = 82 mm
+  let iy = 47.6 mm
+  sketch side_view on yz(47 mm) { outline_shape = polygon([[-46 mm, 0], [58 mm, 0], [75 mm, 12 mm], [75 mm, 116 mm], [66 mm, 121 mm], [36 mm, 121 mm], [10 mm, 122 mm], [-24 mm, 104 mm], [-33 mm, 84 mm]], corner: 9 mm) + circle(r: 28 mm, center: [iy, sz]) }
+  plate = extrude(side_view, 8 mm)
+  // Perno a settore: ferma il braccio contro la cava della puleggia
+  sketch peg_plan on plate.start {
+    peg_ring = circle(r: 27 mm, center: [-sy, sz]) - circle(r: 17 mm, center: [-sy, sz])
+    peg_wedge = polygon([[-sy, sz], [-sy - 40 mm * tan(peg_half), sz - 40 mm], [-sy + 40 mm * tan(peg_half), sz - 40 mm]])
+    peg_shape = peg_ring & peg_wedge
+  }
+  peg = extrude(peg_plan, 7 mm)
+  // Colonnina del livellamento
+  level_hole = hole(plate.end, at: [17.7 mm, 111.7 mm], d: 5.3 mm, countersink_d: 10.4 mm)
+  // Alleggerimento
+  sketch window_plan on plate.end { window = polygon([[-28 mm, 20 mm], [6 mm, 20 mm], [6 mm, 44 mm], [-4 mm, 54 mm], [-24 mm, 54 mm]], corner: 5 mm) }
+  window = cut(window_plan)
+  // Bullone della spalla
+  shoulder_hole = hole(plate.end, at: [sy, sz], d: 8.2 mm)
+  // Riduttore fuori: la testa della puleggia motrice passa nel foro
+  gear_bore = hole(plate.end, at: [iy, sz], d: 36.6 mm)
+  gear_screws = hole(plate.start, at: [[-52.79 mm, 103.30 mm], [-42.41 mm, 60.70 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 3 mm)
+  // Passaggio dei cavi del motore
+  sketch cable_plan on plate.end { cable_window = rect(26 mm, 22 mm, center: [35 mm, 33 mm], corner: 6 mm) }
+  cable_window = cut(cable_plan)
+  // Asola del rullo tendicinghia
+  sketch roller_plan on plate.end { roller_slot = slot(from: [30.85 mm, 104.3 mm], to: [33.85 mm, 110.6 mm], width: 5.3 mm) }
+  roller_slot = cut(roller_plan)
+  deck_screws = hole(plate.end, at: [[-34 mm, 6 mm], [-10 mm, 6 mm], [24 mm, 6 mm], [52 mm, 6 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // Traversa posteriore: tiene dritte le guance sotto il peso dei motori
+  brace_screws = hole(plate.end, at: [[68 mm, 24 mm], [68 mm, 50 mm], [68 mm, 109 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  frame print_bed = place(plate.end, at: [0, 0])
+  frame mirror_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [55 mm, sy, sz], z: [1, 0, 0], x: [0, 1, 0])
+  frame roller_seat = place(origin: [47 mm, 32.25 mm, 107.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame level_seat = place(origin: [47 mm, 17.7 mm, 111.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame level_screw = place(origin: [55 mm, 17.7 mm, 111.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame brace_screw_seats = axis(brace_screws, at: plate.end)
+  frame gear_screw_seats = axis(gear_screws, at: plate.start)
+  frame deck_screw_seats = axis(deck_screws, at: plate.end)
+}

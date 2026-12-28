@@ -1,0 +1,13 @@
+partdown 3
+part "Cuscinetto 608" {
+  color "#c9ccd0"
+  mass 12 g
+  bought
+  designation "Cuscinetto 608-2RS, 8 x 22 x 7 mm"
+  sketch plan on xy { ring_shape = circle(d: 22 mm) - circle(d: 8 mm) }
+  body = extrude(plan, 7 mm)
+  sketch seal_plan on body.top { seal = circle(r: 9.25 mm) - circle(r: 5.96 mm) }
+  seal_top = cut(seal_plan, depth: 0.4 mm)
+  color seal_top.floor "#33373d"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

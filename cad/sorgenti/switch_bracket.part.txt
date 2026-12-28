@@ -1,0 +1,21 @@
+partdown 3
+part "Staffa finecorsa gomito" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  sketch foot_plan on xy(12 mm) { foot_shape = rect(9.6 mm, 24 mm, center: [41.4 mm, -22 mm], corner: 1 mm) }
+  foot = extrude(foot_plan, 4 mm)
+  sketch wall_view on yz(36.6 mm) { wall_shape = polygon([[-33 mm, 12 mm], [-10 mm, 12 mm], [-12 mm, 20 mm], [-28 mm, 34 mm], [-46 mm, 44 mm], [-54 mm, 38 mm], [-49 mm, 28 mm]], corner: [0 mm, 0 mm, 3 mm, 3 mm, 3 mm, 3 mm, 3 mm]) }
+  wall = extrude(wall_view, 4 mm)
+  // Appoggi e asole: si regola il punto di scatto
+  sketch pad_view on yz(37 mm) { pads = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 7 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 7 mm) }
+  pads = extrude(pad_view, 3.4 mm, down: true)
+  sketch slot_view on yz(41 mm) { slots = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 2.8 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 2.8 mm) }
+  slots = cut(slot_view, depth: 9 mm)
+  screws = hole(foot.top, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 3.4 mm)
+  frame print_bed = place(foot.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: foot.top)
+  frame switch_mount = place(origin: [33.6 mm, -40.400 mm, 32.811 mm], z: [-1, 0, 0], x: [0, -0.866, 0.5])
+}

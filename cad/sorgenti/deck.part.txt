@@ -1,0 +1,47 @@
+partdown 3
+part "Piatto girevole" {
+  material "PETG"
+  color "#4b5563"
+  made by print(walls: 6, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // why: 40 mm entra nei cuscinetti 6808; i cavi passano nel foro centrale
+  param tube_d = 39.95 mm in 39.6..40.1 mm "Tubo nei cuscinetti"
+  param cable_d = 24 mm in 16..26 mm "Passaggio cavi"
+  sketch plan on xy {
+    nose = circle(r: 60 mm)
+    tail = rect(94 mm, 80 mm, center: [0, 20 mm], corner: 6 mm)
+    sides = rect(94 mm, 200 mm)
+    deck_shape = (nose + tail) & sides
+  }
+  deck = extrude(plan, 12 mm)
+  sketch collar_plan on deck.start { collar_shape = circle(d: 45 mm) }
+  collar = extrude(collar_plan, 6.5 mm)
+  sketch tube_plan on collar.end { tube_shape = circle(d: tube_d) }
+  tube_body = extrude(tube_plan, 31.4 mm)
+  tube_lead = chamfer(edges(tube_body.end, tube_body.sides), 0.6 mm)
+  // Dente che incontra il fermo della base
+  sketch lug_plan on deck.start { lug_shape = (circle(r: 58 mm) - circle(r: 49 mm)) & rect(16 mm, 20 mm, center: [0, 52 mm]) }
+  turn_lug = extrude(lug_plan, 5 mm)
+  cable_way = hole(deck.end, at: [0, 0], d: cable_d)
+  // Ganci delle molle di bilanciamento
+  eye_holes = hole(deck.end, at: [[-0.5 mm, -17 mm], [16 mm, -4 mm]], d: 5.6 mm, depth: 10 mm)
+  bracket_inserts = hole(deck.end, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 4 mm, depth: 5 mm)
+  // Quattro viti stringono la puleggia e i cuscinetti
+  pulley_inserts = hole(tube_body.end, at: ring(center: [0, 0], d: 31.8 mm, count: 4, start: 45 deg), d: 4 mm, depth: 8 mm)
+  // Guance
+  right_inserts = hole(deck.right, at: [[-34 mm, 6 mm], [-10 mm, 6 mm], [24 mm, 6 mm], [52 mm, 6 mm]], d: 4 mm, depth: 9 mm)
+  left_inserts = hole(deck.left, at: [[34 mm, 6 mm], [10 mm, 6 mm], [-24 mm, 6 mm], [-52 mm, 6 mm]], d: 4 mm, depth: 9 mm)
+  // Montante centrale, avvitato da sotto
+  post_screws = hole(deck.start, at: [[0, -37 mm], [0, -46 mm], [0, -55 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 4 mm)
+  frame print_bed = place(deck.end, at: [0, 0])
+  frame mirror_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pulley_seat = place(origin: [0, 0, -38.05 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, -12 mm, 82 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler = place(origin: [0, 47.6 mm, 82 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame level_pin = place(origin: [-32 mm, 17.7 mm, 111.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame eye_a = place(origin: [-0.5 mm, -17 mm, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye_b = place(origin: [16 mm, -4 mm, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame roller_axis = place(origin: [0, 32.25 mm, 107.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame post_screw_seats = axis(post_screws, at: deck.start)
+}

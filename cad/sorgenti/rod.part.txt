@@ -1,0 +1,25 @@
+partdown 3
+part "Asta di livellamento" {
+  material "PETG"
+  color "#4b5563"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 150 mm in 120..160 mm "Lunghezza tra gli assi"
+  param depth = 10 mm in 8..14 mm "Altezza asta"
+  param bearing_d = 16.08 mm in 15.9..16.4 mm "Sedi cuscinetti 625"
+  // Sezione costante con due occhi per i cuscinetti
+  sketch side_view on yz {
+    bar = rect(depth, length, center: [0, length / 2])
+    eye_a = circle(r: 10.5 mm)
+    eye_b = circle(r: 10.5 mm, center: [0, length])
+    rod_shape = round(bar + eye_a + eye_b, 3 mm)
+  }
+  rod = extrude(side_view, 6 mm)
+  seats = hole(rod.start, at: [[0, 0], [0, length]], d: 13 mm, counterbore_d: bearing_d, counterbore_depth: 5 mm)
+  frame print_bed = place(rod.end, at: [0, 0])
+  // Asse dei due perni, sul lato del cuscinetto
+  frame low = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame high = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+  frame low_other = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame high_other = place(origin: [0, 0, length], z: [-1, 0, 0], x: [0, 1, 0])
+}

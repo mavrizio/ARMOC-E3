@@ -1,0 +1,22 @@
+partdown 3
+part "Dito" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 6, infill: 60, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param phase = 0 deg in 0..18 deg "Fase dei denti"
+  // why: la lama flette e fa da molla, cosi il servo non resta in stallo
+  param leaf = 4 mm in 3..6 mm "Spessore lama"
+  sketch plan on xy { gear_shape = gear(26, module: 1.5 mm, backlash: 0.2 mm, turn: phase, pressure_angle: 28 deg) }
+  hub = extrude(plan, 8 mm)
+  sketch leaf_plan on xy { leaf_shape = stroke([[4 mm, -8 mm], [8 mm, -30 mm], [-14.5 mm, -50 mm]], width: leaf) }
+  blade = extrude(leaf_plan, 8 mm)
+  // why: faccia inclinata di 15 gradi, cosi le punte sono parallele su un oggetto da 30 mm e non lo spingono in basso
+  // Punta larga, dove si incolla la gomma
+  sketch pad_plan on xy { pad_shape = polygon([[-13.2 mm, -32 mm], [-9 mm, -33.5 mm], [-11.5 mm, -52 mm], [-18.5 mm, -52 mm]], corner: 0.8 mm) }
+  pad = extrude(pad_plan, 14 mm)
+  pivot = hole(hub.top, at: [0, 0], d: 5.3 mm)
+  color pad.side(edge[3]) "#33373d"
+  frame print_bed = place(hub.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

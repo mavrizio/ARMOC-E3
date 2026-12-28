@@ -1,0 +1,27 @@
+partdown 3
+part "Sensore ADXL345" {
+  // why: lunghezza, larghezza e interasse misurati dall'utente
+  param pitch = 15 mm in 14..16.5 mm "Interasse fori"
+  param pcb_l = 20 mm in 19..22 mm "Lunghezza"
+  param pcb_w = 16 mm in 15..17 mm "Larghezza"
+  // rough: distanza dei fori dal bordo letta dalla foto; altezze dei componenti stimate
+  param edge = 2.6 mm in 2..3.5 mm "Fori dal bordo"
+  color "#1d4ed8"
+  mass 2 g
+  bought
+  designation "Modulo ADXL345, 20 x 16 mm (il primo gia disponibile)"
+  sketch plan on xy { pcb_shape = rect(pcb_l, pcb_w, center: [0, pcb_w / 2 - edge], corner: 0.3 mm) }
+  pcb = extrude(plan, 1.6 mm)
+  screw_holes = hole(pcb.top, at: [[-pitch / 2, 0], [pitch / 2, 0]], d: 3.2 mm)
+  // Componenti sotto: il sensore si monta capovolto, con i pin in alto
+  sketch chip_plan on xy(0.1 mm) { chip = rect(5 mm, 3 mm, center: [0, 5 mm]) + rect(4 mm, 2.4 mm, center: [0, 1.2 mm]) }
+  chips = extrude(chip_plan, 1.6 mm, down: true)
+  sketch header_plan on xy(1.5 mm) { header = rect(20.3 mm, 2.5 mm, center: [0, 11.9 mm]) }
+  header = extrude(header_plan, 2.6 mm)
+  sketch pin_plan on xy(-1.2 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-8.89 mm, 11.9 mm], to: [8.89 mm, 11.9 mm], count: 8)) }
+  pins = extrude(pin_plan, 11.3 mm)
+  color pins "#d8c27a"
+  color header + chips "#26282b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: pcb.top)
+}

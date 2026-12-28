@@ -1,0 +1,10 @@
+partdown 3
+part "Rullo tendicinghia" {
+  color "#c9ccd0"
+  mass 9 g
+  bought
+  designation "2 cuscinetti flangiati F695-2RS affiancati, 5 x 13 x 4 mm, con rondelle"
+  sketch half on xz { half_shape = polygon([[2.5 mm, 0], [3.8 mm, 0], [3.8 mm, 2 mm], [6.5 mm, 2 mm], [6.5 mm, 13 mm], [2.5 mm, 13 mm]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Vite ad occhiello M4" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Vite ad occhiello M4 x 10, occhio 6 mm, con inserto M4"
+  sketch shank_plan on xy(-9 mm) { shank_shape = circle(d: 3.95 mm) }
+  shank = extrude(shank_plan, 13 mm)
+  eye_ring = tube(along: spline([[0, 4.5 mm, 9 mm], [0, 0, 4.5 mm], [0, -4.5 mm, 9 mm], [0, 0, 13.5 mm], [0, 4.5 mm, 9 mm]]), d: 2.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

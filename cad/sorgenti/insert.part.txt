@@ -1,0 +1,13 @@
+partdown 3
+part "Inserto M3 a caldo" {
+  param length = 5 mm in 3..6 mm "Lunghezza"
+  // Distanza tra la testa della vite e l'inserto
+  param drop = 4 mm in 0..20 mm "Distanza dalla testa della vite"
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Inserto filettato a caldo M3 x {length:mm}, foro 4 mm"
+  sketch plan on xy { ring_shape = circle(d: 4 mm) - circle(d: 3 mm) }
+  ring_body = extrude(plan, length, down: true)
+  frame seat = place(origin: [0, 0, drop], z: [0, 0, 1], x: [1, 0, 0])
+}

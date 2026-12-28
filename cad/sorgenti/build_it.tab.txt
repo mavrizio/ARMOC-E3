@@ -1,0 +1,1712 @@
+{
+ "title": "Build it",
+ "about": "Stampa, montaggio e cablaggio",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "86 mm <= bezel.hole_w <= 90 mm",
+  "63 mm <= bezel.hole_h <= 67 mm",
+  "3 mm <= bezel.hole_top <= 6 mm",
+  "7 mm <= bezel.lcd_front <= 14 mm",
+  "18 mm <= bezel.shaft_h <= 26 mm",
+  "5.6 mm <= knob.bore_d <= 6.6 mm",
+  "15 mm <= base.xt_w <= 20 mm",
+  "8 mm <= base.xt_h <= 14 mm",
+  "47 mm <= gripper.tab_pitch <= 52 mm",
+  "8 mm <= gripper.tab_gap <= 11 mm",
+  "14 mm <= switch.pitch <= 17 mm",
+  "20 mm <= floor.conv_x <= 40 mm",
+  "10 mm <= floor.conv_y <= 30 mm",
+  "30 mm <= gearbox.body_h <= 45 mm",
+  "18 mm <= gearbox.key_w <= 22 mm",
+  "3 mm <= gearbox.key_h <= 8 mm",
+  "14.5 mm <= adxl.pitch <= 15.5 mm",
+  "2 mm <= adxl.edge <= 3.5 mm",
+  "21.5 mm <= esp32.pcb_l <= 23.5 mm",
+  "17.5 mm <= esp32.pcb_w <= 18.4 mm",
+  "1 mm <= esp32.pcb_t <= 1.6 mm"
+ ],
+ "buy": [
+  {
+   "name": "Filamento {material} grigio ardesia",
+   "parts": [
+    "base.part",
+    "deck.part",
+    "floor.part",
+    "wrist.part",
+    "rod.part",
+    "rod_drive.part"
+   ],
+   "note": "Circa {parts.mass as mass}, più il 10% di scorta, per: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} crema",
+   "parts": [
+    "cheek.part",
+    "post.part",
+    "lower_arm.part",
+    "forearm.part",
+    "finger.part",
+    "knob.part",
+    "pinion.part"
+   ],
+   "note": "Circa {parts.mass as mass}, più il 10%, per: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} arancio",
+   "parts": [
+    "bezel.part",
+    "gripper.part",
+    "motor_plate.part",
+    "turn_pulley.part",
+    "pulley_arm.part",
+    "pulley_crank.part",
+    "leg.part",
+    "triangle.part",
+    "turn_stop.part",
+    "switch_bracket.part",
+    "pulley_drive.part",
+    "brace.part",
+    "esp_clip.part"
+   ],
+   "note": "Circa {parts.mass as mass}, più il 10%, per: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Condensatore elettrolitico 1000 µF, 10 V",
+   "note": "All'uscita del convertitore, per gli spunti del servo",
+   "count": 1
+  },
+  {
+   "name": "Viti M4 × 12 a testa bombata",
+   "note": "Per le alette del servo",
+   "count": 4
+  },
+  {
+   "name": "Dadi M4 autobloccanti",
+   "count": 4
+  },
+  {
+   "name": "Dadi M2.5",
+   "note": "Per le due viti del connettore XT60",
+   "count": 2
+  },
+  {
+   "name": "Rondelle di spessore 8 × 12 × 1 mm",
+   "note": "Se non vuoi tagliare dal tubetto i due distanziali da 1 mm",
+   "count": 2
+  },
+  {
+   "name": "Cavo motore a 4 fili, circa 1 m",
+   "note": "Uno per motore. Vanno bene quelli della Ender, se arrivano.",
+   "count": 3
+  },
+  {
+   "name": "Prolunga per servo a 3 fili, circa 1 m",
+   "count": 1
+  },
+  {
+   "name": "Cavo rosso e nero 1 mm² (18 AWG)",
+   "note": "1,5 m per colore"
+  },
+  {
+   "name": "Capicorda a puntale 1 mm²",
+   "count": 10
+  },
+  {
+   "name": "Guaina termorestringente e fascette da 2,5 mm"
+  },
+  {
+   "name": "Gomma adesiva da 1–2 mm",
+   "note": "Due strisce per le punte delle dita"
+  },
+  {
+   "name": "Molla di trazione spalla, 0,5 N/mm",
+   "note": "Lunga 30 mm a riposo tra i ganci, allungabile almeno fino a 70 mm, diametro 8 mm circa",
+   "count": 1
+  },
+  {
+   "name": "Molla di trazione gomito, 0,6 N/mm",
+   "note": "Lunga 45 mm a riposo tra i ganci, allungabile almeno fino a 90 mm, diametro 8 mm circa",
+   "count": 1
+  },
+  {
+   "name": "Inserti M4 a caldo, foro 5,6 mm",
+   "note": "Per le viti ad occhiello",
+   "count": 2
+  },
+  {
+   "name": "Biadesivo strutturale",
+   "note": "Per la zavorra"
+  },
+  {
+   "name": "Cuscinetti 6706, 30 × 37 × 4 mm",
+   "note": "Due per riduttore, se non li hai già",
+   "count": 4
+  },
+  {
+   "name": "Viti M3 × 12 a testa cilindrica",
+   "note": "Due per riduttore: dalla corona al motore",
+   "count": 4
+  },
+  {
+   "name": "Inserti M3 per i riduttori, 6 mm, diametro 5 mm",
+   "note": "Due nella corona e uno nella chiave, per riduttore",
+   "count": 6
+  },
+  {
+   "name": "Cavo multipolare a 6 fili sottili, flessibile, circa 1 m",
+   "note": "Per il sensore del polso, meglio se schermato",
+   "count": 1
+  },
+  {
+   "name": "Cavetti Dupont femmina, 20 cm",
+   "note": "Per il sensore della base",
+   "count": 10
+  },
+  {
+   "name": "Diodo Schottky 1N5819",
+   "note": "Tra il convertitore e i 5 V dell'ESP32",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera",
+  "Due chiavi da 13 mm e una da 8 mm",
+  "Saldatore con punta per inserti",
+  "Calibro",
+  "Tester (multimetro)",
+  "Seghetto per metallo e lima",
+  "Morsa",
+  "Spelafili e pinza crimpatrice"
+ ],
+ "before": [
+  {
+   "title": "Misura display, servo e connettori",
+   "note": "Prima di stampare confronta col calibro:\nfori display {bezel.hole_w as length} × {bezel.hole_h as length}; dal circuito alla faccia dell'LCD, poco meno di {bezel.lcd_front as length}.\nServo: fori delle alette {gripper.tab_pitch as length} × {gripper.tab_gap as length}, corpo {gripper.servo_l as length} × {gripper.servo_w as length}.\nForo XT60: {base.xt_w as length} × {base.xt_h as length}.\nCorreggi le misure diverse nella scheda Editor.\nFinecorsa: punta della leva a {switch.tip as length} dai fori. Convertitore: fori {floor.conv_x as length} × {floor.conv_y as length}.\nESP32-C3 SuperMini: circuito {esp32.pcb_l as length} × {esp32.pcb_w as length}, spesso {esp32.pcb_t as length}. ADXL345: fori dal bordo {adxl.edge as length}."
+  },
+  {
+   "title": "Prova la chiave del riduttore",
+   "note": "Misura la chiave dell'uscita: {gearbox.key_w as length} di lato, alta {gearbox.key_h as length}. Misura il corpo con spacer e cap: {gearbox.body_h as length}.\nStampa una puleggia motrice: la chiave deve entrare a mano, senza gioco. Se balla, stringi la sede nella scheda Editor."
+  },
+  {
+   "title": "Controlla il contatto del fungo",
+   "note": "Deve essere NC e adatto ad almeno 5 A a 24 V in continua (DC). Il valore in alternata non basta."
+  },
+  {
+   "title": "Stampa prima un pezzo di prova",
+   "note": "Stampa un'asta di livellamento e prova un cuscinetto 625 nella sua sede: deve entrare a pressione con la morsa, senza crepe.\nSe è lento o forza troppo, correggi le sedi in tutti i pezzi, poi stampa il resto."
+  },
+  {
+   "title": "Scegli la stampante",
+   "note": "Tutto entra nel piatto da 180 mm della A1 mini. Braccio e avambraccio ci stanno solo in diagonale.\nBase e fondo lasciano 2–5 mm per lato: meglio la Kobra X, che dà spazio al brim."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "shaft.part"
+   ],
+   "inputs": [
+    "method = buy"
+   ],
+   "steps": [
+    {
+     "title": "Taglia i due alberi",
+     "note": "Barra da 8 mm, lunghi {shaft.length as length}. Togli la bava con la lima: devono entrare a mano nella puleggia e nel cuscinetto 608."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sleeve.part"
+   ],
+   "inputs": [
+    "method = buy"
+   ],
+   "steps": [
+    {
+     "title": "Taglia i distanziali",
+     "note": "Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10, 5 e 1,5 mm.\nLe facce devono essere parallele: spianale sulla lima e controlla col calibro."
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "main_belts",
+  "turn_belt",
+  "fuse",
+  "stop"
+ ],
+ "steps": [
+  {
+   "title": "Inserti nella base",
+   "note": "Saldatore a circa 240 °C per il PETG. Spingi dritto e fermati a filo.\nOtto nelle colonne, quattro nelle staffe del motore, sei nella faccia inclinata, due sopra per il fermo.",
+   "moves": [
+    {
+     "add": "leg_i",
+     "on": "base",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "plate_i",
+     "on": "base",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "panel_i",
+     "on": "base",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "stop_t_i",
+     "on": "base",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Inserti nella torretta",
+   "note": "Otto nei fianchi del piatto, quattro in fondo al tubo, due sopra per la staffa, tre sotto il montante.\nSopra il piatto, vicino al foro, anche i due inserti M4 per gli occhielli.\nTre per lato nella traversa posteriore.",
+   "moves": [
+    {
+     "add": "cheek_r_i",
+     "on": "deck",
+     "from": "+x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "cheek_l_i",
+     "on": "deck",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "turn_i",
+     "on": "deck",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "post_i",
+     "on": "post",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "bracket_i",
+     "on": "deck",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "brace_r_i",
+     "on": "brace",
+     "from": "+x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "brace_l_i",
+     "on": "brace",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Inserti in braccio, pinza e pannelli",
+   "note": "Tre M5: manovella, coda dell'avambraccio, codino del braccio.\nQuattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, undici nel fondo, due nella mensola del polso.",
+   "moves": [
+    {
+     "add": "arm_i",
+     "on": "lower_arm",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "crank_insert",
+     "on": "pulley_crank",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "tool_i",
+     "on": "gripper",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "display_i",
+     "on": "bezel",
+     "from": [
+      0,
+      0.8793,
+      -0.4763
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "board_i",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "tail_insert",
+     "on": "forearm",
+     "from": "+x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "spring_insert",
+     "on": "lower_arm",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "conv_i",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "sense_a_i",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "clip_i",
+     "on": "floor",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "sense_b_i",
+     "on": "wrist",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Cuscinetti di base e torretta",
+   "note": "Spingi sull'anello esterno, con una bussola o un tubo della stessa misura.\nI due grandi 6808 vanno nella base, uno da sopra e uno da sotto.",
+   "moves": [
+    {
+     "add": "ring_bearings[0]",
+     "on": "base",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "ring_bearings[1]",
+     "on": "base",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[0]",
+     "on": "post",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[1]",
+     "on": "post",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Cuscinetti di puleggia, braccio e triangolo",
+   "note": "Tra i due 608 della puleggia con manovella, e tra i due del gomito, metti prima il distanziale da 6 mm.\nNel triangolo il cuscinetto sporge di 0,8 mm: è giusto così.",
+   "moves": [
+    {
+     "add": "bearings[4]",
+     "on": "pulley_crank",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "spacer_3",
+     "on": "pulley_crank",
+     "from": "+x"
+    },
+    {
+     "add": "bearings[5]",
+     "on": "pulley_crank",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[2]",
+     "on": "pulley_arm",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[3]",
+     "on": "lower_arm",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[7]",
+     "on": "lower_arm",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "spacer_5",
+     "on": "lower_arm",
+     "from": "-x"
+    },
+    {
+     "add": "bearings[6]",
+     "on": "lower_arm",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearings[8]",
+     "on": "triangle",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Cuscinetti di aste e avambraccio",
+   "note": "Otto 625: due per asta e due nella punta dell'avambraccio, con in mezzo il distanziale da 10 mm.",
+   "moves": [
+    {
+     "add": [
+      "small_bearings[0]",
+      "small_bearings[1]"
+     ],
+     "on": "rod_drive",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "small_bearings[2]",
+      "small_bearings[3]"
+     ],
+     "on": "rod_a",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "small_bearings[4]",
+      "small_bearings[5]"
+     ],
+     "on": "rod_b",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "small_bearings[6]",
+     "on": "forearm",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "wrist_spacer",
+     "on": "forearm",
+     "from": "-x"
+    },
+    {
+     "add": "small_bearings[7]",
+     "on": "forearm",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Montante e finecorsa sul piatto",
+   "note": "Tre viti M3 × 16 da sotto: dopo, la base le copre.\nFinecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M2.5 × 12 e dadi, a metà asola.\nAvvita i due occhielli M4.",
+   "moves": [
+    {
+     "add": "post",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "post_s",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "switches[1]",
+     "on": "post",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "switch_s[2]",
+      "switch_s[3]"
+     ],
+     "on": "switches[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "switch_n[0]",
+      "switch_n[1]"
+     ],
+     "on": "post",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "switches[2]",
+     "on": "bracket",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "switch_s[4]",
+      "switch_s[5]"
+     ],
+     "on": "switches[2]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "switch_n[2]",
+      "switch_n[3]"
+     ],
+     "on": "bracket",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "bracket",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "bracket_s",
+     "on": "bracket",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "eyes",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Fermo e finecorsa sulla base",
+   "note": "Finecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.\nFermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.",
+   "moves": [
+    {
+     "add": "turn_stop",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "stop_t_s",
+     "on": "turn_stop",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "switches[0]",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "switch_s[0]",
+      "switch_s[1]"
+     ],
+     "on": "switches[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Infila il piatto nella base",
+   "note": "Il tubo scende nei due cuscinetti. Il dente sotto il piatto va lontano dal fermo, che è sul retro.\nDa sotto, puleggia da 120 denti con quattro viti svasate M3 × 16, a croce.\nDeve girare libero e senza gioco.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "turn_pulley",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": "turn_s",
+     "on": "turn_pulley",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "turn_belt",
+     "on": "turn_pulley",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Motore di rotazione sulla sua piastra",
+   "note": "Al banco: motore sotto la piastra, quattro viti M3 × 8 da sopra, ben strette.\nPuleggia da 20 denti sull'albero, grano sul lato piatto.",
+   "moves": [
+    {
+     "add": "motors[2]",
+     "on": "motor_plate",
+     "from": "-z"
+    },
+    {
+     "add": "turn_motor_s",
+     "on": "motor_plate",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "motor_pulley",
+     "on": "motors[2]",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Piastra del motore e cinghia",
+   "note": "Alza la piastra col motore da sotto e passa la cinghia sulla puleggia.\nQuattro viti M3 × 10 ai lati del motore, ancora lente. Spingi la piastra lontano dal centro per tendere, poi stringi.\nLa cinghia deve flettere di circa 2 mm.",
+   "moves": [
+    {
+     "add": "motor_plate",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "plate_s",
+     "on": "motor_plate",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connettori e ventola sul retro",
+   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.\nVentola dall'interno, con l'aria che soffia fuori. Viti M3 × 16 da fuori, dadi dentro.",
+   "moves": [
+    {
+     "add": "xt60",
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": "fuse",
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": "fan",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "fan_s",
+     "on": "base",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "fan_n",
+     "on": "fan",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Riduttori e motori fuori dalle guance",
+   "note": "Prima monta motore, ingranaggi, corona e cap come spiega l'autore, senza le due viti del cap.\nPoggia il cap sulla guancia: due viti M3 × 16 dall'interno attraversano guancia e cap e prendono gli inserti della corona.\nInserto M3 nel foro da 4,6 della chiave. Cavi verso il basso, dentro dalla finestra.",
+   "moves": [
+    {
+     "add": "motors[0]",
+     "on": "gearboxes[0]",
+     "from": "+x"
+    },
+    {
+     "add": "gearboxes[0]",
+     "on": "cheek_r",
+     "from": "+x"
+    },
+    {
+     "add": "gear_r_s",
+     "on": "cheek_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "motors[1]",
+     "on": "gearboxes[1]",
+     "from": "-x"
+    },
+    {
+     "add": "gearboxes[1]",
+     "on": "cheek_l",
+     "from": "-x"
+    },
+    {
+     "add": "gear_l_s",
+     "on": "cheek_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Puleggia della spalla sul braccio",
+   "note": "Prima il distanziale da 42 mm nel mozzo del braccio.\nPoi quattro viti M3 × 10 nei fori incassati: i fori non sono simmetrici, quindi entra in un solo verso.\nNel codino in basso la vite M5 × 14, con sotto la testa l'occhiello della molla della spalla.",
+   "moves": [
+    {
+     "add": "spring_screw",
+     "on": "lower_arm",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "spacer_1",
+     "on": "lower_arm",
+     "from": "-x"
+    },
+    {
+     "add": "pulley_arm",
+     "on": "lower_arm",
+     "from": "-x"
+    },
+    {
+     "add": "arm_s",
+     "on": "pulley_arm",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Asta motrice sulla manovella",
+   "note": "Vite M5 × 20 nell'inserto, col distanziale da 5 mm: sotto la testa infila l'occhiello della molla del gomito.\nVite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.",
+   "moves": [
+    {
+     "add": "rod_drive",
+     "on": "pulley_crank",
+     "from": "-x"
+    },
+    {
+     "add": "crank_spacer",
+     "on": "rod_drive",
+     "from": "-x"
+    },
+    {
+     "add": "crank_screw",
+     "on": "rod_drive",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Impila la spalla sulla guancia destra",
+   "note": "Guancia sdraiata su due spessori alti 80 mm, motore in basso. Vite M8 × 120 da sotto.\nIn ordine: distanziale 1 mm, puleggia con manovella, distanziale 16, braccio, distanziale 1.\nMetti già la cinghia larga sulla puleggia. Il perno della guancia entra nella cava curva.",
+   "moves": [
+    {
+     "add": "shoulder_bolt",
+     "on": "cheek_r",
+     "from": "+x"
+    },
+    {
+     "add": "spacer_4",
+     "on": "cheek_r",
+     "from": "-x"
+    },
+    {
+     "add": "pulley_crank",
+     "on": "cheek_r",
+     "from": "-x"
+    },
+    {
+     "add": "main_belts[0]",
+     "on": "pulley_crank",
+     "from": "-x"
+    },
+    {
+     "add": "spacer_2",
+     "on": "pulley_crank",
+     "from": "-x"
+    },
+    {
+     "add": "lower_arm",
+     "on": "pulley_crank",
+     "from": "-x"
+    },
+    {
+     "add": "spacer_0",
+     "on": "pulley_arm",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Puleggia motrice destra",
+   "note": "Infila la puleggia da 32 denti nella cinghia, poi la sua sede quadra sulla chiave del riduttore, fino in fondo.\nVite M3 × 10 dal foro da 8, poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento, sul dorso della cinghia.",
+   "moves": [
+    {
+     "add": "drive_pulleys[0]",
+     "on": "gearboxes[0]",
+     "from": "-x"
+    },
+    {
+     "add": "drive_s[0]",
+     "on": "drive_pulleys[0]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "idler_shafts[0]",
+     "on": "drive_pulleys[0]",
+     "from": "-x"
+    },
+    {
+     "add": "rollers[0]",
+     "on": "cheek_r",
+     "from": "-x"
+    },
+    {
+     "add": "roller_screws[0]",
+     "on": "cheek_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[0]",
+     "on": "rollers[0]",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Avvita la guancia destra al piatto",
+   "note": "Sorreggi il braccio. L'albero entra nel cuscinetto del montante.\nIl motore sporge di lato: reggilo.\nPorta il suo cavo dentro dalla finestra e fallo scendere nel foro centrale del piatto.\nQuattro viti svasate M3 × 14.",
+   "moves": [
+    {
+     "add": "cheek_r",
+     "on": "deck",
+     "from": "+x"
+    },
+    {
+     "add": "cheek_r_s",
+     "on": "cheek_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prepara la guancia sinistra",
+   "note": "Colonnina M5 all'interno, vite svasata M5 × 14 da fuori, e rullo tendicinghia.\nSubito dopo un'asta di livellamento, con M5 × 12: più tardi la vite resta coperta.\nCinghia, puleggia da 32 denti, vite M3 × 10 e albero come a destra.",
+   "moves": [
+    {
+     "add": "level_post",
+     "on": "cheek_l",
+     "from": "+x"
+    },
+    {
+     "add": "level_screw",
+     "on": "cheek_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rollers[1]",
+     "on": "cheek_l",
+     "from": "+x"
+    },
+    {
+     "add": "roller_screws[1]",
+     "on": "cheek_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[1]",
+     "on": "rollers[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rod_a",
+     "on": "level_post",
+     "from": "+x"
+    },
+    {
+     "add": "rod_a_screw",
+     "on": "rod_a",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "drive_pulleys[1]",
+     "on": "gearboxes[1]",
+     "from": "+x"
+    },
+    {
+     "add": "drive_s[1]",
+     "on": "drive_pulleys[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "idler_shafts[1]",
+     "on": "drive_pulleys[1]",
+     "from": "+x"
+    },
+    {
+     "add": "main_belts[1]",
+     "on": "drive_pulleys[1]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Chiudi la torretta",
+   "note": "Passa la cinghia sulla puleggia della spalla mentre accosti la guancia alla vite M8.\nQuattro viti svasate M3 × 14, poi il dado M8.\nStringilo finché il gioco sparisce: il braccio deve ancora muoversi con un dito.\nInfine aggancia le due molle ai loro occhielli, con le pinze: sono in tensione, usa gli occhiali.",
+   "moves": [
+    {
+     "add": "cheek_l",
+     "on": "deck",
+     "from": "-x"
+    },
+    {
+     "add": "cheek_l_s",
+     "on": "cheek_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts8[0]",
+     "on": "shoulder_bolt",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Traversa posteriore",
+   "note": "Infilala da dietro tra le due guance: sei viti svasate M3 × 14, tre per lato.\nTiene dritte le guance sotto il peso dei motori: non far girare il braccio senza.",
+   "moves": [
+    {
+     "add": "brace",
+     "on": "cheek_r",
+     "from": "+y"
+    },
+    {
+     "add": "brace_r_s",
+     "on": "cheek_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "brace_l_s",
+     "on": "cheek_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Tendi le due cinghie",
+   "note": "Premi il rullo sul dorso della cinghia e stringi la sua vite: deve flettere di circa 2 mm.\nMuovi il braccio a mano: nessun dente deve saltare e la puleggia motrice non deve ballare sulla chiave.\nSotto le cinghie e tra le pulegge le dita si pizzicano: toglile prima di dare corrente."
+  },
+  {
+   "title": "Avambraccio sul gomito",
+   "note": "La forcella abbraccia la cima del braccio.\nMetti il triangolo a sinistra, infila la vite M8 × 50 da destra e il dado a sinistra.\nStringi solo fino a togliere il gioco.",
+   "moves": [
+    {
+     "add": "forearm",
+     "on": "lower_arm",
+     "from": "-y"
+    },
+    {
+     "add": "triangle",
+     "on": "forearm",
+     "from": "+y"
+    },
+    {
+     "add": "elbow_bolt",
+     "on": "forearm",
+     "from": "+x"
+    },
+    {
+     "add": "nuts8[1]",
+     "on": "elbow_bolt",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Asta motrice sulla coda",
+   "note": "Rondella da 1,5 mm tra coda e cuscinetto, poi vite M5 × 12 da destra nell'inserto.\nMuovendo la puleggia destra, l'avambraccio deve seguire.",
+   "moves": [
+    {
+     "add": "tail_washer",
+     "on": "forearm",
+     "from": "+z"
+    },
+    {
+     "add": "tail_screw",
+     "on": "forearm",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Polso in punta all'avambraccio",
+   "note": "Vite M5 × 40 da destra, dado a sinistra.\nIl perno sporgente sta a sinistra, dallo stesso lato del triangolo.",
+   "moves": [
+    {
+     "add": "wrist",
+     "on": "forearm",
+     "from": "-z"
+    },
+    {
+     "add": "wrist_axle",
+     "on": "wrist",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[5]",
+     "on": "wrist",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Chiudi le aste di livellamento",
+   "note": "L'asta già montata sale al triangolo, l'altra va dal triangolo al polso.\nSul triangolo due M5 × 20 con dado; sul polso M5 × 25 con dado.\nMuovi il braccio: la base del polso deve restare in piano.",
+   "moves": [
+    {
+     "add": "pin_screws[0]",
+     "on": "rod_a",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[2]",
+     "on": "triangle",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rod_b",
+     "on": "triangle",
+     "from": "-x"
+    },
+    {
+     "add": "pin_screws[1]",
+     "on": "rod_b",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[3]",
+     "on": "triangle",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "wrist_pin",
+     "on": "rod_b",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nuts5[4]",
+     "on": "wrist",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Dita e servo nella pinza",
+   "note": "Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.\nServo GWS S03N da dietro, con quattro M4 × 12 e dadi.\nPortalo a metà corsa col firmware o un tester per servo.\nAvvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.",
+   "moves": [
+    {
+     "add": "finger_screws",
+     "on": "gripper",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "servo",
+     "on": "gripper",
+     "from": "+y"
+    },
+    {
+     "add": "pinion",
+     "on": "servo",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "finger_r",
+     "on": "gripper",
+     "from": "-y"
+    },
+    {
+     "add": "finger_l",
+     "on": "gripper",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "nuts5[6]",
+      "nuts5[7]"
+     ],
+     "on": "finger_screws",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Pinza sotto il polso",
+   "note": "Quattro viti M3 × 10 da sopra. Incolla la gomma sulle punte.\nPorta la prolunga del servo lungo braccio e avambraccio con le fascette, larga ai giunti, poi giù nel foro centrale.",
+   "moves": [
+    {
+     "add": "gripper",
+     "on": "wrist",
+     "from": "-z"
+    },
+    {
+     "add": "tool_s",
+     "on": "wrist",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Sensore di vibrazione sul polso",
+   "note": "Pin verso l'alto e verso l'esterno, componenti sotto. Due viti M3 × 6, strette bene: deve muoversi col polso.\nIl suo cavo segue quello del servo, con le stesse anse larghe ai giunti.",
+   "moves": [
+    {
+     "add": "sensors[1]",
+     "on": "wrist",
+     "from": "+z"
+    },
+    {
+     "add": "sense_b_s",
+     "on": "sensors[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Scheda, convertitore e zavorra sul fondo",
+   "note": "USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.\nConvertitore con due M3 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.",
+   "moves": [
+    {
+     "add": "mainboard",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "board_s",
+     "on": "mainboard",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "converter",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "conv_s",
+     "on": "converter",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ballast",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Sensore ed ESP32 sul fondo",
+   "note": "Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.\nSensore coi pin in alto, due M3 × 6, senza biadesivo né gomma: falserebbero la misura.\nESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due M3 × 8.\nFerma i fili con una fascetta nelle due asole.",
+   "moves": [
+    {
+     "add": "sensors[0]",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "sense_a_s",
+     "on": "sensors[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "esp",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "esp_clip",
+     "on": "esp",
+     "from": "+z"
+    },
+    {
+     "add": "clip_s",
+     "on": "esp_clip",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Display e manopola nel pannello",
+   "note": "Viti M3 × 6 da dietro, appena strette.\nPremi la manopola reggendo il circuito da dietro: deve girare e fare clic.",
+   "moves": [
+    {
+     "add": "display",
+     "on": "bezel",
+     "from": [
+      0,
+      0.8793,
+      -0.4763
+     ]
+    },
+    {
+     "add": "display_s",
+     "on": "display",
+     "from": [
+      0,
+      0.8793,
+      -0.4763
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "knob",
+     "on": "display",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Fungo di emergenza nel pannello",
+   "note": "Stacca contatto e dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.",
+   "moves": [
+    {
+     "add": "stop_collar",
+     "on": "bezel",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ]
+    },
+    {
+     "add": "stop",
+     "on": "bezel",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ]
+    },
+    {
+     "add": "stop_cap",
+     "on": "stop",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cabla i 24 V: fusibile, poi fungo",
+   "note": "Alimentatore staccato dalla presa.\nRosso: XT60 → fusibile → contatto NC del fungo → + della scheda. Nero: XT60 → – della scheda.\nPrendi l'ingresso del convertitore dopo il fungo, così si spegne anche il servo.\nUsa i puntali e lascia 25 cm liberi verso il pannello.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "xt60",
+      "-3.6 mm",
+      0,
+      "-8.5 mm"
+     ],
+     "to": [
+      "fuse",
+      0,
+      0,
+      "-33.5 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2 mm",
+     "ends": [
+      "solder",
+      "screw"
+     ],
+     "from": [
+      "fuse",
+      "4 mm",
+      0,
+      "-33.5 mm"
+     ],
+     "to": [
+      "stop",
+      "5 mm",
+      "-6 mm",
+      "-40 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "stop",
+      "-5 mm",
+      "-6 mm",
+      "-40 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-3 mm",
+      "65 mm",
+      "12.6 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2 mm",
+     "ends": [
+      "solder",
+      "screw"
+     ],
+     "from": [
+      "xt60",
+      "3.6 mm",
+      0,
+      "-8.5 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-8 mm",
+      "65 mm",
+      "12.6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Regola il convertitore del servo",
+   "note": "Regolalo a 5 V col tester prima di collegare il servo, poi mettici il condensatore in uscita, con la polarità giusta.\nIl cavo del servo sale dal foro centrale con quelli dei motori.\nServo: rosso e nero al convertitore, segnale a un pin libero della scheda. Massa in comune con la scheda."
+  },
+  {
+   "title": "Collega motori, finecorsa e ventola",
+   "note": "Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I tre finecorsa allo stesso modo.\nSegui le scritte sulla scheda: le posizioni nel disegno sono indicative.\nNel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato.\nPassa i cavi lontano da cinghia e puleggia.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "blue",
+      "green",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "motors[2]",
+     "to": [
+      "mainboard",
+      "-30.5 mm",
+      "3.6 mm",
+      "8.6 mm"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "fan",
+      0,
+      "18.5 mm",
+      "-10.2 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-69 mm",
+      "66 mm",
+      "8.6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Collega il display",
+   "note": "Cavo piatto originale, sullo stesso attacco che aveva nella stampante. La tacca dà il verso.",
+   "wires": [
+    {
+     "color": "gray",
+     "d": "2.5 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "display",
+      "-23 mm",
+      "37 mm",
+      "-20 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-96 mm",
+      "50 mm",
+      "10.6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Collega i sensori all'ESP32",
+   "note": "Usa la SPI per entrambi: SCL, SDA e SDO in comune, un filo CS per ciascuno. Alimentali a 3,3 V.\nEvita i pin 2, 8 e 9, che servono all'avvio.\nESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.\nMassa in comune con la scheda. Prima di chiudere prova che la spina USB-C entri a fondo."
+  },
+  {
+   "title": "Controlla col tester, senza corrente",
+   "note": "Fusibile montato, fungo rilasciato: il + dell'XT60 suona col + della scheda. Fungo premuto: non suona.\nTra + e – nessun corto stabile. Ricontrolla la polarità."
+  },
+  {
+   "title": "Fondo e zampe",
+   "note": "Ogni coppia di viti M3 × 16 prende insieme zampa, fondo e base.\nServono contro il ribaltamento: non ometterle. Per lavori veloci avvita le zampe al tavolo, dai loro fori da 5 mm.",
+   "moves": [
+    {
+     "add": "floor",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "leg_br",
+      "leg_bl",
+      "leg_fr",
+      "leg_fl"
+     ],
+     "on": "floor",
+     "from": "-z"
+    },
+    {
+     "add": "leg_s",
+     "on": "leg_br",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "feet",
+     "on": "leg_br",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Chiudi il pannello frontale",
+   "note": "Gira prima il braccio di lato.\nRaccogli i cavi lontano dalla puleggia, poi sei viti svasate M3 × 8.\nGira la torretta a mano da un fermo all'altro: nessun cavo deve tirare.",
+   "moves": [
+    {
+     "add": "bezel",
+     "on": "base",
+     "from": "-y",
+     "slide": [
+      0,
+      "-17.6 mm",
+      "9.5 mm"
+     ]
+    },
+    {
+     "add": "panel_s",
+     "on": "bezel",
+     "from": [
+      0,
+      -0.8793,
+      0.4763
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prima prova, a bassa corrente",
+   "note": "Motori a corrente ridotta e velocità minima. Prova prima il fungo.\nIl fungo toglie corrente: le molle dovrebbero rallentare la caduta, ma il braccio scende. Sostienilo e tieni le mani lontane da aste e pulegge.\nRiduzioni: rotazione 6:1, spalla e gomito 12,5:1. A 1/16 di passo sono 53,3 e 111,1 passi per grado.\nRegola i finecorsa nelle asole: devono scattare poco prima della battuta. Premili a mano e controlla che il firmware lo veda, poi azzera: spalla indietro, gomito in alto, rotazione verso il fermo.\nNon collegare o staccare motori con la corrente accesa."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Montante centrale" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param bearing_d = 22.08 mm in 21.9..22.4 mm "Sede cuscinetto 608"
+  sketch stalk_view on yz { stalk_shape = polygon([[31 mm, 12 mm], [60 mm, 12 mm], [62 mm, 70 mm], [34 mm, 70 mm]], corner: 2 mm) }
+  // Un lato a filo della testa: cosi appoggia tutto sul piatto di stampa
+  stalk = extrude(stalk_view, 9 mm)
+  stalk_left = extrude(stalk_view, 6 mm, down: true)
+  // Testa larga: un cuscinetto per lato
+  sketch head_view on yz { head_shape = circle(d: 30 mm, center: [47.6 mm, 82 mm]) + rect(24 mm, 16 mm, center: [47.6 mm, 70 mm]) }
+  head = extrude(head_view, 18 mm, both: true)
+  // Linguetta del finecorsa della spalla, con asole per regolarlo
+  sketch tab_view on yz(5.5 mm) { tab_shape = polygon([[34 mm, 86 mm], [60 mm, 86 mm], [60 mm, 98 mm], [52 mm, 124 mm], [42 mm, 130 mm], [34 mm, 128 mm], [30 mm, 106 mm]], corner: 2 mm) }
+  tab = extrude(tab_view, 3.5 mm)
+  sketch pad_view on yz(6 mm) { pads = slot(from: [34.283 mm, 109.457 mm], to: [38.147 mm, 108.421 mm], width: 7 mm) + slot(from: [38.166 mm, 123.945 mm], to: [42.029 mm, 122.910 mm], width: 7 mm) }
+  pads = extrude(pad_view, 3.5 mm, down: true)
+  sketch slot_view on yz(9 mm) { tab_slots = slot(from: [34.283 mm, 109.457 mm], to: [38.147 mm, 108.421 mm], width: 2.8 mm) + slot(from: [38.166 mm, 123.945 mm], to: [42.029 mm, 122.910 mm], width: 2.8 mm) }
+  tab_slots = cut(slot_view, depth: 8 mm)
+  sketch right_plan on head.end { right_ring = circle(d: bearing_d, center: [47.6 mm, 82 mm]) }
+  right_seat = cut(right_plan, depth: 7 mm)
+  sketch left_plan on head.start { left_ring = circle(d: bearing_d, center: [-47.6 mm, 82 mm]) }
+  left_seat = cut(left_plan, depth: 7 mm)
+  middle = hole(right_seat.floor, at: [47.6 mm, 82 mm], d: 17 mm)
+  // Smusso che lascia una battuta stretta: si stampa senza supporti
+  seat_relief = chamfer(edges(right_seat.floor, middle.wall), 1.6 mm)
+  inserts = hole(stalk.bottom, at: [[0, -37 mm], [0, -46 mm], [0, -55 mm]], d: 4 mm, depth: 9 mm)
+  frame print_bed = place(head.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_mount = place(origin: [2.5 mm, 38.156 mm, 116.183 mm], z: [-1, 0, 0], x: [0, -0.25882, -0.96593])
+  frame bearing_r = place(origin: [2 mm, 47.6 mm, 82 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bearing_l = place(origin: [-9 mm, 47.6 mm, 82 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

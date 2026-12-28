@@ -1,0 +1,43 @@
+partdown 3
+part "Braccio" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 7, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 150 mm in 120..160 mm "Lunghezza tra gli assi"
+  param bearing_d = 22.08 mm in 21.9..22.4 mm "Sedi cuscinetti 608"
+  sketch side_view on yz { beam_shape = slot(from: [0, 0], to: [0, length], width: 38 mm, end_width: 30 mm) }
+  beam = extrude(side_view, 20 mm, both: true)
+  rim = chamfer(edges(beam.start + beam.end, beam.sides), 1.2 mm)
+  // Meta bassa piu larga: regge la spinta laterale e la torsione
+  sketch root_low on yz(-22 mm) { root_a = slot(from: [0, 0], to: [0, 52 mm], width: 38 mm, end_width: 35.2 mm) }
+  sketch root_high on yz(-9.5 mm) { root_b = slot(from: [0, 0], to: [0, 90 mm], width: 38 mm, end_width: 33.2 mm) }
+  root = loft([root_low, root_high])
+  // Coda corta: la molla la tira in basso e bilancia il peso del braccio
+  sketch spring_view on yz(2 mm) { spring_tab = slot(from: [0, 0], to: [0, -30 mm], width: 30 mm, end_width: 14 mm) }
+  spring_tab = extrude(spring_view, 8 mm)
+  spring_hole = hole(beam.end, at: [0, -30 mm], d: 6.4 mm)
+  // Finestre che alleggeriscono la trave
+  sketch window_view on yz {
+    window_a = slot(from: [0, 34 mm], to: [0, 60 mm], width: 13 mm, end_width: 12 mm)
+  }
+  windows = cut(window_view)
+  // Mozzo che porta la puleggia
+  sketch hub_plan on yz(-33 mm) { hub_shape = circle(r: 21.5 mm) }
+  hub = extrude(hub_plan, 24 mm)
+  // Raccordo a 45 gradi sotto il mozzo: si stampa senza supporti
+  sketch flare_view on xz { flare = polygon([[-9.2 mm, 0], [-9.2 mm, 21.5 mm], [-9 mm, 21.5 mm], [-6 mm, 18.5 mm], [-6 mm, 0]]) }
+  hub_flare = revolve(flare_view, axis: x)
+  shoulder_seat = hole(beam.end, at: [0, 0], d: 15 mm, counterbore_d: bearing_d, counterbore_depth: 7 mm)
+  pulley_inserts = hole(hub.start, at: [[-15.155 mm, -8.750 mm], [-16.445 mm, 5.985 mm], [-3.039 mm, 17.234 mm], [11.249 mm, 13.406 mm]], d: 4 mm, depth: 8 mm)
+  // Gomito: un cuscinetto per lato
+  elbow_right = hole(beam.end, at: [0, length], d: 17 mm, counterbore_d: bearing_d, counterbore_depth: 7 mm)
+  elbow_left = hole(beam.start, at: [0, length], d: bearing_d, depth: 7 mm)
+  // Smussi che lasciano una battuta stretta: si stampano senza supporti
+  shoulder_relief = chamfer(edges(shoulder_seat.counterbore_floor, shoulder_seat.wall), 2.6 mm)
+  elbow_relief = chamfer(edges(elbow_right.counterbore_floor, elbow_right.wall), 1.6 mm)
+  frame print_bed = place(beam.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame spring_pin = place(origin: [-3.2 mm, 0, -30 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame elbow = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+}

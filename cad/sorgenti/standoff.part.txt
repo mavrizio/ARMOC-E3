@@ -1,0 +1,10 @@
+partdown 3
+part "Colonnina M5" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Distanziale esagonale M5 femmina-femmina, chiave 8, 15 mm"
+  sketch plan on xy { hex_shape = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  body = extrude(plan, 15 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

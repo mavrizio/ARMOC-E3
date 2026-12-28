@@ -1,0 +1,13 @@
+partdown 3
+part "Vite M8" {
+  param length = 50 mm in 10..140 mm "Lunghezza"
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4014 M8 x {length:mm}"
+  sketch head_plan on xy { head_shape = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm)
+  sketch shank_plan on xy(0.5 mm) { shank_shape = circle(d: 7.95 mm) }
+  shank = extrude(shank_plan, length + 0.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

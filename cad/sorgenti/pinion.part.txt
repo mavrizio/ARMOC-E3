@@ -1,0 +1,14 @@
+partdown 3
+part "Pignone servo 10 denti" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // why: 10 denti contro 26 moltiplicano per 2.6 la coppia del servo sulle dita
+  sketch plan on xy { pinion_shape = gear(10, module: 1.5 mm, turn: 18 deg, backlash: 0.2 mm, pressure_angle: 28 deg) }
+  body = extrude(plan, 8 mm)
+  centre = hole(body.top, at: [0, 0], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 3 mm)
+  horn_screws = hole(body.top, at: [[0, 4.9 mm], [0, -4.9 mm]], d: 1.8 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

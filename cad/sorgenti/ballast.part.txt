@@ -1,0 +1,11 @@
+partdown 3
+part "Zavorra" {
+  // why: abbassa e arretra il baricentro, contro il ribaltamento
+  material "1018 steel"
+  color "#8b9197"
+  bought
+  designation "Piatto in acciaio 90 x 44 x 15 mm, fissato con biadesivo strutturale"
+  sketch plan on xy { bar_shape = rect(90 mm, 44 mm, corner: 1 mm) }
+  bar = extrude(plan, 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

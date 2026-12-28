@@ -1,0 +1,13 @@
+partdown 3
+part "Vite M3 svasata" {
+  param length = 10 mm in 4..20 mm "Lunghezza"
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 10642 M3 x {length:mm}"
+  sketch half on xz { half_shape = polygon([[0, -length], [1.45 mm, -length], [1.45 mm, -1.5 mm], [2.8 mm, -0.15 mm], [2.8 mm, 0], [0, 0]]) }
+  screw = revolve(half, axis: y)
+  sketch hex_plan on xy { hex_shape = ngon(6, across: 2 mm) }
+  hex = cut(hex_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

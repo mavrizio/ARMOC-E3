@@ -1,0 +1,11 @@
+partdown 3
+part "Dado M3" {
+  param drop = 13 mm in 0..20 mm "Distanza dalla testa della vite"
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4032 M3"
+  sketch plan on xy { nut_shape = ngon(6, across: 5.5 mm) - circle(d: 3 mm) }
+  nut = extrude(plan, 2.4 mm, down: true)
+  frame seat = place(origin: [0, 0, drop], z: [0, 0, 1], x: [1, 0, 0])
+}

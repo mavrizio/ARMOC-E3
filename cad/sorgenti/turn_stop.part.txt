@@ -1,0 +1,19 @@
+partdown 3
+part "Fermo di rotazione" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: ferma la rotazione a circa 150 gradi per lato, per non attorcigliare i cavi
+  param stop_half = 20 deg in 10..60 deg "Mezza larghezza"
+  sketch stop_plan on xy {
+    ring_area = circle(r: 58 mm) - circle(r: 50 mm)
+    wedge = polygon([[0, 0], [80 mm * sin(stop_half), 80 mm * cos(stop_half)], [0, 90 mm], [-80 mm * sin(stop_half), 80 mm * cos(stop_half)]])
+    stop_arc = ring_area & wedge
+  }
+  body = extrude(stop_plan, 5 mm)
+  screws = hole(body.top, at: [[-13 mm, 52.4 mm], [13 mm, 52.4 mm]], d: 3.4 mm, countersink_d: 6 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: body.top)
+}

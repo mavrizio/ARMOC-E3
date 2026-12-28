@@ -1,0 +1,28 @@
+partdown 3
+part "Zampa" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // why: allargano l'appoggio, perche il braccio disteso di lato ribalterebbe la sola base
+  param reach_x = 135 mm in 90..150 mm "Appoggio laterale"
+  param foot_y = 118 mm "Appoggio avanti o dietro"
+  param a_y = 54 mm "Prima vite"
+  param b_y = 22 mm "Seconda vite"
+  sketch plan on xy(-7 mm) {
+    toe = slot(from: [75 mm, a_y], to: [reach_x, foot_y], width: 26 mm, end_width: 20 mm)
+    heel = slot(from: [75 mm, a_y], to: [75 mm, b_y], width: 22 mm)
+    leg_shape = round(toe + heel, 6 mm)
+  }
+  leg = extrude(plan, 11 mm)
+  soft = chamfer(edges(leg.start, leg.sides), 1 mm)
+  // Teste delle viti incassate; il foro grande serve per avvitare la macchina al tavolo
+  screws = hole(leg.start, at: [[77 mm, -a_y], [77 mm, -b_y]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 4.5 mm)
+  desk_screw = hole(leg.end, at: [reach_x - 13 mm, foot_y - 13 mm * (foot_y - a_y) / 60 mm], d: 5.4 mm)
+  frame print_bed = place(leg.end, at: [0, 0])
+  frame mirror_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_seat = place(origin: [reach_x, foot_y, -7 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seats = place(origin: [77 mm, a_y, -2.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seats_b = place(origin: [77 mm, b_y, -2.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

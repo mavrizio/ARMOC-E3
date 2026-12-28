@@ -1,0 +1,53 @@
+partdown 3
+part "Pannello frontale" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: misure ricavate dalle foto del display, circa 0.5 mm; da controllare col calibro
+  param hole_w = 88 mm in 86..90 mm "Interasse fori, orizzontale"
+  param hole_h = 65 mm in 63..67 mm "Interasse fori, verticale"
+  param hole_top = 4.5 mm in 3..6 mm "Fori alti dal bordo superiore"
+  // rough: spessore del modulo LCD non misurabile dalle foto
+  param lcd_front = 9.3 mm in 7..14 mm "Torrette: dal circuito al pannello"
+  // why: misurata dall'utente, dalla faccia del circuito alla punta
+  param shaft_h = 21.7 mm in 18..26 mm "Punta alberino dal circuito"
+  param view_w = 72 mm in 60..76 mm "Larghezza finestra"
+  param view_h = 40.5 mm in 30..46 mm "Altezza finestra"
+  param view_y = 7 mm in 0..12 mm "Finestra sopra il centro"
+  param knob_x = 31 mm in 24..38 mm "Manopola, orizzontale"
+  param knob_y = -35 mm in -40..-28 mm "Manopola, verticale"
+  param stop_d = 16.3 mm in 12..22.5 mm "Foro pulsante di emergenza"
+  let thick = 3 mm
+  let pcb_w = 93 mm
+  let pcb_h = 88.7 mm
+  let top_y = pcb_h / 2 - hole_top
+  let stop_at = [84 mm, 12 mm]
+
+  // Lastra: l'origine e il centro del display
+  sketch plate_plan on xy { plate_shape = rect(161.4 mm, 99.9 mm, center: [26 mm, -3.25 mm], corner: 2 mm) }
+  plate = extrude(plate_plan, thick)
+  // Torrette sui quattro fori del display
+  sketch post_plan on xy(0.5 mm) { post_shape = repeat(circle(d: 7 mm), at: [[-hole_w / 2, top_y], [hole_w / 2, top_y], [-hole_w / 2, top_y - hole_h], [hole_w / 2, top_y - hole_h]]) }
+  posts = extrude(post_plan, lcd_front + 0.5 mm, down: true)
+  // Nervatura intorno al pulsante, che riceve i colpi
+  sketch rib_plan on xy(0.5 mm) { rib_shape = circle(d: 29 mm, center: stop_at) - circle(d: 24 mm, center: stop_at) }
+  stop_ring = extrude(rib_plan, 6.5 mm, down: true)
+  // Finestra
+  sketch view_plan on plate.end { view_shape = rect(view_w, view_h, center: [0, view_y], corner: 1.5 mm) }
+  view = cut(view_plan, depth: thick + 1 mm)
+  view_bevel = chamfer(edges(view.walls, plate.end), 1.8 mm)
+  // Foro largo: la manopola deve poter scendere per il clic
+  knob_hole = hole(plate.end, at: [knob_x, knob_y], d: 14 mm)
+  stop_hole = hole(plate.end, at: stop_at, d: stop_d)
+  // Viti verso la base e inserti per il display
+  screws = hole(plate.end, at: [[-51.2 mm, 42 mm], [103.2 mm, 42 mm], [-51.2 mm, -7 mm], [103.2 mm, -7 mm], [-51.2 mm, -46 mm], [103.2 mm, -46 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  post_inserts = hole(posts.end.near([hole_w / 2, top_y, -lcd_front]), at: [[-hole_w / 2, -top_y], [hole_w / 2, -top_y], [-hole_w / 2, hole_h - top_y], [hole_w / 2, hole_h - top_y]], d: 4 mm, depth: 7 mm)
+
+  frame print_bed = place(plate.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.end)
+  frame knob_seat = place(origin: [knob_x, knob_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_seat = place(origin: [84 mm, 12 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

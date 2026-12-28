@@ -1,0 +1,11 @@
+partdown 3
+part "Distanziale 5 x 8" {
+  param length = 10 mm in 0.5..80 mm "Lunghezza"
+  material "6061-T6"
+  color "#d5d8dc"
+  bought
+  designation "Tubetto alluminio 8 x 5 mm, lunghezza {length:mm}"
+  sketch plan on xy { ring_shape = circle(d: 8 mm) - circle(d: 5.1 mm) }
+  tube_body = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

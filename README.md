@@ -2,8 +2,47 @@
 
 Braccio robotico hobbystico basato su componenti recuperati da una Ender 3.
 Il primo traguardo è collaudare a banco le schede Creality V1.1.5, il display
-e gli stepper. La progettazione meccanica stampata in 3D partirà dopo il
-collaudo. Il riduttore epicicloidale 4:1 per NEMA 17 è in sviluppo separato.
+e gli stepper. In parallelo è pronta la prima versione della meccanica stampata
+in 3D: un braccio palettizzatore a 3 assi con pinza.
+
+![Il braccio ARMOC-E3](docs/img/braccio.png)
+
+*I colori sono quelli del modello: la prima stampa è tutta in PETG arancione.*
+
+## Stato
+
+| Parte | Stato |
+|---|---|
+| Firmware di banco | v0.3.0, prova un motore alla volta |
+| Meccanica | progettata e verificata al calcolatore, **in stampa i primi provini** |
+| Riduttori 4:1 | in montaggio, da provare al banco |
+| Firmware del braccio | da scrivere |
+
+## Il braccio
+
+- 3 assi più pinza, 250 g di carico previsto, bracci da 150 + 150 mm
+- Motori in basso, parallelogramma per il gomito e aste che tengono la pinza in piano
+- Spalla e gomito 12,5:1 (epicicloidale 4:1 e cinghia), rotazione 6:1 a cinghia
+- Elettronica e display nella base, fungo di emergenza sul pannello
+- ESP32-C3 e due ADXL345 per misurare inclinazione e vibrazioni
+
+> Senza corrente il braccio scende, solo rallentato dalle molle. Le verifiche sono stime al calcolatore:
+> fai controllare progetto e cablaggio a una persona qualificata prima dell'uso.
+
+## Cosa c'è nel repository
+
+| Cartella | Contenuto |
+|---|---|
+| [`cad/stampa`](cad/stampa/LEGGIMI.md) | Piatti 3MF per Bambu A1 mini, alternative per Kobra X, STL |
+| [`cad/step`](cad/step/) | Assieme e singoli pezzi in STEP |
+| [`cad/sorgenti`](cad/sorgenti/LEGGIMI.md) | Modello parametrico |
+| [`config/braccio.json`](config/braccio.json) | Lunghezze, riduzioni, limiti e pin per il firmware |
+| [`docs/montaggio.md`](docs/montaggio.md) | Materiali, montaggio e cablaggio |
+| [`docs/parametri.md`](docs/parametri.md) | Cinematica, scelte e verifiche |
+| [`docs/collaudo.md`](docs/collaudo.md) | Collaudo a banco delle schede |
+| [`firmware`](firmware/) | Progetto PlatformIO |
+
+Per iniziare: stampa [`01_provini.3mf`](cad/stampa/A1_mini/01_provini.3mf) e controlla gli accoppiamenti.
 
 ## Firmware di banco v0.3.0
 
@@ -27,3 +66,10 @@ Il monitor seriale USB funziona a 115200 baud.
   condividono l'enable. Per il collaudo si collega un solo stepper libero per volta.
 
 La [procedura da banco](docs/collaudo.md) include compilazione, upload e verifiche.
+
+## Crediti
+
+Il riduttore epicicloidale è lo *Stackable Nema 17 Gearbox* di **Advanced Hobby Lab**, pubblicato su Printables
+con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Video dell'autore: <https://www.youtube.com/watch?v=z6qtcwyZMJQ>.
+I suoi file non sono inclusi: vanno scaricati dalla sua pagina. La licenza non consente usi commerciali.

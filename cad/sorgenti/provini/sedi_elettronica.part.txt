@@ -1,0 +1,83 @@
+partdown 3
+part "Provino sedi elettronica" {
+  use sensor = part("adxl.part")
+  use radio = part("esp32.part")
+  material "PETG"
+  color "#4b5563"
+  made by print(walls: 3, infill: 25)
+  or made by laser, material "6061-T6"
+  // why: misure e interassi vengono dal disegno quotato che l'utente ha verificato
+  param board_l = 100.75 mm in 98..104 mm "Lunghezza scheda"
+  param board_w = 70.25 mm in 68..73 mm "Larghezza scheda"
+  // rough: distanza dei fori dai bordi letta in scala dal disegno, circa 0.1 mm
+  param edge_x = 2.55 mm in 1.5..4 mm "Primo foro dal bordo corto"
+  param edge_y = 3.2 mm in 1.5..5 mm "Prima fila dal bordo lungo"
+  param row_x = 20.4 mm in 18..23 mm "Prima fila, primo foro"
+  param lift = 5 mm in 3..8 mm "Aria sotto la scheda"
+  let far = -80 mm + board_l
+  let low_y = -66 mm
+  let level = 7 mm + lift
+  let at_hole = formula(x, y, is: [far - x, low_y + y])
+  let board_holes = [at_hole(row_x, edge_y), at_hole(row_x + 62.15 mm, edge_y), at_hole(edge_x, edge_y + 34.98 mm), at_hole(edge_x + 31.8 mm, edge_y + 37.63 mm), at_hole(edge_x + 95.68 mm, edge_y + 64.47 mm)]
+  sketch plan on xy(4 mm) { plate_shape = rect(170 mm, 176 mm, center: [0, -20 mm], corner: [3 mm, 3 mm, 14 mm, 14 mm]) }
+  plate = extrude(plan, 3 mm)
+  // Cinque torrette sui fori della scheda
+  sketch post_plan on xy(6.5 mm) { post_shape = repeat(circle(d: 7.4 mm), at: board_holes) }
+  posts = extrude(post_plan, level - 6.5 mm)
+  post_inserts = hole(posts.end.near([far - row_x, low_y + edge_y, level]), at: board_holes, d: 4 mm, depth: 6 mm)
+  // Fori per le viti che prendono insieme zampe, fondo e base
+  leg_screws = hole(plate.end, at: [[-77 mm, 22 mm], [77 mm, 22 mm], [-77 mm, 54 mm], [77 mm, 54 mm], [-77 mm, -90 mm], [77 mm, -90 mm], [-77 mm, -73 mm], [77 mm, -73 mm]], d: 3.4 mm)
+  // Convertitore da 24 V per il servo: interassi da controllare
+  param conv_x = 30.6 mm in 20..40 mm "Convertitore, interasse lungo"
+  param conv_y = 16.3 mm in 10..30 mm "Convertitore, interasse corto"
+  param conv_at = -13 mm in -28..-10 mm "Convertitore, posizione avanti o dietro"
+  sketch conv_plan on xy(6.5 mm) { conv_posts = circle(d: 7 mm, center: [48 mm - conv_x / 2, conv_at + conv_y / 2]) + circle(d: 7 mm, center: [48 mm + conv_x / 2, conv_at - conv_y / 2]) }
+  conv_posts = extrude(conv_plan, 5.5 mm)
+  conv_inserts = hole(conv_posts.end.near([48 mm - conv_x / 2, conv_at + conv_y / 2, 12 mm]), at: [[48 mm - conv_x / 2, conv_at + conv_y / 2], [48 mm + conv_x / 2, conv_at - conv_y / 2]], d: 4 mm, depth: 5 mm)
+  // Cornice bassa che centra la zavorra
+  sketch tray_plan on xy(6.5 mm) { tray = rect(95 mm, 49 mm, center: [-24 mm, 28.4 mm]) - rect(90.8 mm, 44.8 mm, center: [-24 mm, 28.4 mm]) }
+  tray = extrude(tray_plan, 4.5 mm)
+  // Sensore di inclinazione: due torrette rigide, niente biadesivo
+  let sense = [41 mm, -47 mm]
+  let sense_x = sensor.pitch / 2
+  sketch sense_plan on xy(6.5 mm) { sense_posts = rect(6.6 mm, 6.6 mm, center: [sense[0] - sense_x - 0.6 mm, sense[1]], corner: 1.5 mm) + rect(6.6 mm, 6.6 mm, center: [sense[0] + sense_x + 0.6 mm, sense[1]], corner: 1.5 mm) }
+  sense_posts = extrude(sense_plan, 5.5 mm)
+  sense_inserts = hole(sense_posts.end.near([sense[0] - sense_x - 3 mm, sense[1], 12 mm]), at: [[sense[0] - sense_x, sense[1]], [sense[0] + sense_x, sense[1]]], d: 4 mm, depth: 5 mm)
+  // Culla dell'ESP32-C3: appoggio al centro, angoli che lo fermano, file dei pin libere per i fili
+  let usb_y = -51.5 mm
+  let front = 79.2 mm
+  let half_w = radio.pcb_w / 2 + 0.2 mm
+  let rear = front - radio.pcb_l - 0.4 mm
+  sketch pad_plan on xy(6.5 mm) { pad = rect(radio.pcb_l - 4 mm, 11 mm, center: [front - radio.pcb_l / 2, usb_y], corner: 1 mm) }
+  esp_pad = extrude(pad_plan, 5.5 mm)
+  sketch corner_plan on xy(6.5 mm) {
+    around = rect(front - rear + 3.4 mm, 2 * half_w + 3 mm, center: [(front + rear) / 2, usb_y])
+    inner = rect(front - rear + 0.2 mm, 2 * half_w, center: [(front + rear) / 2 + 0.1 mm, usb_y])
+    long_gap = rect(radio.pcb_l - 7 mm, 40 mm, center: [(front + rear) / 2, usb_y])
+    usb_gap = rect(60 mm, 11 mm, center: [front, usb_y])
+    corners = around - inner - long_gap - usb_gap
+  }
+  esp_corners = extrude(corner_plan, 7.2 mm)
+  // Torrette del ponticello: restano 0.2 mm sotto la USB, cosi il ponticello la stringe
+  sketch clip_plan on xy(6.5 mm) { clip_posts = circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y - 12.6 mm]) + circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y + 12.6 mm]) }
+  clip_posts = extrude(clip_plan, 8.45 mm + radio.pcb_t)
+  clip_inserts = hole(clip_posts.end.near([front - 1 mm, usb_y - 12.6 mm, 16 mm]), at: [[front - 3.5 mm, usb_y - 12.6 mm], [front - 3.5 mm, usb_y + 12.6 mm]], d: 4 mm, depth: 6 mm)
+  // Passaggi per una fascetta: tengono fermi i fili dei sensori
+  sketch tie_plan on plate.end { tie_slots = rect(4 mm, 2 mm, center: [30 mm, -72 mm]) + rect(4 mm, 2 mm, center: [30 mm, -80 mm]) }
+  tie_slots = cut(tie_plan)
+  // Prese d'aria sotto la scheda
+  sketch vent_plan on plate.end { vents = repeat(slot(from: [-16 mm, 0], to: [16 mm, 0], width: 3.4 mm), at: row(from: [-32 mm, -52 mm], to: [-32 mm, -40 mm], count: 3)) }
+  vents = cut(vent_plan)
+  // Lascia solo la zona di convertitore, sensore ed ESP32
+  sketch trim_plan on xy(30 mm) { trim = rect(400 mm, 400 mm) - rect(58 mm, 72 mm, center: [54.3 mm, -33 mm]) }
+  trimmed = cut(trim_plan, depth: 40 mm)
+  frame print_bed = place(plate.start, at: [0, 0])
+  frame mirror_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ballast_seat = place(origin: [-24 mm, 28.4 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter_seat = place(origin: [48 mm, conv_at, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame sense_seat = place(origin: [sense[0], sense[1], 12 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame esp_seat = place(origin: [front - 0.2 mm, usb_y, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_seat = place(origin: [front - 3.5 mm, usb_y, 15.15 mm + radio.pcb_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [far, low_y, level], z: [0, 0, 1], x: [1, 0, 0])
+}

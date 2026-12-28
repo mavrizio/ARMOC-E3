@@ -1,0 +1,20 @@
+partdown 3
+part "Servo GWS S03N" {
+  use body = part("gripper.part")
+  // rough: servo standard, misure tipiche non verificate
+  color "#26282b"
+  mass 41 g
+  bought
+  designation "Servo GWS S03N con disco (gia disponibile)"
+  let cx = -body.shaft_off
+  sketch case_plan on xy(body.front) { case_shape = rect(body.servo_l, body.servo_w, center: [cx, 0], corner: 1 mm) }
+  case_body = extrude(case_plan, 36 mm, down: true)
+  sketch tab_plan on xy { tab_shape = rect(55 mm, body.servo_w - 1 mm, center: [cx, 0], corner: 1 mm) - repeat(circle(d: 4.2 mm), at: grid(center: [cx, 0], count: [2, 2], step: [body.tab_pitch, body.tab_gap])) }
+  tabs = extrude(tab_plan, 2.5 mm, down: true)
+  sketch neck_plan on case_body.start { neck_shape = circle(d: 12 mm) }
+  neck = extrude(neck_plan, 1.2 mm)
+  sketch horn_plan on neck.end { horn_shape = circle(d: 20 mm) }
+  horn = extrude(horn_plan, 3 mm)
+  color horn "#e8e8e8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

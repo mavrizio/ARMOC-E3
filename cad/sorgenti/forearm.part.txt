@@ -1,0 +1,51 @@
+partdown 3
+part "Avambraccio" {
+  material "PETG"
+  color "#e9e3d5"
+  made by print(walls: 7, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 150 mm in 120..160 mm "Lunghezza tra gli assi"
+  param bearing_d = 16.08 mm in 15.9..16.4 mm "Sedi cuscinetti 625"
+  let tail = 24 mm
+  // Forcella intorno al gomito, poi trave che si stringe verso il polso
+  sketch plan on xy {
+    outside_shape = polygon([[-17 mm, 20 mm], [-17 mm, -62 mm], [-10 mm, -100 mm], [-10 mm, -length - 20 mm], [10 mm, -length - 20 mm], [10 mm, -100 mm], [17 mm, -62 mm], [17 mm, 66 mm], [-17 mm, 66 mm]])
+    mouth = slot(from: [0, 80 mm], to: [0, -39 mm], width: 22 mm)
+    left_end = rect(20 mm, 60 mm, center: [-15 mm, 45.5 mm])
+    window = slot(from: [0, -72 mm], to: [0, 24 mm - length], width: 16 mm, end_width: 9 mm)
+    fork_shape = outside_shape - mouth - left_end - window
+  }
+  fork = extrude(plan, 40 mm, both: true)
+  sketch side_view on yz { side_shape = slot(from: [tail, 0], to: [-length, 0], width: 26 mm) + slot(from: [tail + 5 mm, 6 mm], to: [-34 mm, 4 mm], width: 38 mm, end_width: 34 mm) }
+  trimmed = cut(side_view, outside: true)
+  // A sinistra piu basso: passa il dado del triangolo
+  sketch relief_view on yz(-10 mm) { relief_shape = polygon([[-70 mm, 13 mm], [-24 mm, 13 mm], [2 mm, 18.9 mm], [2 mm, 40 mm], [-70 mm, 40 mm]]) }
+  relief = cut(relief_view, depth: 10 mm)
+  // Spallamenti contro i cuscinetti
+  sketch in_right on yz(11.5 mm) { ring_a = circle(d: 12 mm) }
+  boss_a = extrude(in_right, 1.5 mm, down: true)
+  sketch in_left on yz(-11.5 mm) { ring_b = circle(d: 12 mm) }
+  boss_b = extrude(in_left, 1.5 mm)
+  sketch out_left on yz(-16.5 mm) { ring_c = circle(d: 12 mm) }
+  boss_c = extrude(out_left, 2.3 mm, down: true)
+  sketch out_right on yz(16.5 mm) { tail_pad = rect(37 mm, 38 mm, center: [28.5 mm, 6 mm], corner: 14 mm) }
+  boss_d = extrude(out_right, 1.5 mm)
+  elbow_hole = hole(boss_c.end, at: [0, 0], d: 8.2 mm)
+  tail_hole = hole(boss_d.end, at: [tail, 0], d: 6.4 mm)
+  // Polso: due cuscinetti 625
+  frame wrist_side = place(origin: [10 mm, -length, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame wrist_other = place(origin: [-10 mm, -length, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch wr_plan on yz(10 mm) { wr = circle(d: bearing_d, center: [-length, 0]) }
+  wrist_right = cut(wr_plan, depth: 5 mm)
+  sketch wl_plan on yz(-5 mm) { wl = circle(d: bearing_d, center: [-length, 0]) }
+  wrist_left = cut(wl_plan, depth: 6 mm)
+  sketch wm_plan on yz(6 mm) { wm = circle(d: 12 mm, center: [-length, 0]) }
+  wrist_way = cut(wm_plan, depth: 12 mm)
+  frame print_bed = place(origin: [0, -60 mm, -13 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tail_pin = place(origin: [24.5 mm, tail, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tail_screw = place(origin: [11 mm, tail, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame tail_nut = place(origin: [24.5 mm, tail, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame wrist = place(origin: [0, -length, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_seat = place(origin: [17 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

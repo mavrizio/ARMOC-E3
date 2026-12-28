@@ -1,0 +1,426 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "workbench",
+ "props": {
+  "cubo1": {
+   "mass": "carico",
+   "material": "PLA",
+   "friction": 1,
+   "at": [
+    "55.7 mm",
+    "-262.1 mm",
+    "4.2 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-78 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "30 mm",
+      "30 mm",
+      "30 mm"
+     ],
+     "round": "1.5 mm",
+     "color": "#e07a3a"
+    }
+   ]
+  },
+  "cubo2": {
+   "mass": "carico",
+   "material": "PLA",
+   "friction": 1,
+   "at": [
+    "142.0 mm",
+    "-227.3 mm",
+    "4.2 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "-58 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "30 mm",
+      "30 mm",
+      "30 mm"
+     ],
+     "round": "1.5 mm",
+     "color": "#e9e3d5"
+    }
+   ]
+  },
+  "bancale": {
+   "mass": "180 g",
+   "material": "Pine",
+   "at": [
+    "-98.5 mm",
+    "-243.8 mm",
+    "-11.0 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "68 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "98 mm",
+      "18 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      "-31 mm",
+      "12 mm"
+     ]
+    },
+    {
+     "box": [
+      "98 mm",
+      "18 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      "0 mm",
+      "12 mm"
+     ]
+    },
+    {
+     "box": [
+      "98 mm",
+      "18 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      "31 mm",
+      "12 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "80 mm",
+      "10 mm"
+     ],
+     "at": [
+      "-43 mm",
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "80 mm",
+      "10 mm"
+     ],
+     "at": [
+      "0 mm",
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "box": [
+      "12 mm",
+      "80 mm",
+      "10 mm"
+     ],
+     "at": [
+      "43 mm",
+      0,
+      "5 mm"
+     ]
+    }
+   ]
+  },
+  "tappetino": {
+   "at": [
+    0,
+    "-80 mm",
+    "-11 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "560 mm",
+      "560 mm",
+      "1 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-0.45 mm"
+     ],
+     "round": "0.4 mm",
+     "color": "#2f6f5a",
+     "ghost": true
+    }
+   ]
+  },
+  "schermo": {
+   "on": "bezel",
+   "at": [
+    0,
+    "bezel.view_y",
+    "0.6 mm"
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "box": [
+      "bezel.view_w - 1 mm",
+      "bezel.view_h - 1 mm",
+      "0.8 mm"
+     ],
+     "color": "#1d49b5",
+     "ink": "#eef4ff",
+     "finish": "glow",
+     "text": "PRONTO"
+    }
+   ]
+  }
+ },
+ "let": {
+  "coppia": "3 N·m"
+ },
+ "joints": {
+  "turn": {
+   "sound": "motor"
+  },
+  "shoulder": {
+   "sound": "motor"
+  },
+  "elbow_drive": {
+   "sound": "motor"
+  },
+  "grip": {
+   "sound": "motor"
+  }
+ },
+ "grips": {
+  "stop_cap": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "19 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "cubo1": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cubo2": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "sliders": [
+  {
+   "name": "Carico",
+   "id": "carico",
+   "range": [
+    "20 g",
+    "250 g"
+   ],
+   "value": "250 g",
+   "step": "10 g",
+   "shownAs": "mass (g)",
+   "on": "cubo1"
+  }
+ ],
+ "electronics": {
+  "sensors": {
+   "tocco": {
+    "touch": "stop_cap"
+   }
+  },
+  "loop": {
+   "fermo": "mod(fermo + rose(tocco > 2 N), 2)",
+   "p": "clamp(p + dt * run * not(fermo), 0 s, 21.88 s)",
+   "attivo": "not(fermo) * max((run > 0) * (p < 21.83 s), (run < 0) * (p > 0.05 s))",
+   "v_turn": "0 deg + 12.00 deg * (clamp((p - 0.00 s) / 2.08 s, 0, 1)) + -34.00 deg * (clamp((p - 5.65 s) / 0.98 s, 0, 1)) + 54.00 deg * (clamp((p - 9.99 s) / 1.54 s, 0, 1)) + -54.00 deg * (clamp((p - 15.10 s) / 1.54 s, 0, 1)) + 22.00 deg * (clamp((p - 20.24 s) / 1.34 s, 0, 1))",
+   "v_shoulder": "20 deg + 35.62 deg * (clamp((p - 0.00 s) / 2.08 s, 0, 1)) + 13.36 deg * (clamp((p - 2.18 s) / 0.8 s, 0, 1)) + -24.98 deg * (clamp((p - 4.08 s) / 1.47 s, 0, 1)) + 9.46 deg * (clamp((p - 5.65 s) / 0.98 s, 0, 1)) + 18.12 deg * (clamp((p - 6.73 s) / 1.08 s, 0, 1)) + -18.12 deg * (clamp((p - 8.81 s) / 1.08 s, 0, 1)) + 2.16 deg * (clamp((p - 9.99 s) / 1.54 s, 0, 1)) + 13.36 deg * (clamp((p - 11.63 s) / 0.8 s, 0, 1)) + -24.98 deg * (clamp((p - 13.53 s) / 1.47 s, 0, 1)) + -1.53 deg * (clamp((p - 15.10 s) / 1.54 s, 0, 1)) + 20.30 deg * (clamp((p - 16.74 s) / 1.2 s, 0, 1)) + -20.30 deg * (clamp((p - 18.94 s) / 1.2 s, 0, 1)) + -22.46 deg * (clamp((p - 20.24 s) / 1.34 s, 0, 1))",
+   "v_elbow_drive": "15 deg + 32.57 deg * (clamp((p - 0.00 s) / 2.08 s, 0, 1)) + 7.92 deg * (clamp((p - 2.18 s) / 0.8 s, 0, 1)) + -19.14 deg * (clamp((p - 4.08 s) / 1.47 s, 0, 1)) + -8.39 deg * (clamp((p - 5.65 s) / 0.98 s, 0, 1)) + 14.48 deg * (clamp((p - 6.73 s) / 1.08 s, 0, 1)) + -14.48 deg * (clamp((p - 8.81 s) / 1.08 s, 0, 1)) + 19.61 deg * (clamp((p - 9.99 s) / 1.54 s, 0, 1)) + 7.92 deg * (clamp((p - 11.63 s) / 0.8 s, 0, 1)) + -19.14 deg * (clamp((p - 13.53 s) / 1.47 s, 0, 1)) + 1.32 deg * (clamp((p - 15.10 s) / 1.54 s, 0, 1)) + 17.05 deg * (clamp((p - 16.74 s) / 1.2 s, 0, 1)) + -17.05 deg * (clamp((p - 18.94 s) / 1.2 s, 0, 1)) + -22.67 deg * (clamp((p - 20.24 s) / 1.34 s, 0, 1))",
+   "v_grip": "36 deg + -31.00 deg * (clamp((p - 3.28 s) / 0.5 s, 0, 1)) + 31.00 deg * (clamp((p - 8.11 s) / 0.4 s, 0, 1)) + -31.00 deg * (clamp((p - 12.73 s) / 0.5 s, 0, 1)) + 31.00 deg * (clamp((p - 18.24 s) / 0.4 s, 0, 1))",
+   "f_turn": "f_turn + (v_turn - f_turn) * clamp(dt / 0.1 s, 0, 1)",
+   "f_shoulder": "f_shoulder + (v_shoulder - f_shoulder) * clamp(dt / 0.1 s, 0, 1)",
+   "f_elbow_drive": "f_elbow_drive + (v_elbow_drive - f_elbow_drive) * clamp(dt / 0.1 s, 0, 1)"
+  },
+  "outputs": [
+   {
+    "motor": "turn",
+    "when": "not(fermo)",
+    "to": "f_turn",
+    "speed": "150 deg/s",
+    "most": "1.2 N·m"
+   },
+   {
+    "motor": "shoulder",
+    "when": "not(fermo)",
+    "to": "f_shoulder",
+    "speed": "150 deg/s",
+    "most": "coppia"
+   },
+   {
+    "motor": "elbow_drive",
+    "when": "not(fermo)",
+    "to": "f_elbow_drive",
+    "speed": "150 deg/s",
+    "most": "coppia"
+   },
+   {
+    "motor": "grip",
+    "when": "not(fermo)",
+    "to": "v_grip",
+    "speed": "200 deg/s",
+    "most": "0.43 N·m"
+   },
+   {
+    "screen": "schermo",
+    "text": "PRONTO"
+   },
+   {
+    "screen": "schermo",
+    "when": "attivo",
+    "text": "IN MOVIMENTO"
+   },
+   {
+    "screen": "schermo",
+    "when": "fermo",
+    "text": "STOP\nMOTORI OFF"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "12 deg"
+  ],
+  "at": [
+   "-5 mm",
+   "-110 mm",
+   "128 mm"
+  ],
+  "span": "800 mm"
+ },
+ "scenes": [
+  {
+   "title": "Carica il bancale",
+   "duration": "24 s",
+   "expect": [
+    "cubo1 on bancale",
+    "cubo2 on bancale",
+    "design stays upright"
+   ],
+   "inputs": [
+    "145 mm <= lower_arm.zsize",
+    "lower_arm.zsize <= 200 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.05 s",
+     "set": "run",
+     "to": 1,
+     "button": "Carica il bancale"
+    }
+   ]
+  },
+  {
+   "title": "Ferma tutto",
+   "duration": "13 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.05 s",
+     "set": "run",
+     "to": 1,
+     "button": "Avvia il ciclo"
+    },
+    {
+     "t": "4 s",
+     "for": "0.5 s",
+     "push": [
+      "stop_cap",
+      0,
+      0,
+      "19 mm"
+     ],
+     "force": [
+      0,
+      "6 N",
+      "-12 N"
+     ],
+     "button": "Emergenza"
+    },
+    {
+     "t": "7.5 s",
+     "for": "0.5 s",
+     "push": [
+      "stop_cap",
+      0,
+      0,
+      "19 mm"
+     ],
+     "force": [
+      0,
+      "6 N",
+      "-12 N"
+     ],
+     "button": "Sblocca e riparti"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Ponticello ESP32" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  // why: preme sulla USB, non sul circuito: la spina non deve muovere la scheda
+  sketch plan on xy { bar = slot(from: [0, -12.6 mm], to: [0, 12.6 mm], width: 7 mm) }
+  bar = extrude(plan, 3 mm)
+  screws = hole(bar.top, at: [[0, -12.6 mm], [0, 12.6 mm]], d: 3.4 mm)
+  frame print_bed = place(bar.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: bar.top)
+}

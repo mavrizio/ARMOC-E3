@@ -1,0 +1,85 @@
+# File di stampa
+
+Tutto in **PETG arancione** (previsto: Bambu PETG), ugello da 0,4 mm. I pezzi sono già orientati e disposti.
+
+## A1 mini, 180 × 180 mm
+
+Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
+
+| Piatto | Pezzi | Supporti | Filamento stimato |
+|---|---|---|---|
+| [`01_provini`](A1_mini/01_provini.3mf) | provino sedi elettronica, provino cuscinetti, puleggia motrice di prova, manopola, ponticello ESP32 | solo dal piatto, per la puleggia | 48 g |
+| [`02_pinza_e_polso`](A1_mini/02_pinza_e_polso.3mf) | dito destro, dito sinistro, corpo pinza, polso, pignone servo 10d | **ovunque**, solo Corpo pinza | 88 g |
+| [`03_rotazione`](A1_mini/03_rotazione.3mf) | puleggia rotazione 120d, piastra motore rotazione, staffa finecorsa gomito, fermo rotazione, puleggia motrice 1 di 2, puleggia motrice 2 di 2 | **solo dal piatto**, tre pulegge | 83 g |
+| [`04_torretta`](A1_mini/04_torretta.3mf) | piatto girevole, montante | no | 148 g |
+| [`05_pulegge_spalla_gomito`](A1_mini/05_pulegge_spalla_gomito.3mf) | puleggia spalla 100d, puleggia gomito 100d manovella | no | 74 g |
+| [`06_guancia_destra`](A1_mini/06_guancia_destra.3mf) | guancia destra | no | 63 g |
+| [`07_guancia_sinistra`](A1_mini/07_guancia_sinistra.3mf) | guancia sinistra | no | 63 g |
+| [`08_traversa_e_triangolo`](A1_mini/08_traversa_e_triangolo.3mf) | traversa posteriore, triangolo | no | 47 g |
+| [`09_zampe_dietro`](A1_mini/09_zampe_dietro.3mf) | zampa dietro destra, zampa dietro sinistra | no | 52 g |
+| [`10_zampe_davanti`](A1_mini/10_zampe_davanti.3mf) | zampa davanti destra, zampa davanti sinistra | no | 42 g |
+| [`11_aste`](A1_mini/11_aste.3mf) | asta di livellamento 1 di 2, asta di livellamento 2 di 2, asta motrice | no | 35 g |
+| [`12_pannello_frontale`](A1_mini/12_pannello_frontale.3mf) | pannello frontale | no | 38 g |
+| [`13_avambraccio`](A1_mini/13_avambraccio.3mf) | avambraccio | no | 97 g |
+| [`14_braccio`](A1_mini/14_braccio.3mf) | braccio | no | 195 g |
+| [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 84 g |
+| [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
+
+Totale circa 1463 g, senza supporti e scarti.
+
+- **La puleggia motrice del piatto 01 è solo di prova**: ha ancora un bordo sospeso sui denti. Usala per controllare la sede quadra; quelle da montare sono nel piatto 03.
+- **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
+- **Staffa del finecorsa** (piatto 03): è alta 31 mm su una base stretta, aggiungi un brim.
+
+## Kobra X, 260 × 260 mm
+
+Alternative agli stessi pezzi, **non da stampare in più**. Non servono supporti.
+
+- [`K1_fondo`](Kobra_X/K1_fondo.3mf) al posto di `15_fondo`
+- [`K2_base`](Kobra_X/K2_base.3mf) al posto di `16_base`
+- [`K3_braccio`](Kobra_X/K3_braccio.3mf) al posto di `14_braccio`
+
+Sulla A1 mini questi tre restano a 1–5 mm dal bordo, senza spazio per il brim: meglio la Kobra X.
+
+## Impostazioni
+
+Sono geometrie 3MF, non progetti già sezionati: stampante, piatto e filamento si scelgono nello slicer.
+Il file contiene pareti, riempimento e altezza dello strato di ogni pezzo.
+
+- **Bambu Studio** li mostra come intervallo di altezza: Processo › Oggetti, sotto il pezzo. Se non compaiono, impostali a mano dalla tabella.
+- **I supporti vanno sempre controllati**: lo slicer può ignorare quelli scritti nel file. Nell'anteprima non devono mai toccare i denti delle pulegge.
+- Asciuga il PETG e usa il piatto PEI ruvido.
+
+| Pezzo | Pareti | Riempimento | Strato | Supporti |
+|---|---|---|---|---|
+| base | 4 | 25% | 0,2 mm | – |
+| pannello frontale | 4 | 25% | 0,2 mm | – |
+| fondo | 3 | 25% | 0,2 mm | – |
+| manopola | 4 | 30% | 0,16 mm | – |
+| piastra motore rotazione | 5 | 50% | 0,2 mm | – |
+| puleggia rotazione 120d | 5 | 40% | 0,2 mm | solo dal piatto |
+| piatto girevole | 6 | 40% | 0,2 mm | – |
+| montante | 5 | 40% | 0,2 mm | – |
+| puleggia spalla 100d | 6 | 50% | 0,2 mm | – |
+| puleggia gomito 100d manovella | 6 | 50% | 0,2 mm | – |
+| braccio | 7 | 100% | 0,2 mm | – |
+| avambraccio | 7 | 100% | 0,2 mm | – |
+| asta motrice | 5 | 60% | 0,2 mm | – |
+| triangolo | 5 | 60% | 0,2 mm | – |
+| polso | 5 | 50% | 0,2 mm | – |
+| corpo pinza | 5 | 40% | 0,2 mm | ovunque |
+| pignone servo 10d | 6 | 100% | 0,16 mm | – |
+| zampa dietro destra | 4 | 40% | 0,2 mm | – |
+| guancia destra | 5 | 35% | 0,2 mm | – |
+| asta livellamento | 5 | 60% | 0,2 mm | – |
+| dito destro | 6 | 60% | 0,16 mm | – |
+| fermo rotazione | 6 | 100% | 0,2 mm | – |
+| staffa finecorsa gomito | 4 | 50% | 0,2 mm | – |
+| puleggia motrice 32d | 8 | 100% | 0,2 mm | solo dal piatto |
+| traversa posteriore | 5 | 40% | 0,2 mm | – |
+| ponticello esp32 | 4 | 50% | 0,2 mm | – |
+
+Zampe, guance e dita hanno le stesse impostazioni a destra e a sinistra.
+Gli STL in [`STL/`](STL/) sono già appoggiati sul lato giusto, ma senza impostazioni. `_x2` vuol dire stampane due.
+
+I pezzi del riduttore non sono qui: vedi i crediti nel [README](../../README.md).

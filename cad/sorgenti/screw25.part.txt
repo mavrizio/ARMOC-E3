@@ -1,0 +1,10 @@
+partdown 3
+part "Vite M2.5 cilindrica" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4762 M2.5 x 12"
+  sketch half on xz { half_shape = polygon([[0, -12 mm], [1.2 mm, -12 mm], [1.2 mm, 0], [2.25 mm, 0], [2.25 mm, 2.5 mm], [0, 2.5 mm]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,121 @@
+{
+  "nome": "ARMOC-E3 palettizzatore",
+  "versione_cad": "2026-12-28",
+  "unita": {
+    "lunghezze": "mm",
+    "angoli": "gradi"
+  },
+  "nota": "Valori ricavati dal modello CAD: versi, zeri e passi vanno verificati sulla macchina. null = da definire.",
+  "motori": {
+    "passi_interi_giro": 200,
+    "microstepping": 16,
+    "impulsi_giro": 3200
+  },
+  "geometria": {
+    "asse_spalla_avanti": 12,
+    "asse_spalla_alto": 188,
+    "braccio": 150,
+    "avambraccio": 150,
+    "pinza_avanti_dal_polso": 31,
+    "pinza_sotto_polso": 124.7,
+    "piano_tavolo_z": -11
+  },
+  "assi": {
+    "rotazione": {
+      "connettore": "X",
+      "riduzione": 6.0,
+      "trasmissione": "cinghia GT2 20:120",
+      "impulsi_grado": 53.3333,
+      "min": -150,
+      "max": 150
+    },
+    "spalla": {
+      "connettore": "Y",
+      "motore": "sinistro",
+      "riduzione": 12.5,
+      "trasmissione": "epicicloidale 4:1 + cinghia 32:100",
+      "impulsi_grado": 111.1111,
+      "min": -15,
+      "max": 90,
+      "zero": "braccio verticale, positivo in avanti"
+    },
+    "gomito": {
+      "connettore": "Z",
+      "motore": "destro",
+      "riduzione": 12.5,
+      "trasmissione": "epicicloidale 4:1 + cinghia 32:100",
+      "impulsi_grado": 111.1111,
+      "min": -20,
+      "max": 70,
+      "zero": "avambraccio orizzontale, positivo verso il basso"
+    }
+  },
+  "limiti_combinati": {
+    "spalla_meno_gomito_max": 60,
+    "gomito_meno_spalla_max": 50,
+    "motivo": "oltre 60 l'asta motrice tocca il bullone della spalla; oltre circa 54 l'avambraccio tocca il braccio"
+  },
+  "azzeramento": {
+    "spalla": "indietro (min)",
+    "gomito": "in alto (min)",
+    "rotazione": "verso il fermo",
+    "offset_finecorsa": null
+  },
+  "velocita": {
+    "impulsi_s_max_firmware_0_3_0": 2000,
+    "rotazione_gradi_s": 37.5,
+    "spalla_gradi_s": 18.0,
+    "gomito_gradi_s": 18.0
+  },
+  "carico_max_g": 250,
+  "pinza": {
+    "servo": "GWS S03N",
+    "tensione_V": 5.0,
+    "rapporto_pignone_dito": 2.6,
+    "dito_min": 0,
+    "dito_max": 42,
+    "pin_segnale": null
+  },
+  "scheda": {
+    "modello": "Creality V1.1.5",
+    "pin_sanguino": {
+      "X": {
+        "step": 15,
+        "dir": 21,
+        "enable": 14
+      },
+      "Y": {
+        "step": 22,
+        "dir": 23,
+        "enable": 14
+      },
+      "Z": {
+        "step": 3,
+        "dir": 2,
+        "enable": 26
+      },
+      "E0": {
+        "step": 1,
+        "dir": 0,
+        "enable": 14
+      }
+    },
+    "nota_enable": "X, Y ed E0 condividono l'enable"
+  },
+  "sensori": {
+    "controller": "ESP32-C3 SuperMini",
+    "bus": "SPI",
+    "evita_gpio": [
+      2,
+      8,
+      9
+    ],
+    "adxl345_base": {
+      "montaggio": "capovolto, asse Z invertito"
+    },
+    "adxl345_polso": {
+      "montaggio": "pin in alto"
+    },
+    "allarme_verso_creality": null
+  }
+}

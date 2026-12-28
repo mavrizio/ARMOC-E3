@@ -1,0 +1,33 @@
+partdown 3
+part "Riduttore epicicloidale 4:1" {
+  // why: ingombri letti dai file dell'autore: spacer 6, corona 25, cap 6; l'uscita sporge di 0,2 e la chiave di altri 4
+  param body_h = 37 mm in 30..45 mm "Altezza con spacer e cap"
+  param key_h = 4 mm in 3..8 mm "Altezza della chiave"
+  param key_w = 20 mm in 18..22 mm "Lato della chiave"
+  color "#e8e4da"
+  mass 95 g
+  bought
+  designation "Stackable Nema 17 Gearbox 4:1 di Advanced Hobby Lab (Printables, CC BY-NC-SA 4.0), un solo stadio, uscita a chiave 20 x 20"
+  sketch plan on xy { body_shape = rect(42 mm, 42 mm, corner: 3 mm) }
+  body = extrude(plan, body_h)
+  // Vani semplificati: gli ingranaggi non sono disegnati
+  sketch inside_plan on xy { inside_shape = circle(d: 22.4 mm) }
+  inside = cut(inside_plan, from: -26 mm, depth: 26 mm)
+  sketch groove_plan on xy(6 mm) { groove_shape = rect(50 mm, 50 mm) - rect(41 mm, 41 mm, corner: 3 mm) }
+  joint_low = cut(groove_plan, depth: 0.5 mm)
+  sketch groove_high on xy(31 mm) { groove_shape_high = rect(50 mm, 50 mm) - rect(41 mm, 41 mm, corner: 3 mm) }
+  joint_high = cut(groove_high, depth: 0.5 mm)
+  sketch ring_plan on body.top { ring_shape = circle(d: 30.4 mm) - circle(d: 30 mm) }
+  ring_gap = cut(ring_plan, depth: 4.3 mm)
+  sketch journal_plan on body.top { journal_shape = circle(d: 30 mm) }
+  journal = extrude(journal_plan, 0.2 mm)
+  sketch key_plan on journal.end { key_shape = rect(key_w, key_w, corner: 0.5 mm) }
+  key = extrude(key_plan, key_h)
+  key_lead = chamfer(edges(key.end, key.sides), 0.5 mm)
+  // Inserto in ottone M3 nel foro da 4,6 mm
+  key_hole = hole(key.end, at: [0, 0], d: 3 mm, depth: 6 mm)
+  mount_holes = hole(body.top, at: [[15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm]], d: 3.1 mm, depth: 12 mm)
+  mount_wells = hole(body.top, at: [[15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm]], d: 6 mm, depth: 4 mm)
+  color journal + key "#e07a3a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

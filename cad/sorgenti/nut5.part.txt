@@ -1,0 +1,10 @@
+partdown 3
+part "Dado M5 autobloccante" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "DIN 985 M5"
+  sketch plan on xy { nut_shape = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  nut = extrude(plan, 4.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

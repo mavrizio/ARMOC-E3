@@ -1,0 +1,18 @@
+partdown 3
+part "Cinghia GT2 chiusa" {
+  param r_big = 31.65 mm in 5..60 mm "Raggio interno grande"
+  param r_small = 9.97 mm in 5..60 mm "Raggio interno piccolo"
+  param centre = 59.6 mm in 30..120 mm "Interasse"
+  param width = 10 mm in 6..10 mm "Larghezza"
+  param loop = 260 mm in 100..400 mm "Sviluppo"
+  color "#26282b"
+  mass 6 g
+  bought
+  designation "Cinghia GT2 chiusa, sviluppo {loop:mm}, larghezza {width:mm}"
+  let wrap = formula(a, b, is: circle(r: a) + circle(r: b, center: [centre, 0]) + polygon([[a * (a - b) / centre, a * sqrt(1 - (a - b) * (a - b) / centre / centre)], [centre + b * (a - b) / centre, b * sqrt(1 - (a - b) * (a - b) / centre / centre)], [centre + b * (a - b) / centre, -b * sqrt(1 - (a - b) * (a - b) / centre / centre)], [a * (a - b) / centre, -a * sqrt(1 - (a - b) * (a - b) / centre / centre)]]))
+  sketch plan on xy { outer = wrap(r_big + 0.9 mm, r_small + 0.9 mm)
+    inner = wrap(r_big, r_small)
+    belt_shape = outer - inner }
+  band = extrude(plan, width, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

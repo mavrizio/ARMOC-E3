@@ -1,0 +1,46 @@
+partdown 3
+part "Corpo pinza" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 5, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: ingombri tipici di un servo standard GWS S03N, da controllare col calibro
+  param servo_l = 39.5 mm in 38..42 mm "Servo, lunghezza corpo"
+  param servo_w = 20 mm in 19..21 mm "Servo, larghezza corpo"
+  param tab_pitch = 49.5 mm in 47..52 mm "Servo, interasse alette lungo"
+  param tab_gap = 10 mm in 8..11 mm "Servo, interasse alette corto"
+  param shaft_off = 9.8 mm in 8..11 mm "Servo, albero dal centro"
+  param front = 9 mm in 7..12 mm "Servo, corpo davanti alle alette"
+  let sx = 19.5 mm - shaft_off
+  sketch top_plan on xy(-6 mm) { top_shape = rect(72 mm, 38 mm, center: [8 mm, 3 mm], corner: 3 mm) }
+  top_plate = extrude(top_plan, 6 mm)
+  sketch front_view on xz(10 mm) { front_shape = polygon([[-28 mm, -1 mm], [-28 mm, -34 mm], [-28 mm, -54 mm], [30 mm, -54 mm], [44 mm, -34 mm], [44 mm, -1 mm]], corner: [0 mm, 4 mm, 8 mm, 8 mm, 4 mm, 0 mm]) }
+  front_plate = extrude(front_view, 6 mm)
+  // Fianchi che irrigidiscono la piastra
+  sketch side_view on yz(-28 mm) { gusset = polygon([[-11 mm, -1 mm], [20 mm, -1 mm], [-11 mm, -30 mm]]) }
+  left_rib = extrude(side_view, 3 mm)
+  sketch side_view_b on yz(41 mm) { gusset_b = polygon([[-11 mm, -1 mm], [20 mm, -1 mm], [-11 mm, -30 mm]]) }
+  right_rib = extrude(side_view_b, 3 mm)
+  sketch servo_view on front_plate.end { servo_shape = rect(servo_l + 0.8 mm, servo_w + 0.8 mm, center: [sx, -17 mm]) }
+  servo_window = cut(servo_view)
+  tabs = hole(front_plate.end, at: grid(center: [sx, -17 mm], count: [2, 2], step: [tab_pitch, tab_gap]), d: 4.4 mm)
+  // Colonnine dei due perni
+  sketch boss_view on front_plate.end { boss_shape = circle(d: 12 mm, center: [-19.5 mm, -44 mm]) + circle(d: 12 mm, center: [19.5 mm, -44 mm]) }
+  bosses = extrude(boss_view, 7.7 mm)
+  // Mensole sotto le colonnine: si stampano senza supporti
+  sketch boss_side on yz(-23.5 mm) { rest_a = polygon([[-15 mm, -31 mm], [-23.2 mm, -39.2 mm], [-23.2 mm, -42 mm], [-15 mm, -42 mm]]) }
+  boss_rest_a = extrude(boss_side, 8 mm)
+  sketch boss_side_b on yz(15.5 mm) { rest_b = polygon([[-15 mm, -31 mm], [-23.2 mm, -39.2 mm], [-23.2 mm, -42 mm], [-15 mm, -42 mm]]) }
+  boss_rest_b = extrude(boss_side_b, 8 mm)
+  pivots = hole(bosses.end.near([19.5 mm, -23.7 mm, -44 mm]), at: [[-19.5 mm, -44 mm], [19.5 mm, -44 mm]], d: 5.2 mm)
+  sinks = hole(front_plate.start, at: [[-19.5 mm, -44 mm], [19.5 mm, -44 mm]], d: 5 mm, depth: 3 mm, countersink_d: 10.4 mm)
+  inserts = hole(top_plate.top, at: grid(center: [0, 0], count: [2, 2], step: [45 mm, 20 mm]), d: 4 mm, depth: 5 mm)
+  frame print_bed = place(top_plate.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_pivot = place(origin: [19.5 mm, -24 mm, -44 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame left_pivot = place(origin: [-19.5 mm, -24 mm, -44 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame pinion_axis = place(origin: [19.5 mm, -24 mm, -17 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [19.5 mm, -10 mm, -17 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_r = place(origin: [19.5 mm, -10 mm, -44 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_l = place(origin: [-19.5 mm, -10 mm, -44 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

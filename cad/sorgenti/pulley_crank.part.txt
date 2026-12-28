@@ -1,0 +1,40 @@
+partdown 3
+part "Puleggia gomito con manovella" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  param bearing_d = 22.08 mm in 21.9..22.4 mm "Sedi cuscinetti 608"
+  // why: stesso braccio della coda dell'avambraccio, cosi l'asta forma un parallelogramma
+  param crank = 24 mm in 22..25 mm "Braccio di manovella"
+  sketch disc_plan on yz(26 mm) { disc_shape = circle(r: 30 mm) }
+  disc = extrude(disc_plan, 8 mm)
+  sketch rim_plan on yz(33 mm) { rim_shape = circle(r: 33.2 mm) }
+  body = extrude(rim_plan, 13 mm)
+  sketch gap_plan on yz(34.2 mm) { gap_shape = circle(r: 36 mm) - (circle(d: 63.15 mm) - spin(circle(d: 1.3 mm, center: [31.5 mm, 0]), count: 100)) }
+  teeth = cut(gap_plan, from: -10.6 mm, depth: 10.6 mm)
+  // Bordo smussato: si stampa senza supporti sui denti
+  sketch lip_view on xz { lip_cut = polygon([[34.3 mm, 31.93 mm], [34.2 mm, 31.93 mm], [33.3 mm, 32.83 mm], [32.5 mm, 32.83 mm], [32.5 mm, 36 mm], [34.3 mm, 36 mm]]) }
+  lip_slope = cut(lip_view, axis: x)
+  // Dente che preme il microinterruttore del gomito, allargato dal bordo a 45 gradi
+  sketch tooth_plan on yz(26 mm) { tooth_shape = polygon([[-12.500 mm, -21.651 mm], [-15.781 mm, -32.357 mm], [-9.923 mm, -34.605 mm], [-4.341 mm, -24.620 mm]]) }
+  tooth = extrude(tooth_plan, 3.4 mm)
+  sketch tooth_high on yz(29.4 mm) { high_shape = polygon([[-12.500 mm, -21.651 mm], [-15.781 mm, -32.357 mm], [-9.923 mm, -34.605 mm], [-4.341 mm, -24.620 mm]]) }
+  sketch tooth_low on yz(33.1 mm) { low_shape = polygon([[-12.500 mm, -21.651 mm], [-14.24 mm, -29.21 mm], [-8.96 mm, -31.24 mm], [-4.341 mm, -24.620 mm]]) }
+  tooth_foot = loft([tooth_high, tooth_low])
+  // Spallamento contro il cuscinetto dell'asta
+  sketch boss_plan on disc.start { boss_shape = circle(d: 9.4 mm, center: [-crank, 0]) }
+  rod_boss = extrude(boss_plan, 1.5 mm)
+  rod_insert = hole(rod_boss.end, at: [-crank, 0], d: 6.4 mm, depth: 11.5 mm)
+  // Cava a settore: con il perno della guancia limita la corsa del gomito
+  sketch slot_plan on body.end { slot_shape = (circle(r: 27.6 mm) - circle(r: 14 mm)) & polygon([[0, 0], [-59.9634 mm, -2.0940 mm], [-55.2303 mm, -23.4439 mm], [-43.1604 mm, -41.6795 mm], [-25.3571 mm, -54.3785 mm], [-4.1854 mm, -59.8538 mm], [17.5423 mm, -57.3783 mm], [36.9397 mm, -47.2806 mm]]) }
+  stop_slot = cut(slot_plan, depth: 7 mm)
+  outer_seat = hole(body.end, at: [0, 0], d: 17 mm, counterbore_d: bearing_d, counterbore_depth: 7 mm)
+  // Smusso che lascia una battuta stretta: si stampa senza supporti
+  seat_relief = chamfer(edges(outer_seat.counterbore_floor, outer_seat.wall), 1.6 mm)
+  inner_seat = hole(disc.start, at: [0, 0], d: bearing_d, depth: 7 mm)
+  frame print_bed = place(body.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame spring_pin = place(origin: [16 mm, crank, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rod_pin = place(origin: [24.5 mm, crank, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

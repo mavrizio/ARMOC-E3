@@ -1,0 +1,28 @@
+partdown 3
+part "Puleggia motrice 32 denti" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 8, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  param socket_w = 20.25 mm in 18..22.6 mm "Sede per la chiave del riduttore"
+  param bore_d = 8.1 mm in 7.9..8.4 mm "Foro per l'albero da 8"
+  sketch hub_plan on xy { hub_shape = circle(d: 17 mm) }
+  hub = extrude(hub_plan, 14 mm)
+  // Bordo che tiene la cinghia: il lato verso i denti e inclinato, cosi si stampa senza supporti
+  sketch half on xz { half_shape = polygon([[8 mm, 10.6 mm], [12 mm, 10.6 mm], [12 mm, 11.5 mm], [9.93 mm, 14 mm], [8 mm, 14 mm]]) }
+  lip = revolve(half, axis: y)
+  // Dentatura GT2, 32 denti, per cinghia larga 10
+  sketch teeth_plan on xy(14 mm) { teeth_shape = circle(d: 19.86 mm) - spin(circle(d: 1.3 mm, center: [9.88 mm, 0]), count: 32) }
+  teeth = extrude(teeth_plan, 11 mm)
+  // Testa con la sede quadra: qui entra la chiave da 20 x 20
+  sketch head_plan on xy(24.8 mm) { head_shape = circle(d: 35 mm) }
+  head = extrude(head_plan, 9.7 mm)
+  sketch socket_plan on head.end { socket_shape = rect(socket_w, socket_w, corner: 0.4 mm) }
+  socket = cut(socket_plan, depth: 3.9 mm)
+  // Albero fino al cuscinetto del montante; in fondo la testa della vite M3
+  bore = hole(hub.start, at: [0, 0], d: bore_d, depth: 25.6 mm)
+  screw_hole = hole(socket.floor, at: [0, 0], d: 3.4 mm)
+  frame print_bed = place(head.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [0, 0, 25.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

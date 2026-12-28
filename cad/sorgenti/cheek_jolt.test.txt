@@ -1,0 +1,66 @@
+{
+ "title": "Scossa sui motori",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "0.7 mm",
+ "body": "cheek_r",
+ "inputs": [
+  "motor.body_l",
+  "gearbox.body_h",
+  "375 g * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dpde60o2166136261;axis=z;parts=0k03q,1,0 155qd,2,0 232r6,2,1 2blx4,1,0 2exv5,3,0 2hyzw,1,0 3iw6r,3,0 40t0x,1,0 48azf,1,0 4h9r5,1,0 4lt13,2,0 5ljes,9,1 5r9a5,1,0 5tj6w,1,0 6q8um,1,0 7g9nl,1,0 7uqs8,1,0 81ajn,3,0 8fuu8,1,0 8xzi1,2,0 991gl,1,0 9n1a6,26,7 ac2iu,8,0 bd1yz,3,1 cie9w,4,0 cj2mt,10,1 djetd,1,0 ek91l,1,0 fh292,1,0 gzcab,4,0 h1tgr,1,0 ic7df,1,0 ipuna,1,0 jgupf,56,5 ji8wt,6,2 kavqg,1,0 kjl90,2,1 kp6z4,6,2 kroi0,1,0 lb1tb,2,0 lj373,1,0 m8o8z,1,1 mo44u,1,0 mpvj2,1,0 mrqp3,1,1 nje2c,1,0 nkvge,2,1 npji3,1,0 o15ei,1,0 ojxsz,1,0 ow00m,4,0 ozsqy,2,0 qx0xy,3,0 rrmd8,3,0 ryhdy,1,0 sklzg,4,2 sv87v,2,0 tp2r7,1,1 vl0gx,1,1 we4p2,2,1 wi3sj,68,9 wz857,1,0 xmy3z,8,0 xuwu1,2,1 y2u18,1,0 z4rq9,1,0;232r6:contact=40,55,50.8,55 -44.5,75.6,18.7,75.6 0,121.9,53.1,110.9;5ljes:contact=40,55,40,46 -44.5,75.6,-25.5,1.5 0,121.9,68.5,95.5;9n1a6:contact=40,55,41,41,41,41,41,41,41,55,55,55,55,55,55,55 -44.5,75.6,-36.8,-12.8,21.2,49.2,65.2,65.2,65.2,-31.2,-7.2,26.8,54.8,70.8,70.8,70.8 0,121.9,3.2,3.2,3.2,3.2,21.2,47.2,106.2,8.8,8.8,8.8,8.8,26.8,52.8,111.8;bd1yz:contact=40,55,40,44.5 -44.5,75.6,-44.5,58.5 0,121.9,49.5,114.5;cj2mt:contact=40,55,40,55 -44.5,75.6,27.5,37 0,121.9,102.5,111.9;jgupf:contact=40,55,40.6,40.6,44,45.4,45.4,46.2,46.2,55,55,55 -44.5,75.6,-30.8,-18.8,39.6,43.7,49.9,-25.2,-13.2,45.3,51.5,55.6 0,121.9,8,8,57.9,78.1,100.5,17.6,17.6,63.5,85.9,106.1;ji8wt:contact=40,55,40,40,44,44 -44.5,75.6,-44.5,-37,-43.8,-30.8 0,121.9,26,33.5,32.1,39.6;kjl90:contact=40,55,40,47 -44.5,75.6,25.8,38.8 0,121.9,100.7,113.7;kp6z4:contact=40,55,40,46,40,47 -44.5,75.6,-18,-18,-6,-6 0,121.9,76,76,88,88;m8o8z:contact=40,55,40,46.9 -44.5,75.6,63,73 0,121.9,17,115;mrqp3:contact=40,55,40,46 -44.5,75.6,-44.5,29 0,121.9,40,121.9;nkvge:contact=40,55,40,42 -44.5,75.6,42.1,53.1 0,121.9,76.5,87.5;sklzg:contact=40,55,40.6,40.6,42.6,42.6 -44.5,75.6,-44.5,-37.7,-43.1,-30.2 0,121.9,25.5,33,32.7,40.2;tp2r7:contact=40,55,40,47 -44.5,75.6,-44.5,60 0,121.9,0,12;vl0gx:contact=40,55,40,46.2 -44.5,75.6,-44.5,-10 0,121.9,12,43.4;we4p2:contact=40,55,40,54.5 -44.5,75.6,23.6,71.6 0,121.9,58,106;wi3sj:contact=40,55,41.4,41.9,46.6,47 -44.5,75.6,-36,19.3,23.3,70 0,121.9,4,23.2,27.2,111;xuwu1:contact=40,55,40,55 -44.5,75.6,-19.5,-4.5 0,121.9,75.5,88.5;9n1a6:material=304 stainless;motor.body_l @ motor.body_l:mm1:40 @ motor.body_l=40;gearbox.body_h @ gearbox.body_h:mm1:37 @ gearbox.body_h=37;375 g * gravity @  @ ((375*9806.65)/1000000)=3.677494;2exv5:layout=8120,109.1,16,44.6,32.7,15,120.1,121.9;jgupf:layout=3930,119.4,5.6,-21.4,-15.3,15,120.1,121.9;232r6:layout=3530,71.4,0,47.6,82,15,120.1,121.9;we4p2:layout=2450,37.3,0,47.6,82,15,120.1,121.9;#=wc0l7g",
+  "touches": "0=1;0:9n1a6=1;1=1;1:9n1a6=1;2=1;2:jgupf=1;2:232r6=1;2:we4p2=1;3=1;3:jgupf=1;3:232r6=1;3:we4p2=1",
+  "strength": "formed=",
+  "answer": "source=di1mo5q2166136261;axis=z;solid=3689300012;strength=2585924102;up=[0,0,1];asked=281433646;seconds=17",
+  "edges": "16502y=x 102.2~102.2 50~55 near max:55 max:55,y 47.6~47.6 40.71~54.49 middle min:40.71 max:54.49,z 82~82 59~105 middle min0:63.7 max0:100.3|gear_bore hole [-1,0,0] from [47,29.3,63.7] to [55,65.9,100.3] 0t7z-lpm3-69-@ha5x;4e747t=x 59~59 50~55 near max:55 max:55,y 47.6~47.6 40.71~54.49 middle min:40.71 max:54.49,z 82~82 59~105 middle min0:63.7 max0:100.3|gear_bore hole [-1,0,0] from [47,29.3,63.7] to [55,65.9,100.3] 0t7z-lpm3-69-@ha5x"
+ },
+ "partBox": [
+  [40,-44.48,0],
+  [55,75.6,121.91]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Viti piatto",
+   "faces": [
+    "deck_screws hole [1,0,0] from [47,-35.7,4.3] to [53.4,-32.3,7.7] 0t7z-lbb2-314-1uxx-hgdo-@kc2c",
+    "deck_screws hole [1,0,0] from [47,-11.7,4.3] to [53.4,-8.3,7.7] 0t7z-nbtd-314-p2vt-hgdo-@7t4r",
+    "deck_screws hole [1,0,0] from [47,22.3,4.3] to [53.4,25.7,7.7] 0t7z-bkrc-314-4b3v-1uxx-@p2qa",
+    "deck_screws hole [1,0,0] from [47,50.3,4.3] to [53.4,53.7,7.7] 0t7z-u0wb-314-hgdo-1uxx-@wxt5"
+   ]
+  },
+  {
+   "name": "Viti traversa",
+   "faces": [
+    "brace_screws hole [1,0,0] from [47,66.3,22.3] to [53.4,69.7,25.7] 0t7z-kx01-314-3rry-hbea-@ex44",
+    "brace_screws hole [1,0,0] from [47,66.3,48.3] to [53.4,69.7,51.7] 0t7z-beti-314-06fj-hbea-@tnyj",
+    "brace_screws hole [1,0,0] from [47,66.3,107.3] to [53.4,69.7,110.7] 0t7z-bqqz-314-3rry-06fj-@up2a"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motore e riduttore",
+   "faces": [
+    "gear_screws hole [-1,0,0] from [50,40.71,59] to [55,44.11,62.4] 0t7z-em1k-314-i6dn-abjr-@r3r5",
+    "gear_screws hole [-1,0,0] from [50,51.09,101.6] to [55,54.49,105] 0t7z-f6c8-314-abjr-i6dn-@lwmi"
+   ],
+   "through": ["102.2 mm","47.6 mm","82 mm"],
+   "force": ["11.04 N",0,"-14.71 N"]
+  },
+  {
+   "name": "Tiro della cinghia",
+   "faces": [
+    "gear_screws hole [-1,0,0] from [50,40.71,59] to [55,44.11,62.4] 0t7z-em1k-314-i6dn-abjr-@r3r5",
+    "gear_screws hole [-1,0,0] from [50,51.09,101.6] to [55,54.49,105] 0t7z-f6c8-314-abjr-i6dn-@lwmi"
+   ],
+   "through": ["59 mm","47.6 mm","82 mm"],
+   "force": [0,"-112 N",0]
+  }
+ ]
+}

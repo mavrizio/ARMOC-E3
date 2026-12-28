@@ -1,0 +1,110 @@
+partdown 3
+part "Base" {
+  material "PETG"
+  color "#4b5563"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 4 mm in 3..6 mm "Spessore pareti"
+  // why: cuscinetti 6808-2RS, 40 x 52 x 7 mm
+  param bearing_d = 52.1 mm in 51.8..52.5 mm "Sede cuscinetti rotazione"
+  param xt_w = 16.6 mm in 15..20 mm "Larghezza foro XT60"
+  param xt_h = 9 mm in 8..14 mm "Altezza foro XT60"
+
+  // Profilo a leggio, faccia frontale inclinata
+  sketch side_view on yz { profile = polygon([[-106.375 mm, 7 mm], [68 mm, 7 mm], [68 mm, 100 mm], [-56 mm, 100 mm]]) }
+  body = extrude(side_view, 170 mm, both: true)
+  back_corners = fillet(edges(body.back, body.left + body.right), 14 mm)
+  top_edge = chamfer(edges(body.top, body.back + back_corners + body.left + body.right), 1.5 mm)
+  // Vano interno, aperto sotto; davanti restano 9 mm per pannello e battuta
+  sketch room_view on yz { room = polygon([[-96.14 mm, 6 mm], [68 mm - wall, 6 mm], [68 mm - wall, 96 mm], [-47.4 mm, 96 mm]]) }
+  room = cut(room_view, both: true, depth: 170 mm - 2 * wall)
+
+  // Mensole a 45 gradi sopra le colonne davanti: si stampano senza supporti
+  sketch gusset_view on xz(90 mm) { gussets = polygon([[-82 mm, 18 mm], [-73 mm, 18 mm], [-73 mm, 19 mm], [-82 mm, 28 mm]]) + polygon([[82 mm, 18 mm], [73 mm, 18 mm], [73 mm, 19 mm], [82 mm, 28 mm]]) }
+  front_gussets = extrude(gusset_view, 10 mm, both: true)
+  sketch gusset_view_b on xz(73 mm) { gussets_b = polygon([[-82 mm, 18 mm], [-73 mm, 18 mm], [-73 mm, 19 mm], [-82 mm, 28 mm]]) + polygon([[82 mm, 18 mm], [73 mm, 18 mm], [73 mm, 19 mm], [82 mm, 28 mm]]) }
+  back_gussets = extrude(gusset_view_b, 10 mm, both: true)
+
+  // Sede del pannello e apertura dietro
+  frame slope = place(origin: [-26 mm, -81.015 mm, 55.915 mm], z: [0, -0.8793, 0.4763], x: [1, 0, 0])
+  sketch panel_plan on slope { panel = rect(162 mm, 107 mm, center: [26 mm, -6 mm]) }
+  panel_seat = cut(panel_plan, depth: 4 mm)
+  sketch opening_plan on slope { opening = rect(147 mm, 111 mm, center: [26.0 mm, -10 mm]) }
+  opening = cut(opening_plan, depth: 14 mm)
+
+  // Alloggiamento della ralla: due cuscinetti distanti 24.5 mm
+  sketch hub_plan on xy(67 mm) { hub_ring = circle(d: 63 mm) }
+  hub = extrude(hub_plan, 31 mm)
+  hub_bore = hole(body.top, at: [0, 0], d: 46.5 mm, counterbore_d: bearing_d, counterbore_depth: 7.5 mm)
+  // Smusso che lascia una battuta stretta: si stampa senza supporti
+  seat_relief = chamfer(edges(hub_bore.counterbore_floor, hub_bore.wall), 1.9 mm)
+  low_seat = hole(hub.start, at: [0, 0], d: bearing_d, depth: 8 mm)
+
+  // Tre staffe che reggono la piastra del motore; viti accanto al motore, raggiungibili da sotto
+  sketch mount_plan on xy(53 mm) {
+    post_a = rect(12 mm, 9 mm, center: [76 mm, 31 mm], corner: 1 mm)
+    post_b = rect(12 mm, 9 mm, center: [76 mm, 45 mm], corner: 1 mm)
+    post_c = rect(9 mm, 22 mm, center: [23 mm, 54.6 mm], corner: 1 mm)
+    mounts = post_a + post_b + post_c
+  }
+  mounts = extrude(mount_plan, 44 mm)
+  mount_inserts = hole(mounts.start.near([74.4 mm, 31 mm, 53 mm]), at: [[74.4 mm, -31 mm], [74.4 mm, -45 mm], [23.2 mm, -46 mm], [23.2 mm, -58 mm]], d: 4 mm, depth: 7 mm)
+
+  // Colonne per fondo e zampe
+  sketch column_plan on xy(7 mm) { columns = repeat(rect(9 mm, 10 mm, corner: 1 mm), at: [[-77.5 mm, 22 mm], [77.5 mm, 22 mm], [-77.5 mm, 54 mm], [77.5 mm, 54 mm]]) }
+  columns = extrude(column_plan, 90 mm)
+  sketch front_column_plan on xy(7 mm) { front_columns = repeat(rect(9 mm, 10 mm, corner: 1 mm), at: [[-77.5 mm, -90 mm], [77.5 mm, -90 mm], [-77.5 mm, -73 mm], [77.5 mm, -73 mm]]) }
+  front_columns = extrude(front_column_plan, 12 mm)
+  floor_inserts = hole(columns.start.near([-77 mm, 22 mm, 7 mm]), at: [[-77 mm, -22 mm], [77 mm, -22 mm], [-77 mm, -54 mm], [77 mm, -54 mm], [-77 mm, 90 mm], [77 mm, 90 mm], [-77 mm, 73 mm], [77 mm, 73 mm]], d: 4 mm, depth: 8 mm)
+
+  // Inserti per il pannello
+  sketch panel_insert_plan on slope { dots = repeat(circle(d: 4 mm), at: [[-51.2 mm, 42 mm], [103.2 mm, 42 mm], [-51.2 mm, -7 mm], [103.2 mm, -7 mm], [-51.2 mm, -46 mm], [103.2 mm, -46 mm]]) }
+  panel_inserts = cut(panel_insert_plan, depth: 10.5 mm)
+
+  // Retro: alimentazione, fusibile e ventola
+  sketch xt_plan on body.back { slot60 = rect(xt_w, xt_h, center: [-12 mm, 32 mm], corner: 1 mm) }
+  xt_opening = cut(xt_plan, depth: 5 mm)
+  xt_screws = hole(body.back, at: [[-22.25 mm, 32 mm], [-1.75 mm, 32 mm]], d: 2.8 mm, depth: 5 mm)
+  fuse_hole = hole(body.back, at: [15 mm, 32 mm], d: 12.4 mm, depth: 5 mm)
+  sketch grille_plan on body.back { grille = repeat(slot(from: [-13 mm, 0], to: [13 mm, 0], width: 3.4 mm), at: row(from: [47 mm, 26 mm], to: [47 mm, 54 mm], count: 5)) }
+  grille = cut(grille_plan, depth: 5 mm)
+  fan_screws = hole(body.back, at: grid(center: [47 mm, 40 mm], count: [2, 2], step: [32 mm, 32 mm]), d: 3.4 mm, depth: 5 mm)
+  // Finestra larga per USB e SD: la V1.1.5 puo averle in punti diversi
+  sketch port_plan on body.left { ports = rect(46 mm, 17 mm, center: [48 mm, 19 mm], corner: 2 mm) }
+  port_opening = cut(port_plan, depth: 5 mm)
+  // Finestra per la spina USB-C dell'ESP32: ci entra anche il guscio del connettore
+  sketch usb_plan on body.right { usb_window = rect(15 mm, 8.5 mm, center: [-51.5 mm, 14.75 mm], corner: 2.5 mm) }
+  usb_opening = cut(usb_plan, depth: 5 mm)
+  // Feritoie: l'aria entra dai fianchi ed esce dietro
+  sketch vent_plan on yz { vents = repeat(slot(from: [0, 0], to: [10 mm, 21 mm], width: 3.2 mm), at: row(from: [-42 mm, 42 mm], to: [8 mm, 42 mm], count: 6)) }
+  vents = cut(vent_plan)
+  // Inserti del fermo di rotazione, riportato: cosi la base si stampa capovolta
+  sketch boss_plan on xy(90 mm) { stop_bosses = circle(d: 9 mm, center: [-13 mm, 52.4 mm]) + circle(d: 9 mm, center: [13 mm, 52.4 mm]) }
+  stop_bosses = extrude(boss_plan, 7 mm)
+  stop_inserts = hole(body.top, at: [[-13 mm, 52.4 mm], [13 mm, 52.4 mm]], d: 4 mm, depth: 7 mm)
+
+  // Sostegno del finecorsa di rotazione: lo preme un dente sotto la puleggia grande
+  frame web_at = place(origin: [-56.280 mm, 31.712 mm, 65 mm], z: [0, 0, 1], x: [0.49090, 0.87121, 0])
+  sketch web_plan on web_at { web_area = rect(24 mm, 9 mm, corner: 2 mm) }
+  switch_web = extrude(web_plan, 32 mm)
+  frame posts_at = place(origin: [-56.280 mm, 31.712 mm, 61.2 mm], z: [0, 0, 1], x: [0.49090, 0.87121, 0])
+  sketch switch_posts_plan on posts_at { posts_area = rect(6.4 mm, 9 mm, center: [-8.2 mm, 0], corner: 1 mm) + rect(6.4 mm, 9 mm, center: [8.2 mm, 0], corner: 1 mm) }
+  switch_posts = extrude(switch_posts_plan, 5 mm)
+  frame switch_floor = place(origin: [-56.280 mm, 31.712 mm, 61.2 mm], z: [0, 0, -1], x: [0.49090, 0.87121, 0])
+  // Fori pilota: la vite M2.5 si fa il filetto
+  sketch switch_dots on switch_floor { pilots = circle(d: 2.1 mm, center: [-7.5 mm, 0]) + circle(d: 2.1 mm, center: [7.5 mm, 0]) }
+  switch_pilots = cut(switch_dots, depth: 11 mm)
+
+  // why: si stampa capovolta, piano superiore sul piatto
+  frame print_bed = place(body.top, at: [0, 0])
+  frame stop_seat = place(origin: [0, 0, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn_seat = place(origin: [0, 0, 106 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame panel_frame = place(origin: [-26 mm, -77.498 mm, 54.01 mm], z: [0, -0.8793, 0.4763], x: [1, 0, 0])
+  frame xt_seat = place(origin: [12 mm, 68 mm, 32 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame fuse_seat = place(origin: [-15 mm, 68 mm, 32 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame fan_seat = place(origin: [-47 mm, 64 mm, 40 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame fan_screw_seats = axis(fan_screws, at: body.back)
+  frame bearing_seats_high = place(origin: [0, 0, 92.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_seats_low = place(origin: [0, 0, 68 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

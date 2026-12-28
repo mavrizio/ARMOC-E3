@@ -1,0 +1,11 @@
+partdown 3
+part "Provino cuscinetti 608 e 625" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 5, infill: 40)
+  sketch plan on xy { a = rect(56 mm, 30 mm, center: [4 mm, 0], corner: 5 mm) }
+  plate = extrude(plan, 9 mm)
+  seat_608 = hole(plate.end, at: [-9 mm, 0], d: 17 mm, counterbore_d: 22.08 mm, counterbore_depth: 7 mm)
+  seat_625 = hole(plate.end, at: [19 mm, 0], d: 13 mm, counterbore_d: 16.08 mm, counterbore_depth: 5 mm)
+  frame print_bed = place(plate.start, at: [0, 0])
+}

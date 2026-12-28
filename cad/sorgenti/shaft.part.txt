@@ -1,0 +1,11 @@
+partdown 3
+part "Albero della puleggia 8 mm" {
+  param length = 41 mm in 40..120 mm "Lunghezza"
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Barra rettificata 8 mm, lunghezza {length:mm}"
+  sketch plan on xy { bar = circle(d: 8 mm) }
+  bar = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
