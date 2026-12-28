@@ -162,7 +162,7 @@ Data: ____________ File caricato: ____________
 | 5. Motore su Z | OK | |
 | 5. Motore su E0 | OK | |
 | 6. Tenuta e temperatura dei driver | | |
-| 7. Servo su PB0 | | |
+| 7. Servo su PB0 | OK | con la v0.4.1; la v0.4.0 si bloccava all'attivazione |
 | 8. Seriale su PB11 | | |
 
 ## Riferimenti

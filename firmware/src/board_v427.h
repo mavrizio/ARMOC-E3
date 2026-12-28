@@ -159,7 +159,9 @@ inline void writeServo(uint16_t microseconds) {
             return;
         }
         timer = new HardwareTimer(TIM3);
-        timer->setMode(3, TIMER_OUTPUT_COMPARE_PWM1, servoPin);
+        // Plain PB_0 means TIM1 in the core pin map: ALT1 is TIM3 channel 3. A
+        // mismatch ends in Error_Handler(), which hangs the firmware.
+        timer->setMode(3, TIMER_OUTPUT_COMPARE_PWM1, PB_0_ALT1);
         timer->setOverflow(20000, MICROSEC_FORMAT);
         timer->setCaptureCompare(3, microseconds, MICROSEC_COMPARE_FORMAT);
         timer->resume();
