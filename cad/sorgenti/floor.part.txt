@@ -27,13 +27,14 @@ part "Fondo" {
   post_inserts = hole(posts.end.near([far - row_x, low_y + edge_y, level]), at: board_holes, d: 4 mm, depth: 6 mm)
   // Fori per le viti che prendono insieme zampe, fondo e base
   leg_screws = hole(plate.end, at: [[-77 mm, 22 mm], [77 mm, 22 mm], [-77 mm, 54 mm], [77 mm, 54 mm], [-77 mm, -90 mm], [77 mm, -90 mm], [-77 mm, -73 mm], [77 mm, -73 mm]], d: 3.4 mm)
-  // Convertitore da 24 V per il servo: interassi da controllare
+  // Moduli piccoli: preforo per viti autofilettanti, senza inserti. Interassi provati sul pezzo stampato
+  param pilot_d = 2 mm in 1.8..2.4 mm "Preforo viti autofilettanti"
   param conv_x = 30.6 mm in 20..40 mm "Convertitore, interasse lungo"
   param conv_y = 16.3 mm in 10..30 mm "Convertitore, interasse corto"
   param conv_at = -13 mm in -28..-10 mm "Convertitore, posizione avanti o dietro"
   sketch conv_plan on xy(6.5 mm) { conv_posts = circle(d: 7 mm, center: [48 mm - conv_x / 2, conv_at + conv_y / 2]) + circle(d: 7 mm, center: [48 mm + conv_x / 2, conv_at - conv_y / 2]) }
   conv_posts = extrude(conv_plan, 5.5 mm)
-  conv_inserts = hole(conv_posts.end.near([48 mm - conv_x / 2, conv_at + conv_y / 2, 12 mm]), at: [[48 mm - conv_x / 2, conv_at + conv_y / 2], [48 mm + conv_x / 2, conv_at - conv_y / 2]], d: 4 mm, depth: 5 mm)
+  conv_pilots = hole(conv_posts.end.near([48 mm - conv_x / 2, conv_at + conv_y / 2, 12 mm]), at: [[48 mm - conv_x / 2, conv_at + conv_y / 2], [48 mm + conv_x / 2, conv_at - conv_y / 2]], d: pilot_d, depth: 6.5 mm)
   // Cornice bassa che centra la zavorra
   sketch tray_plan on xy(6.5 mm) { tray = rect(95 mm, 49 mm, center: [-24 mm, 28.4 mm]) - rect(90.8 mm, 44.8 mm, center: [-24 mm, 28.4 mm]) }
   tray = extrude(tray_plan, 4.5 mm)
@@ -42,7 +43,7 @@ part "Fondo" {
   let sense_x = sensor.pitch / 2
   sketch sense_plan on xy(6.5 mm) { sense_posts = rect(6.6 mm, 6.6 mm, center: [sense[0] - sense_x - 0.6 mm, sense[1]], corner: 1.5 mm) + rect(6.6 mm, 6.6 mm, center: [sense[0] + sense_x + 0.6 mm, sense[1]], corner: 1.5 mm) }
   sense_posts = extrude(sense_plan, 5.5 mm)
-  sense_inserts = hole(sense_posts.end.near([sense[0] - sense_x - 3 mm, sense[1], 12 mm]), at: [[sense[0] - sense_x, sense[1]], [sense[0] + sense_x, sense[1]]], d: 4 mm, depth: 5 mm)
+  sense_pilots = hole(sense_posts.end.near([sense[0] - sense_x - 3 mm, sense[1], 12 mm]), at: [[sense[0] - sense_x, sense[1]], [sense[0] + sense_x, sense[1]]], d: pilot_d, depth: 6.5 mm)
   // Culla dell'ESP32-C3: appoggio al centro, angoli che lo fermano, file dei pin libere per i fili
   let usb_y = -51.5 mm
   let front = 79.2 mm
@@ -61,7 +62,7 @@ part "Fondo" {
   // Torrette del ponticello: restano 0.2 mm sotto la USB, cosi il ponticello la stringe
   sketch clip_plan on xy(6.5 mm) { clip_posts = circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y - 12.6 mm]) + circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y + 12.6 mm]) }
   clip_posts = extrude(clip_plan, 8.45 mm + radio.pcb_t)
-  clip_inserts = hole(clip_posts.end.near([front - 1 mm, usb_y - 12.6 mm, 16 mm]), at: [[front - 3.5 mm, usb_y - 12.6 mm], [front - 3.5 mm, usb_y + 12.6 mm]], d: 4 mm, depth: 6 mm)
+  clip_pilots = hole(clip_posts.end.near([front - 1 mm, usb_y - 12.6 mm, 16 mm]), at: [[front - 3.5 mm, usb_y - 12.6 mm], [front - 3.5 mm, usb_y + 12.6 mm]], d: pilot_d, depth: 7 mm)
   // Passaggi per una fascetta: tengono fermi i fili dei sensori
   sketch tie_plan on plate.end { tie_slots = rect(4 mm, 2 mm, center: [30 mm, -72 mm]) + rect(4 mm, 2 mm, center: [30 mm, -80 mm]) }
   tie_slots = cut(tie_plan)

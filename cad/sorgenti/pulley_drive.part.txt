@@ -5,6 +5,7 @@ part "Puleggia motrice 32 denti" {
   made by print(walls: 8, infill: 100, supports: true)
   or made by print(process: "SLS"), material "PA12"
   param socket_w = 20.25 mm in 18..22.6 mm "Sede per la chiave del riduttore"
+  param socket_h = 4.9 mm in 4.4..5.4 mm "Profondita della sede quadra"
   param bore_d = 8.1 mm in 7.9..8.4 mm "Foro per l'albero da 8"
   sketch hub_plan on xy { hub_shape = circle(d: 17 mm) }
   hub = extrude(hub_plan, 14 mm)
@@ -16,9 +17,12 @@ part "Puleggia motrice 32 denti" {
   teeth = extrude(teeth_plan, 11 mm)
   // Testa con la sede quadra: qui entra la chiave da 20 x 20
   sketch head_plan on xy(24.8 mm) { head_shape = circle(d: 35 mm) }
-  head = extrude(head_plan, 9.7 mm)
+  // why: la testa appoggia sul perno da 30 del riduttore, che sporge solo 0,2 mm dal cap fermo
+  head = extrude(head_plan, 10 mm)
   sketch socket_plan on head.end { socket_shape = rect(socket_w, socket_w, corner: 0.4 mm) }
-  socket = cut(socket_plan, depth: 3.9 mm)
+  socket = cut(socket_plan, depth: socket_h)
+  // Smusso a 45 gradi: fuori dal perno la puleggia si allontana dal cap e non lo tocca girando
+  cap_relief = chamfer(edges(head.end, head.sides), 2.6 mm)
   // Albero fino al cuscinetto del montante; in fondo la testa della vite M3
   bore = hole(hub.start, at: [0, 0], d: bore_d, depth: 25.6 mm)
   screw_hole = hole(socket.floor, at: [0, 0], d: 3.4 mm)

@@ -14,7 +14,7 @@ in 3D: un braccio palettizzatore a 3 assi con pinza.
 | Parte | Stato |
 |---|---|
 | Firmware di banco | v0.3.0, prova un motore alla volta |
-| Meccanica | progettata e verificata al calcolatore, **in stampa i primi provini** |
+| Meccanica | progettata e verificata al calcolatore, **primi provini stampati e provati** |
 | Riduttori 4:1 | in montaggio, da provare al banco |
 | Firmware del braccio | da scrivere |
 

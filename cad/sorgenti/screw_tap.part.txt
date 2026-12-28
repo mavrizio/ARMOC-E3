@@ -1,0 +1,14 @@
+partdown 3
+part "Vite autofilettante 2,6" {
+  param length = 6 mm in 5..10 mm "Lunghezza"
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  // rough: diametro commerciale adatto al preforo da 2 mm; il gambo e disegnato al nocciolo
+  designation "Vite autofilettante per plastica 2,6 x {length:mm}, testa bombata"
+  sketch half on xz { half_shape = polygon([[0, -length], [0.6 mm, -length], [0.98 mm, 1 mm - length], [0.98 mm, 0], [2.4 mm, 0], [2.2 mm, 0.9 mm], [1.4 mm, 1.7 mm], [0, 1.7 mm]]) }
+  screw = revolve(half, axis: y)
+  sketch cross_plan on xy(1.7 mm) { cross_shape = rect(2.2 mm, 0.5 mm) + rect(0.5 mm, 2.2 mm) }
+  cross = cut(cross_plan, depth: 0.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

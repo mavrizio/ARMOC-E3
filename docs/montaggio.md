@@ -22,14 +22,14 @@ ESP32-C3 SuperMini: circuito 22,5 mm × 18 mm, spesso 1,2 mm. ADXL345: fori dal 
 
 **Prova la chiave del riduttore**  
 Misura la chiave dell'uscita: 20 mm di lato, alta 4 mm. Misura il corpo con spacer e cap: 37 mm.  
-Stampa una puleggia motrice: la chiave deve entrare a mano, senza gioco. Se balla, stringi la sede nella scheda Editor.
+Stampa una puleggia motrice: la chiave deve entrare a mano, senza gioco, e il bordo smussato non deve toccare il cap. Se balla, stringi la sede nella scheda Editor.
 
 **Controlla il contatto del fungo**  
 Deve essere NC e adatto ad almeno 5 A a 24 V in continua (DC). Il valore in alternata non basta.
 
 **Stampa prima un pezzo di prova**  
-Stampa un'asta di livellamento e prova un cuscinetto 625 nella sua sede: deve entrare a pressione con la morsa, senza crepe.  
-Se è lento o forza troppo, correggi le sedi in tutti i pezzi, poi stampa il resto.
+Le sedi dei cuscinetti 608 e 625 sono già provate in PETG e vanno bene.  
+Se cambi materiale o stampante, ristampa prima il provino.
 
 **Scegli la stampante**  
 Tutto entra nel piatto da 180 mm della A1 mini. Braccio e avambraccio ci stanno solo in diagonale.  
@@ -38,11 +38,21 @@ Base e fondo lasciano 2–5 mm per lato: meglio la Kobra X, che dà spazio al br
 Il piatto [`01_provini.3mf`](../cad/stampa/A1_mini/01_provini.3mf) serve a queste prove: contiene le sedi di
 convertitore, ADXL345 ed ESP32, le sedi dei cuscinetti 608 e 625 e una puleggia motrice di prova.
 
+**Esito, 28 dicembre 2026 (PETG, A1 mini):**
+
+| Provino | Esito | Cosa è cambiato nel modello |
+|---|---|---|
+| Cuscinetti 608 e 625 | giusti | niente |
+| Interassi di LM2596, ADXL345 ed ESP32 | giusti | prefori da 2 mm per viti autofilettanti, al posto degli inserti |
+| Puleggia motrice, sede quadra | da approfondire di 1 mm | sede da 4,9 mm e smusso per non toccare il cap |
+
+La nuova puleggia si prova con [`01b_puleggia_prova.3mf`](../cad/stampa/A1_mini/01b_puleggia_prova.3mf).
+
 La **manopola** è già stata stampata e provata: il foro calza bene sull'alberino da 6 mm.
 
 ## Dopo la stampa
 
-- Togli i supporti dalla sede quadra delle due **pulegge motrici** e spiana il fondo: la chiave deve entrare fino in fondo.
+- Togli i supporti dalla sede quadra delle due **pulegge motrici** e spiana il fondo: la puleggia deve poggiare sul disco da 30 mm e girare senza sfiorare il cap.
 - Togli i supporti dalla finestra del servo nel **corpo pinza** e da sotto la **puleggia di rotazione**.
 - Nessun supporto deve toccare i denti delle pulegge.
 
@@ -64,8 +74,9 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | – | Tubetto alluminio 12 × 8 mm: 42, 16, 6, 6, 1, 1 mm |
 | – | Tubetto alluminio 8 × 5 mm: 10, 5, 1,5 mm |
 | 1 + 1 | Vite M8 × 120 e M8 × 50, con 2 dadi M8 autobloccanti |
-| 15 | Vite M3 × 6 a testa bombata |
-| 8 | Vite M3 × 8 a testa bombata |
+| 9 | Vite M3 × 6 a testa bombata |
+| 6 | Vite M3 × 8 a testa bombata |
+| 6 / 2 | Vite autofilettante per plastica 2,6 × 6 / 2,6 × 8, testa bombata (convertitore, ADXL345, ponticello ESP32) |
 | 14 | Vite M3 × 10 a testa bombata |
 | 19 | Vite M3 × 16 a testa bombata |
 | 8 / 14 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
@@ -75,7 +86,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
-| 56 + 12 | Inserto a caldo M3 × 5 e M3 × 4, foro 4 mm |
+| 56 + 4 | Inserto a caldo M3 × 5 e M3 × 4, foro 4 mm |
 | 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
 | 1 + 2 | Inserto a caldo M5 × 9,5 e M5 × 7, foro 6,4 mm |
 | 2 + 2 | Vite ad occhiello M4 × 10 e inserto M4 |
@@ -150,7 +161,8 @@ Tre per lato nella traversa posteriore.
 ### 3. Inserti in braccio, pinza e pannelli
 
 Tre M5: manovella, coda dell'avambraccio, codino del braccio.  
-Quattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, undici nel fondo, due nella mensola del polso.
+Quattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.  
+Convertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.
 
 ### 4. Cuscinetti di base e torretta
 
@@ -224,8 +236,8 @@ Metti già la cinghia larga sulla puleggia. Il perno della guancia entra nella c
 
 ### 17. Puleggia motrice destra
 
-Infila la puleggia da 32 denti nella cinghia, poi la sua sede quadra sulla chiave del riduttore, fino in fondo.  
-Vite M3 × 10 dal foro da 8, poi l'albero da 8 × 41 mm.  
+Infila la puleggia da 32 denti nella cinghia, poi la sede quadra sulla chiave, finché poggia sul disco da 30 mm.  
+Vite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × 41 mm.  
 Infine il rullo tendicinghia, ancora lento, sul dorso della cinghia.
 
 ### 18. Avvita la guancia destra al piatto
@@ -295,19 +307,19 @@ Porta la prolunga del servo lungo braccio e avambraccio con le fascette, larga a
 
 ### 29. Sensore di vibrazione sul polso
 
-Pin verso l'alto e verso l'esterno, componenti sotto. Due viti M3 × 6, strette bene: deve muoversi col polso.  
+Pin verso l'alto e verso l'esterno, componenti sotto. Due autofilettanti 2,6 × 6, strette senza spanare: deve muoversi col polso.  
 Il suo cavo segue quello del servo, con le stesse anse larghe ai giunti.
 
 ### 30. Scheda, convertitore e zavorra sul fondo
 
 USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.  
-Convertitore con due M3 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.
+Convertitore con due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.
 
 ### 31. Sensore ed ESP32 sul fondo
 
 Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.  
-Sensore coi pin in alto, due M3 × 6, senza biadesivo né gomma: falserebbero la misura.  
-ESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due M3 × 8.  
+Sensore coi pin in alto, due autofilettanti 2,6 × 6, senza biadesivo né gomma: falserebbero la misura.  
+ESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due autofilettanti 2,6 × 8.  
 Ferma i fili con una fascetta nelle due asole.
 
 ### 32. Display e manopola nel pannello

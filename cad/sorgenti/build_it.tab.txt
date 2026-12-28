@@ -195,7 +195,7 @@
   },
   {
    "title": "Prova la chiave del riduttore",
-   "note": "Misura la chiave dell'uscita: {gearbox.key_w as length} di lato, alta {gearbox.key_h as length}. Misura il corpo con spacer e cap: {gearbox.body_h as length}.\nStampa una puleggia motrice: la chiave deve entrare a mano, senza gioco. Se balla, stringi la sede nella scheda Editor."
+   "note": "Misura la chiave dell'uscita: {gearbox.key_w as length} di lato, alta {gearbox.key_h as length}. Misura il corpo con spacer e cap: {gearbox.body_h as length}.\nStampa una puleggia motrice: la chiave deve entrare a mano, senza gioco, e il bordo smussato non deve toccare il cap. Se balla, stringi la sede nella scheda Editor."
   },
   {
    "title": "Controlla il contatto del fungo",
@@ -203,7 +203,7 @@
   },
   {
    "title": "Stampa prima un pezzo di prova",
-   "note": "Stampa un'asta di livellamento e prova un cuscinetto 625 nella sua sede: deve entrare a pressione con la morsa, senza crepe.\nSe è lento o forza troppo, correggi le sedi in tutti i pezzi, poi stampa il resto."
+   "note": "Le sedi dei cuscinetti 608 e 625 sono già provate in PETG e vanno bene.\nSe cambi materiale o stampante, ristampa prima il provino."
   },
   {
    "title": "Scegli la stampante",
@@ -342,7 +342,7 @@
   },
   {
    "title": "Inserti in braccio, pinza e pannelli",
-   "note": "Tre M5: manovella, coda dell'avambraccio, codino del braccio.\nQuattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, undici nel fondo, due nella mensola del polso.",
+   "note": "Tre M5: manovella, coda dell'avambraccio, codino del braccio.\nQuattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.\nConvertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.",
    "moves": [
     {
      "add": "arm_i",
@@ -394,34 +394,6 @@
      "add": "spring_insert",
      "on": "lower_arm",
      "from": "-x",
-     "by": "press",
-     "with": "soldering_iron"
-    },
-    {
-     "add": "conv_i",
-     "on": "floor",
-     "from": "+z",
-     "by": "press",
-     "with": "soldering_iron"
-    },
-    {
-     "add": "sense_a_i",
-     "on": "floor",
-     "from": "+z",
-     "by": "press",
-     "with": "soldering_iron"
-    },
-    {
-     "add": "clip_i",
-     "on": "floor",
-     "from": "+z",
-     "by": "press",
-     "with": "soldering_iron"
-    },
-    {
-     "add": "sense_b_i",
-     "on": "wrist",
-     "from": "+z",
      "by": "press",
      "with": "soldering_iron"
     }
@@ -943,7 +915,7 @@
   },
   {
    "title": "Puleggia motrice destra",
-   "note": "Infila la puleggia da 32 denti nella cinghia, poi la sua sede quadra sulla chiave del riduttore, fino in fondo.\nVite M3 × 10 dal foro da 8, poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento, sul dorso della cinghia.",
+   "note": "Infila la puleggia da 32 denti nella cinghia, poi la sede quadra sulla chiave, finché poggia sul disco da 30 mm.\nVite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento, sul dorso della cinghia.",
    "moves": [
     {
      "add": "drive_pulleys[0]",
@@ -1315,7 +1287,7 @@
   },
   {
    "title": "Sensore di vibrazione sul polso",
-   "note": "Pin verso l'alto e verso l'esterno, componenti sotto. Due viti M3 × 6, strette bene: deve muoversi col polso.\nIl suo cavo segue quello del servo, con le stesse anse larghe ai giunti.",
+   "note": "Pin verso l'alto e verso l'esterno, componenti sotto. Due autofilettanti 2,6 × 6, strette senza spanare: deve muoversi col polso.\nIl suo cavo segue quello del servo, con le stesse anse larghe ai giunti.",
    "moves": [
     {
      "add": "sensors[1]",
@@ -1333,7 +1305,7 @@
   },
   {
    "title": "Scheda, convertitore e zavorra sul fondo",
-   "note": "USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.\nConvertitore con due M3 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.",
+   "note": "USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.\nConvertitore con due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.",
    "moves": [
     {
      "add": "mainboard",
@@ -1368,7 +1340,7 @@
   },
   {
    "title": "Sensore ed ESP32 sul fondo",
-   "note": "Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.\nSensore coi pin in alto, due M3 × 6, senza biadesivo né gomma: falserebbero la misura.\nESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due M3 × 8.\nFerma i fili con una fascetta nelle due asole.",
+   "note": "Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.\nSensore coi pin in alto, due autofilettanti 2,6 × 6, senza biadesivo né gomma: falserebbero la misura.\nESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due autofilettanti 2,6 × 8.\nFerma i fili con una fascetta nelle due asole.",
    "moves": [
     {
      "add": "sensors[0]",

@@ -26,12 +26,13 @@ part "Polso livellato" {
   pin_hole = hole(pin.end, at: [18 mm, 31.2 mm], d: 5.2 mm)
   tool_screws = hole(flange.top, at: grid(center: [0, 0], count: [2, 2], step: [45 mm, 20 mm]), d: 3.4 mm)
   // Mensola per il secondo sensore, che misura le vibrazioni in punta
+  param pilot_d = 2 mm in 1.8..2.4 mm "Preforo viti autofilettanti"
   let sense_y = sensor.pitch / 2
   sketch shelf_plan on xy(-26 mm) { shelf = rect(12 mm, 25 mm, center: [32.5 mm, 0], corner: [0 mm, 3 mm, 3 mm, 0 mm]) }
   shelf = extrude(shelf_plan, 6 mm)
   sketch sense_plan on xy(-20.5 mm) { sense_posts = rect(6.6 mm, 6.6 mm, center: [34 mm, sense_y + 0.6 mm], corner: 1.5 mm) + rect(6.6 mm, 6.6 mm, center: [34 mm, -sense_y - 0.6 mm], corner: 1.5 mm) }
   sense_posts = extrude(sense_plan, 3.9 mm)
-  sense_inserts = hole(sense_posts.end.near([34 mm, sense_y + 3 mm, -16.6 mm]), at: [[34 mm, -sense_y], [34 mm, sense_y]], d: 4 mm, depth: 5 mm)
+  sense_pilots = hole(sense_posts.end.near([34 mm, sense_y + 3 mm, -16.6 mm]), at: [[34 mm, -sense_y], [34 mm, sense_y]], d: pilot_d, depth: 6.5 mm)
   frame sense_seat = place(origin: [34 mm, 0, -16.6 mm], z: [0, 0, 1], x: [0, -1, 0])
   frame print_bed = place(flange.bottom, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

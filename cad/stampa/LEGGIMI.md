@@ -9,6 +9,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | Piatto | Pezzi | Supporti | Filamento stimato |
 |---|---|---|---|
 | [`01_provini`](A1_mini/01_provini.3mf) | provino sedi elettronica, provino cuscinetti, puleggia motrice di prova, manopola, ponticello ESP32 | solo dal piatto, per la puleggia | 48 g |
+| [`01b_puleggia_prova`](A1_mini/01b_puleggia_prova.3mf) | puleggia motrice corretta, da provare sul riduttore | **solo dal piatto** | 17 g |
 | [`02_pinza_e_polso`](A1_mini/02_pinza_e_polso.3mf) | dito destro, dito sinistro, corpo pinza, polso, pignone servo 10d | **ovunque**, solo Corpo pinza | 88 g |
 | [`03_rotazione`](A1_mini/03_rotazione.3mf) | puleggia rotazione 120d, piastra motore rotazione, staffa finecorsa gomito, fermo rotazione, puleggia motrice 1 di 2, puleggia motrice 2 di 2 | **solo dal piatto**, tre pulegge | 83 g |
 | [`04_torretta`](A1_mini/04_torretta.3mf) | piatto girevole, montante | no | 148 g |
@@ -18,6 +19,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`08_traversa_e_triangolo`](A1_mini/08_traversa_e_triangolo.3mf) | traversa posteriore, triangolo | no | 47 g |
 | [`09_zampe_dietro`](A1_mini/09_zampe_dietro.3mf) | zampa dietro destra, zampa dietro sinistra | no | 52 g |
 | [`10_zampe_davanti`](A1_mini/10_zampe_davanti.3mf) | zampa davanti destra, zampa davanti sinistra | no | 42 g |
+| [`09_zampe`](A1_mini/09_zampe.3mf) | le quattro zampe insieme, **al posto** dei piatti 09 e 10 | no | 94 g |
 | [`11_aste`](A1_mini/11_aste.3mf) | asta di livellamento 1 di 2, asta di livellamento 2 di 2, asta motrice | no | 35 g |
 | [`12_pannello_frontale`](A1_mini/12_pannello_frontale.3mf) | pannello frontale | no | 38 g |
 | [`13_avambraccio`](A1_mini/13_avambraccio.3mf) | avambraccio | no | 97 g |
@@ -25,9 +27,10 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 84 g |
 | [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
 
-Totale circa 1463 g, senza supporti e scarti.
+Totale circa 1480 g, senza supporti e scarti.
 
 - **La puleggia motrice del piatto 01 è solo di prova**: ha ancora un bordo sospeso sui denti. Usala per controllare la sede quadra; quelle da montare sono nel piatto 03.
+- **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
 - **Staffa del finecorsa** (piatto 03): è alta 31 mm su una base stretta, aggiungi un brim.
 
@@ -47,7 +50,7 @@ Sono geometrie 3MF, non progetti già sezionati: stampante, piatto e filamento s
 Il file contiene pareti, riempimento e altezza dello strato di ogni pezzo.
 
 - **Bambu Studio** li mostra come intervallo di altezza: Processo › Oggetti, sotto il pezzo. Se non compaiono, impostali a mano dalla tabella.
-- **I supporti vanno sempre controllati**: lo slicer può ignorare quelli scritti nel file. Nell'anteprima non devono mai toccare i denti delle pulegge.
+- **I supporti vanno sempre controllati**: lo slicer può ignorare quelli scritti nel file. Nell'anteprima non devono mai toccare i denti delle pulegge: per loro scegli *normal(auto)* e *On build plate only*, non i supporti ad albero.
 - Asciuga il PETG e usa il piatto PEI ruvido.
 
 | Pezzo | Pareti | Riempimento | Strato | Supporti |

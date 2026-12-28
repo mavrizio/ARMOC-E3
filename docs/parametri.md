@@ -77,7 +77,10 @@ Massa in comune in un punto solo.
 | Alberino encoder | 6 mm, punta a 21,7 mm dal circuito | misurato, manopola stampata e provata |
 | ADXL345 | 20 × 16 mm, fori a 15 mm | misurato |
 | LM2596 | 43,4 × 21,4 mm | misurato |
-| LM2596, fori | 30,6 × 16,3 mm | da foto, qualche decimo |
+| LM2596, fori | 30,6 × 16,3 mm | da foto, provati sul pezzo stampato |
+| Prefori viti autofilettanti | 2 mm | scelti sul pezzo stampato; vite prevista da 2,6 mm |
+| Sedi dei cuscinetti 608 e 625 | 22,08 e 16,08 mm | provate in PETG |
+| Sede quadra della puleggia motrice | 20,25 mm, profonda 4,9 mm | approfondita dopo la prova, da riprovare |
 | ESP32-C3 SuperMini | 22,5 × 18 mm | confermato |
 | Display, fori | 88 × 65 mm | da foto, ±0,5 mm |
 | Display, circuito–faccia LCD | 9,3 mm | **ipotesi, da misurare** |
