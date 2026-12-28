@@ -11,7 +11,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`01_provini`](A1_mini/01_provini.3mf) | provino sedi elettronica, provino cuscinetti, puleggia motrice di prova, manopola, ponticello ESP32 | solo dal piatto, per la puleggia | 48 g |
 | [`01b_puleggia_prova`](A1_mini/01b_puleggia_prova.3mf) | puleggia motrice corretta, da provare sul riduttore | **solo dal piatto** | 17 g |
 | [`02_pinza_e_polso`](A1_mini/02_pinza_e_polso.3mf) | dito destro, dito sinistro, corpo pinza, polso, pignone servo 10d | **ovunque**, solo Corpo pinza | 88 g |
-| [`03_rotazione`](A1_mini/03_rotazione.3mf) | puleggia rotazione 120d, piastra motore rotazione, staffa finecorsa gomito, fermo rotazione, puleggia motrice 1 di 2, puleggia motrice 2 di 2 | **solo dal piatto**, tre pulegge | 83 g |
+| [`03_rotazione`](A1_mini/03_rotazione.3mf) | puleggia rotazione 120d, piastra motore rotazione, staffa finecorsa gomito, fermo rotazione, puleggia motrice 1 di 2, puleggia motrice 2 di 2 | **solo dal piatto**, due pulegge motrici | 83 g |
 | [`04_torretta`](A1_mini/04_torretta.3mf) | piatto girevole, montante | no | 148 g |
 | [`05_pulegge_spalla_gomito`](A1_mini/05_pulegge_spalla_gomito.3mf) | puleggia spalla 100d, puleggia gomito 100d manovella, morsetto cinghia 1 di 2, morsetto cinghia 2 di 2 | no | 80 g |
 | [`06_guancia_destra`](A1_mini/06_guancia_destra.3mf) | guancia destra | no | 63 g |
@@ -36,7 +36,8 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 05**: le due pulegge hanno ora la sede del morsetto, per usare la cinghia aperta. Se ne hai già stampata una versione precedente, va rifatta.
 - **Piatto 12**: il pannello ha la finestra dell'OLED sotto il fungo. Se ne hai già stampata una versione precedente, va rifatto.
 - **Piatto 15 (o K1)**: il fondo ha le torrette del relè e la zavorra 10 mm più indietro. Le versioni precedenti vanno rifatte.
-- **Piatto 16 (o K2)**: la ventola è 3,4 mm più in alto, sopra la zavorra. Le versioni precedenti vanno rifatte.
+- **Puleggia di rotazione** (piatto 03): il dente del finecorsa ora è a filo sotto e il pezzo poggia piatto, senza supporti. Le versioni precedenti vanno rifatte e non vanno d'accordo con la base nuova.
+- **Piatto 16 (o K2)**: la ventola è 3,4 mm più in alto, sopra la zavorra, e il finecorsa di rotazione 1,3 mm. Le versioni precedenti vanno rifatte.
 - **Piatto 17**: mensola del relè, nuova. Il piatto K1 la contiene già.
 - **Staffa del finecorsa** (piatto 03): ha ora un po' di gioco per le teste delle viti. È alta 31 mm su una base stretta, aggiungi un brim.
 
@@ -66,7 +67,7 @@ Il file contiene pareti, riempimento e altezza dello strato di ogni pezzo.
 | fondo | 3 | 25% | 0,2 mm | – |
 | manopola | 4 | 30% | 0,16 mm | – |
 | piastra motore rotazione | 5 | 50% | 0,2 mm | – |
-| puleggia rotazione 120d | 5 | 40% | 0,2 mm | solo dal piatto |
+| puleggia rotazione 120d | 5 | 40% | 0,2 mm | – |
 | piatto girevole | 6 | 40% | 0,2 mm | – |
 | montante | 5 | 40% | 0,2 mm | – |
 | puleggia spalla 100d | 6 | 50% | 0,2 mm | – |

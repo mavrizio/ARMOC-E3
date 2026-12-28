@@ -86,14 +86,14 @@ part "Base" {
   stop_bosses = extrude(boss_plan, 7 mm)
   stop_inserts = hole(body.top, at: [[-13 mm, 52.4 mm], [13 mm, 52.4 mm]], d: 4 mm, depth: 7 mm)
 
-  // Sostegno del finecorsa di rotazione: lo preme un dente sotto la puleggia grande
+  // Sostegno del finecorsa di rotazione: lo preme un dente sul bordo basso della puleggia grande
   frame web_at = place(origin: [-56.280 mm, 31.712 mm, 65 mm], z: [0, 0, 1], x: [0.49090, 0.87121, 0])
   sketch web_plan on web_at { web_area = rect(24 mm, 9 mm, corner: 2 mm) }
   switch_web = extrude(web_plan, 32 mm)
-  frame posts_at = place(origin: [-56.280 mm, 31.712 mm, 61.2 mm], z: [0, 0, 1], x: [0.49090, 0.87121, 0])
+  frame posts_at = place(origin: [-56.280 mm, 31.712 mm, 62.5 mm], z: [0, 0, 1], x: [0.49090, 0.87121, 0])
   sketch switch_posts_plan on posts_at { posts_area = rect(6.4 mm, 9 mm, center: [-8.2 mm, 0], corner: 1 mm) + rect(6.4 mm, 9 mm, center: [8.2 mm, 0], corner: 1 mm) }
   switch_posts = extrude(switch_posts_plan, 5 mm)
-  frame switch_floor = place(origin: [-56.280 mm, 31.712 mm, 61.2 mm], z: [0, 0, -1], x: [0.49090, 0.87121, 0])
+  frame switch_floor = place(origin: [-56.280 mm, 31.712 mm, 62.5 mm], z: [0, 0, -1], x: [0.49090, 0.87121, 0])
   // Fori pilota: la vite M2.5 si fa il filetto
   sketch switch_dots on switch_floor { pilots = circle(d: 2.1 mm, center: [-7.5 mm, 0]) + circle(d: 2.1 mm, center: [7.5 mm, 0]) }
   switch_pilots = cut(switch_dots, depth: 11 mm)
