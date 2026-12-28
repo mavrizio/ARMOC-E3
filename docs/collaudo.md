@@ -30,13 +30,19 @@ pio device monitor --port /dev/cu.PORTA
 1. A scheda spenta, lascia scollegati riscaldatori e motori e collega il
    pannello originale alla porta EXP1 del display, verificando orientamento e
    serigrafia. Alimenta la scheda con il suo alimentatore.
-2. Verifica la scritta ARMOC-E3. Ruota l'encoder nei due sensi, quindi premi e
-   rilascia. Controlla che il canale e il messaggio cambino.
+2. Verifica la scritta ARMOC-E3. Ruota l'encoder nei due sensi per scorrere
+   gli assi. Premi per aprire il menu Movimento, percorri le voci un
+   dentino alla volta e seleziona **Indietro** per tornare all'elenco.
 3. Invia `?` dal monitor seriale e verifica la risposta.
 4. Spegni la scheda e scollega anche l'USB. Collega un solo stepper, fissato
    sul banco e con l'albero libero, al connettore X. Rialimenta la scheda,
    seleziona X con `1` e invia `+` e `-` separatamente. Verifica i due
-   sensi di movimento e che l'albero torni libero a fine impulso.
+   sensi di movimento e che l'albero torni libero a fine impulso. Ripeti
+   anche dal menu Movimento, usando **Avvia +** e **Avvia -**.
+   Imposta poi una corsa più lunga e verifica l'arresto con un click.
+   Per calibrare il modo Giri, segna l'albero e prova 1,0 giro a bassa
+   velocità. Verifica gli impulsi per giro in base al motore e al
+   microstepping effettivi.
 5. Ripeti su Y, Z ed E0 con `2`, `3` e `4`, spegnendo e scollegando l'USB
    prima di spostare ogni connettore motore. Ripeti sulle altre schede e
    annota per ciascuna porta USB, velocità di upload e risultato dei test.
