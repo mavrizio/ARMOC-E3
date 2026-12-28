@@ -1,0 +1,24 @@
+partdown 3
+part "Morsetto cinghia" {
+  material "PETG"
+  color "#f4f1ea"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Raggio del dorso della cinghia montata sulla puleggia da 100 denti
+  param back_r = 32.2 mm in 31.8..32.6 mm "Raggio sul dorso della cinghia"
+  param thick = 6 mm in 5..6.5 mm "Spessore sopra la cinghia"
+  param width = 10 mm in 9..10.2 mm "Larghezza"
+  // why: 5 denti premuti per ogni capo, oltre alla finestra di 7 passi tra i due capi
+  param half_angle = 30 deg in 26..32 deg "Mezza apertura"
+  // Blocco curvo che preme i due capi della cinghia
+  sketch side_view on xz { side_shape = (circle(r: back_r + thick + 0.7 mm) - circle(r: back_r)) & polygon([[0, 0], [60 mm * tan(half_angle), 60 mm], [-60 mm * tan(half_angle), 60 mm]]) & rect(80 mm, back_r + thick, center: [0, (back_r + thick) / 2]) }
+  block = extrude(side_view, width, both: true)
+  // Smussi verso il microinterruttore e la guancia
+  sketch bevel_view on yz { bevel_cut = polygon([[width / 2 + 1 mm, 36.1 mm], [width / 2 + 1 mm, 41 mm], [width / 2 - 3.9 mm, 41 mm]]) + polygon([[-width / 2 - 1 mm, 36.1 mm], [-width / 2 - 1 mm, 41 mm], [-width / 2 + 3.9 mm, 41 mm]]) }
+  side_bevel = cut(bevel_view, axis: x)
+  // Due viti M3 svasate
+  screws = hole(block.top, at: [[-3.5 mm, 0], [3.5 mm, 0]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame screw_seats = axis(screws, at: block.top)
+  frame print_bed = place(block.start, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

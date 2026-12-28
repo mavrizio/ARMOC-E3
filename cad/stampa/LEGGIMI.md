@@ -13,7 +13,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`02_pinza_e_polso`](A1_mini/02_pinza_e_polso.3mf) | dito destro, dito sinistro, corpo pinza, polso, pignone servo 10d | **ovunque**, solo Corpo pinza | 88 g |
 | [`03_rotazione`](A1_mini/03_rotazione.3mf) | puleggia rotazione 120d, piastra motore rotazione, staffa finecorsa gomito, fermo rotazione, puleggia motrice 1 di 2, puleggia motrice 2 di 2 | **solo dal piatto**, tre pulegge | 83 g |
 | [`04_torretta`](A1_mini/04_torretta.3mf) | piatto girevole, montante | no | 148 g |
-| [`05_pulegge_spalla_gomito`](A1_mini/05_pulegge_spalla_gomito.3mf) | puleggia spalla 100d, puleggia gomito 100d manovella | no | 74 g |
+| [`05_pulegge_spalla_gomito`](A1_mini/05_pulegge_spalla_gomito.3mf) | puleggia spalla 100d, puleggia gomito 100d manovella, morsetto cinghia 1 di 2, morsetto cinghia 2 di 2 | no | 80 g |
 | [`06_guancia_destra`](A1_mini/06_guancia_destra.3mf) | guancia destra | no | 63 g |
 | [`07_guancia_sinistra`](A1_mini/07_guancia_sinistra.3mf) | guancia sinistra | no | 63 g |
 | [`08_traversa_e_triangolo`](A1_mini/08_traversa_e_triangolo.3mf) | traversa posteriore, triangolo | no | 47 g |
@@ -27,11 +27,12 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 84 g |
 | [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
 
-Totale circa 1480 g, senza supporti e scarti.
+Totale circa 1486 g, senza supporti e scarti.
 
 - **La puleggia motrice del piatto 01 è solo di prova**: ha ancora un bordo sospeso sui denti. Usala per controllare la sede quadra; quelle da montare sono nel piatto 03.
 - **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
+- **Piatto 05**: le due pulegge hanno ora la sede del morsetto, per usare la cinghia aperta. Se ne hai già stampata una versione precedente, va rifatta.
 - **Staffa del finecorsa** (piatto 03): è alta 31 mm su una base stretta, aggiungi un brim.
 
 ## Kobra X, 260 × 260 mm
@@ -81,6 +82,7 @@ Il file contiene pareti, riempimento e altezza dello strato di ogni pezzo.
 | puleggia motrice 32d | 8 | 100% | 0,2 mm | solo dal piatto |
 | traversa posteriore | 5 | 40% | 0,2 mm | – |
 | ponticello esp32 | 4 | 50% | 0,2 mm | – |
+| morsetto cinghia | 6 | 100% | 0,2 mm | – |
 
 Zampe, guance e dita hanno le stesse impostazioni a destra e a sinistra.
 Gli STL in [`STL/`](STL/) sono già appoggiati sul lato giusto, ma senza impostazioni. `_x2` vuol dire stampane due.

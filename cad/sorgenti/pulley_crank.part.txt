@@ -33,6 +33,14 @@ part "Puleggia gomito con manovella" {
   // Smusso che lascia una battuta stretta: si stampa senza supporti
   seat_relief = chamfer(edges(outer_seat.counterbore_floor, outer_seat.wall), 1.6 mm)
   inner_seat = hole(disc.start, at: [0, 0], d: bearing_d, depth: 7 mm)
+  // Morsetto della cinghia: spianata al centro della finestra e due inserti M3, lontano dalla cava a settore
+  // why: angolo multiplo di 3,6 gradi, cosi i capi cadono in un vano dei denti
+  sketch pad_plan on yz(34.2 mm) { pad_shape = polygon([[-23.642 mm, 20.928 mm], [-28.199 mm, 23.433 mm], [-34.895 mm, 11.253 mm], [-30.338 mm, 8.748 mm]]) }
+  clamp_pad = cut(pad_plan, from: -10.6 mm, depth: 10.6 mm)
+  frame pad_face = place(origin: [39.5 mm, -26.990 mm, 14.838 mm], z: [0, -0.87631, 0.48175], x: [1, 0, 0])
+  sketch insert_plan on pad_face { insert_dots = repeat(circle(d: 4 mm), at: [[0, -3.5 mm], [0, 3.5 mm]]) }
+  clamp_inserts = cut(insert_plan, depth: 7.8 mm)
+  frame clamp_seat = place(origin: [39.5 mm, 0, 0], z: [0, -0.87631, 0.48175], x: [1, 0, 0])
   frame print_bed = place(body.end, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame spring_pin = place(origin: [16 mm, crank, 0], z: [1, 0, 0], x: [0, 1, 0])

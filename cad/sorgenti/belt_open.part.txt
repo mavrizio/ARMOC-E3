@@ -1,0 +1,25 @@
+partdown 3
+part "Cinghia GT2 aperta" {
+  param r_big = 31.65 mm in 5..60 mm "Raggio interno grande"
+  param r_small = 9.97 mm in 5..60 mm "Raggio interno piccolo"
+  param centre = 59.6 mm in 30..120 mm "Interasse"
+  param thick = 0.5 mm in 0.4..1 mm "Spessore del dorso"
+  param width = 10 mm in 6..10 mm "Larghezza"
+  // why: 130 passi in tutto, 7 restano vuoti sotto il morsetto
+  param cut_length = 246 mm in 200..300 mm "Spezzone, 123 denti"
+  param pass_from = 110 deg in 100..130 deg "Inizio della fessura del disegno"
+  param pass_to = 238 deg in 220..245 deg "Fine della fessura del disegno"
+  color "#26282b"
+  mass 6 g
+  bought
+  designation "Cinghia GT2 aperta, spezzone {cut_length:mm}, larghezza {width:mm}"
+  let wrap = formula(a, b, is: circle(r: a) + circle(r: b, center: [centre, 0]) + polygon([[a * (a - b) / centre, a * sqrt(1 - (a - b) * (a - b) / centre / centre)], [centre + b * (a - b) / centre, b * sqrt(1 - (a - b) * (a - b) / centre / centre)], [centre + b * (a - b) / centre, -b * sqrt(1 - (a - b) * (a - b) / centre / centre)], [a * (a - b) / centre, -a * sqrt(1 - (a - b) * (a - b) / centre / centre)]]))
+  sketch plan on xy { outer = wrap(r_big + thick, r_small + thick)
+    inner = wrap(r_big, r_small)
+    belt_shape = outer - inner }
+  band = extrude(plan, width, both: true)
+  // Solo nel disegno: la cinghia non gira col braccio, quindi una fessura lascia passare le viti del morsetto. Quella vera non va tagliata cosi
+  sketch pass_plan on xy { pass_shape = circle(r: 36 mm) & polygon([[0, 0], [90 mm * cos(pass_from), 90 mm * sin(pass_from)], [-90 mm, 90 mm * sin(pass_from)], [-90 mm, 90 mm * sin(pass_to)], [90 mm * cos(pass_to), 90 mm * sin(pass_to)]]) }
+  passes = cut(pass_plan, depth: 3.4 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

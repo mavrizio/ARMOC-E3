@@ -25,6 +25,17 @@ Controllo: s = 20° e g = 15° danno r ≈ 239 mm e z ≈ 165 mm, come nel model
 | Spalla | 4:1 epicicloidale × 32:100 = 12,5:1 | 111,11 | 18°/s |
 | Gomito | 4:1 epicicloidale × 32:100 = 12,5:1 | 111,11 | 18°/s |
 
+### Cinghie di spalla e gomito
+
+Sono spezzoni di GT2 aperta, larga 10 mm, coi due capi chiusi da un morsetto sulla puleggia da 100 denti.
+
+- Sviluppo da chiudere: 130 passi, 260 mm. La cinghia ne copre 123 (246 mm), gli altri 7 sono la spianata sotto il morsetto.
+- La lunghezza si regola a scatti di un dente (2 mm) al morsetto; la tensione fine la dà il rullo, che recupera circa 1,3 mm.
+- La puleggia gira di 105° (spalla) o 90° (gomito) e la cinghia la abbraccia per circa 230°: il morsetto resta sempre nella parte abbracciata.
+- A fine corsa, dal bordo del morsetto al punto in cui la cinghia lascia la puleggia restano almeno 31°. Ogni capo ha almeno 13 denti in presa, 5 dei quali premuti dal morsetto.
+- Sulla puleggia motrice la presa non cambia: circa 13 denti su 32.
+- La rotazione usa una cinghia chiusa, 280 × 6 mm.
+
 ## Limiti
 
 | | Min | Max |
@@ -58,6 +69,7 @@ Sono calcoli, non misure. Il carico previsto è 250 g.
 | Guancia, scossa da 3 g sui motori | margine 3,3 (obiettivo 2) |
 | Braccio, spinta laterale | margine 3,5 |
 | Avambraccio, urto sul tavolo | margine 2,2; stampato male cederebbe |
+| Morsetto della cinghia, strappo a 126 N | margine 3,5 al calcolatore, circa 2 a mano (obiettivo 2) |
 | Inclinazione dell'asse della puleggia, scossa da 3 g | 0,27° con la traversa, 1,3° senza |
 
 Restano fuori viti, urti ripetuti, fatica, calore, vibrazioni e gioco del riduttore.

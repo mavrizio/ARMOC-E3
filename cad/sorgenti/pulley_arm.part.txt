@@ -19,6 +19,14 @@ part "Puleggia spalla 100 denti" {
   bearing_seat_cut = hole(body.start, at: [0, 0], d: 17 mm, counterbore_d: bearing_d, counterbore_depth: 7 mm)
   screws = hole(body.start, at: [[-15.155 mm, -8.750 mm], [-16.445 mm, 5.985 mm], [-3.039 mm, 17.234 mm], [11.249 mm, 13.406 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 9 mm)
   frame screw_seats = axis(screws, at: body.start)
+  // Morsetto della cinghia: spianata al centro della finestra e due inserti M3, lontano dalla cava a settore
+  // why: angolo multiplo di 3,6 gradi, cosi i capi cadono in un vano dei denti
+  sketch pad_plan on yz(-44.8 mm) { pad_shape = polygon([[-17.695 mm, 26.150 mm], [-21.485 mm, 29.710 mm], [-31.000 mm, 19.577 mm], [-27.210 mm, 16.018 mm]]) }
+  clamp_pad = cut(pad_plan, from: -10.6 mm, depth: 10.6 mm)
+  frame pad_face = place(origin: [-39.5 mm, -22.452 mm, 21.084 mm], z: [0, -0.72897, 0.68455], x: [1, 0, 0])
+  sketch insert_plan on pad_face { insert_dots = repeat(circle(d: 4 mm), at: [[0, -3.5 mm], [0, 3.5 mm]]) }
+  clamp_inserts = cut(insert_plan, depth: 7.8 mm)
+  frame clamp_seat = place(origin: [-39.5 mm, 0, 0], z: [0, -0.72897, 0.68455], x: [1, 0, 0])
   frame print_bed = place(body.end, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -67,7 +67,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 8 | Cuscinetto 625-2RS |
 | 4 | Cuscinetto 6706, 30 × 37 × 4 mm (due per riduttore) |
 | 4 | Cuscinetto flangiato F695-2RS (due per rullo tendicinghia), con rondelle |
-| 2 | Cinghia GT2 chiusa, 260 mm, larga 10 mm |
+| 2 | Spezzone di cinghia GT2 **aperta**, larga 10 mm, 246 mm (123 denti): basta un rotolo da 1 m |
 | 1 | Cinghia GT2 chiusa, 280 mm, larga 6 mm |
 | 1 | Puleggia GT2 20 denti, foro 5 mm (dalla Ender, se sfilabile) |
 | 2 | Barra rettificata 8 mm, lunga 41 mm |
@@ -79,14 +79,14 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 6 / 2 | Vite autofilettante per plastica 2,6 × 6 / 2,6 × 8, testa bombata (convertitore, ADXL345, ponticello ESP32) |
 | 14 | Vite M3 × 10 a testa bombata |
 | 19 | Vite M3 × 16 a testa bombata |
-| 8 / 14 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
+| 8 / 18 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
 | 4 | Vite M3 × 12 a testa cilindrica (corona del riduttore al motore) |
 | 6 | Vite M2.5 × 12, con 4 dadi (finecorsa) |
 | 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 25 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
-| 56 + 4 | Inserto a caldo M3 × 5 e M3 × 4, foro 4 mm |
+| 60 + 4 | Inserto a caldo M3 × 5 e M3 × 4, foro 4 mm |
 | 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
 | 1 + 2 | Inserto a caldo M5 × 9,5 e M5 × 7, foro 6,4 mm |
 | 2 + 2 | Vite ad occhiello M4 × 10 e inserto M4 |
@@ -161,7 +161,7 @@ Tre per lato nella traversa posteriore.
 ### 3. Inserti in braccio, pinza e pannelli
 
 Tre M5: manovella, coda dell'avambraccio, codino del braccio.  
-Quattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.  
+Quattro M3 nel braccio, due sulla spianata di ogni puleggia da 100 denti, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.  
 Convertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.
 
 ### 4. Cuscinetti di base e torretta
@@ -232,153 +232,168 @@ Vite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà
 
 Guancia sdraiata su due spessori alti 80 mm, motore in basso. Vite M8 × 120 da sotto.  
 In ordine: distanziale 1 mm, puleggia con manovella, distanziale 16, braccio, distanziale 1.  
-Metti già la cinghia larga sulla puleggia. Il perno della guancia entra nella cava curva.
+La cinghia si mette dopo. Il perno della guancia entra nella cava curva.
 
 ### 17. Puleggia motrice destra
 
-Infila la puleggia da 32 denti nella cinghia, poi la sede quadra sulla chiave, finché poggia sul disco da 30 mm.  
+Infila la sede quadra della puleggia da 32 denti sulla chiave, finché poggia sul disco da 30 mm.  
 Vite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × 41 mm.  
-Infine il rullo tendicinghia, ancora lento, sul dorso della cinghia.
+Infine il rullo tendicinghia, ancora lento e tutto lontano dalla puleggia motrice.
 
-### 18. Avvita la guancia destra al piatto
+### 18. Cinghia del gomito col suo morsetto
+
+Taglia dalla cinghia aperta uno spezzone di 123 denti (246 mm), con le forbici nel vano tra due denti. Le fibbie di rame non servono, e la fessura al centro della cinghia è solo nel disegno.  
+Passalo attorno alla puleggia motrice e ingrana i due capi dal primo vano intero ai due lati della spianata.  
+Morsetto sopra i due capi, due viti svasate M3 × 14. Stringile un po' per volta, finché preme bene la cinghia.
+
+### 19. Avvita la guancia destra al piatto
 
 Sorreggi il braccio. L'albero entra nel cuscinetto del montante.  
 Il motore sporge di lato: reggilo.  
 Porta il suo cavo dentro dalla finestra e fallo scendere nel foro centrale del piatto.  
 Quattro viti svasate M3 × 14.
 
-### 19. Prepara la guancia sinistra
+### 20. Prepara la guancia sinistra
 
 Colonnina M5 all'interno, vite svasata M5 × 14 da fuori, e rullo tendicinghia.  
 Subito dopo un'asta di livellamento, con M5 × 12: più tardi la vite resta coperta.  
-Cinghia, puleggia da 32 denti, vite M3 × 10 e albero come a destra.
+Puleggia da 32 denti, vite M3 × 10 e albero come a destra.  
+Taglia il secondo spezzone, uguale al primo, passalo attorno alla puleggia motrice e fermalo col nastro.
 
-### 20. Chiudi la torretta
+### 21. Chiudi la torretta
 
-Passa la cinghia sulla puleggia della spalla mentre accosti la guancia alla vite M8.  
+Accosta la guancia alla vite M8, coi due capi della cinghia liberi verso il davanti.  
 Quattro viti svasate M3 × 14, poi il dado M8.  
 Stringilo finché il gioco sparisce: il braccio deve ancora muoversi con un dito.  
 Infine aggancia le due molle ai loro occhielli, con le pinze: sono in tensione, usa gli occhiali.
 
-### 21. Traversa posteriore
+### 22. Traversa posteriore
 
 Infilala da dietro tra le due guance: sei viti svasate M3 × 14, tre per lato.  
 Tiene dritte le guance sotto il peso dei motori: non far girare il braccio senza.
 
-### 22. Tendi le due cinghie
+### 23. Cinghia della spalla col suo morsetto
 
+Togli il nastro e ingrana i due capi sulla puleggia della spalla, dal primo vano intero ai due lati della spianata.  
+Morsetto e due viti svasate M3 × 14, dal davanti.  
+Porta il braccio a fine corsa nei due versi: il morsetto non deve toccare niente.
+
+### 24. Tendi le due cinghie
+
+Il morsetto dà la lunghezza, il rullo la tensione.  
 Premi il rullo sul dorso della cinghia e stringi la sua vite: deve flettere di circa 2 mm.  
+Se il rullo arriva in fondo e la cinghia è ancora lenta, allontana un capo di un dente dalla spianata.  
 Muovi il braccio a mano: nessun dente deve saltare e la puleggia motrice non deve ballare sulla chiave.  
 Sotto le cinghie e tra le pulegge le dita si pizzicano: toglile prima di dare corrente.
 
-### 23. Avambraccio sul gomito
+### 25. Avambraccio sul gomito
 
 La forcella abbraccia la cima del braccio.  
 Metti il triangolo a sinistra, infila la vite M8 × 50 da destra e il dado a sinistra.  
 Stringi solo fino a togliere il gioco.
 
-### 24. Asta motrice sulla coda
+### 26. Asta motrice sulla coda
 
 Rondella da 1,5 mm tra coda e cuscinetto, poi vite M5 × 12 da destra nell'inserto.  
 Muovendo la puleggia destra, l'avambraccio deve seguire.
 
-### 25. Polso in punta all'avambraccio
+### 27. Polso in punta all'avambraccio
 
 Vite M5 × 40 da destra, dado a sinistra.  
 Il perno sporgente sta a sinistra, dallo stesso lato del triangolo.
 
-### 26. Chiudi le aste di livellamento
+### 28. Chiudi le aste di livellamento
 
 L'asta già montata sale al triangolo, l'altra va dal triangolo al polso.  
 Sul triangolo due M5 × 20 con dado; sul polso M5 × 25 con dado.  
 Muovi il braccio: la base del polso deve restare in piano.
 
-### 27. Dita e servo nella pinza
+### 29. Dita e servo nella pinza
 
 Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.  
 Servo GWS S03N da dietro, con quattro M4 × 12 e dadi.  
 Portalo a metà corsa col firmware o un tester per servo.  
 Avvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.
 
-### 28. Pinza sotto il polso
+### 30. Pinza sotto il polso
 
 Quattro viti M3 × 10 da sopra. Incolla la gomma sulle punte.  
 Porta la prolunga del servo lungo braccio e avambraccio con le fascette, larga ai giunti, poi giù nel foro centrale.
 
-### 29. Sensore di vibrazione sul polso
+### 31. Sensore di vibrazione sul polso
 
 Pin verso l'alto e verso l'esterno, componenti sotto. Due autofilettanti 2,6 × 6, strette senza spanare: deve muoversi col polso.  
 Il suo cavo segue quello del servo, con le stesse anse larghe ai giunti.
 
-### 30. Scheda, convertitore e zavorra sul fondo
+### 32. Scheda, convertitore e zavorra sul fondo
 
 USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.  
 Convertitore con due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.
 
-### 31. Sensore ed ESP32 sul fondo
+### 33. Sensore ed ESP32 sul fondo
 
 Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.  
 Sensore coi pin in alto, due autofilettanti 2,6 × 6, senza biadesivo né gomma: falserebbero la misura.  
 ESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due autofilettanti 2,6 × 8.  
 Ferma i fili con una fascetta nelle due asole.
 
-### 32. Display e manopola nel pannello
+### 34. Display e manopola nel pannello
 
 Viti M3 × 6 da dietro, appena strette.  
 Premi la manopola reggendo il circuito da dietro: deve girare e fare clic.
 
-### 33. Fungo di emergenza nel pannello
+### 35. Fungo di emergenza nel pannello
 
 Stacca contatto e dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.
 
-### 34. Cabla i 24 V: fusibile, poi fungo
+### 36. Cabla i 24 V: fusibile, poi fungo
 
 Alimentatore staccato dalla presa.  
 Rosso: XT60 → fusibile → contatto NC del fungo → + della scheda. Nero: XT60 → – della scheda.  
 Prendi l'ingresso del convertitore dopo il fungo, così si spegne anche il servo.  
 Usa i puntali e lascia 25 cm liberi verso il pannello.
 
-### 35. Regola il convertitore del servo
+### 37. Regola il convertitore del servo
 
 Regolalo a 5 V col tester prima di collegare il servo, poi mettici il condensatore in uscita, con la polarità giusta.  
 Il cavo del servo sale dal foro centrale con quelli dei motori.  
 Servo: rosso e nero al convertitore, segnale a un pin libero della scheda. Massa in comune con la scheda.
 
-### 36. Collega motori, finecorsa e ventola
+### 38. Collega motori, finecorsa e ventola
 
 Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I tre finecorsa allo stesso modo.  
 Segui le scritte sulla scheda: le posizioni nel disegno sono indicative.  
 Nel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato.  
 Passa i cavi lontano da cinghia e puleggia.
 
-### 37. Collega il display
+### 39. Collega il display
 
 Cavo piatto originale, sullo stesso attacco che aveva nella stampante. La tacca dà il verso.
 
-### 38. Collega i sensori all'ESP32
+### 40. Collega i sensori all'ESP32
 
 Usa la SPI per entrambi: SCL, SDA e SDO in comune, un filo CS per ciascuno. Alimentali a 3,3 V.  
 Evita i pin 2, 8 e 9, che servono all'avvio.  
 ESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.  
 Massa in comune con la scheda. Prima di chiudere prova che la spina USB-C entri a fondo.
 
-### 39. Controlla col tester, senza corrente
+### 41. Controlla col tester, senza corrente
 
 Fusibile montato, fungo rilasciato: il + dell'XT60 suona col + della scheda. Fungo premuto: non suona.  
 Tra + e – nessun corto stabile. Ricontrolla la polarità.
 
-### 40. Fondo e zampe
+### 42. Fondo e zampe
 
 Ogni coppia di viti M3 × 16 prende insieme zampa, fondo e base.  
 Servono contro il ribaltamento: non ometterle. Per lavori veloci avvita le zampe al tavolo, dai loro fori da 5 mm.
 
-### 41. Chiudi il pannello frontale
+### 43. Chiudi il pannello frontale
 
 Gira prima il braccio di lato.  
 Raccogli i cavi lontano dalla puleggia, poi sei viti svasate M3 × 8.  
 Gira la torretta a mano da un fermo all'altro: nessun cavo deve tirare.
 
-### 42. Prima prova, a bassa corrente
+### 44. Prima prova, a bassa corrente
 
 Motori a corrente ridotta e velocità minima. Prova prima il fungo.  
 Il fungo toglie corrente: le molle dovrebbero rallentare la caduta, ma il braccio scende. Sostienilo e tieni le mani lontane da aste e pulegge.  

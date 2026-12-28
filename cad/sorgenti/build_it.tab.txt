@@ -51,7 +51,8 @@
     "forearm.part",
     "finger.part",
     "knob.part",
-    "pinion.part"
+    "pinion.part",
+    "belt_clamp.part"
    ],
    "note": "Circa {parts.mass as mass}, più il 10%, per: {parts}",
    "inputs": [
@@ -241,7 +242,8 @@
   }
  ],
  "flexible": [
-  "main_belts",
+  "elbow_belt",
+  "shoulder_belt",
   "turn_belt",
   "fuse",
   "stop"
@@ -342,7 +344,7 @@
   },
   {
    "title": "Inserti in braccio, pinza e pannelli",
-   "note": "Tre M5: manovella, coda dell'avambraccio, codino del braccio.\nQuattro M3 nel braccio, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.\nConvertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.",
+   "note": "Tre M5: manovella, coda dell'avambraccio, codino del braccio.\nQuattro M3 nel braccio, due sulla spianata di ogni puleggia da 100 denti, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.\nConvertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.",
    "moves": [
     {
      "add": "arm_i",
@@ -355,6 +357,28 @@
      "add": "crank_insert",
      "on": "pulley_crank",
      "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "clamp_e_i",
+     "on": "pulley_crank",
+     "from": [
+      0,
+      -0.971,
+      0.239
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "clamp_s_i",
+     "on": "pulley_arm",
+     "from": [
+      0,
+      -0.919,
+      0.394
+     ],
      "by": "press",
      "with": "soldering_iron"
     },
@@ -874,7 +898,7 @@
   },
   {
    "title": "Impila la spalla sulla guancia destra",
-   "note": "Guancia sdraiata su due spessori alti 80 mm, motore in basso. Vite M8 × 120 da sotto.\nIn ordine: distanziale 1 mm, puleggia con manovella, distanziale 16, braccio, distanziale 1.\nMetti già la cinghia larga sulla puleggia. Il perno della guancia entra nella cava curva.",
+   "note": "Guancia sdraiata su due spessori alti 80 mm, motore in basso. Vite M8 × 120 da sotto.\nIn ordine: distanziale 1 mm, puleggia con manovella, distanziale 16, braccio, distanziale 1.\nLa cinghia si mette dopo. Il perno della guancia entra nella cava curva.",
    "moves": [
     {
      "add": "shoulder_bolt",
@@ -889,11 +913,6 @@
     {
      "add": "pulley_crank",
      "on": "cheek_r",
-     "from": "-x"
-    },
-    {
-     "add": "main_belts[0]",
-     "on": "pulley_crank",
      "from": "-x"
     },
     {
@@ -915,7 +934,7 @@
   },
   {
    "title": "Puleggia motrice destra",
-   "note": "Infila la puleggia da 32 denti nella cinghia, poi la sede quadra sulla chiave, finché poggia sul disco da 30 mm.\nVite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento, sul dorso della cinghia.",
+   "note": "Infila la sede quadra della puleggia da 32 denti sulla chiave, finché poggia sul disco da 30 mm.\nVite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento e tutto lontano dalla puleggia motrice.",
    "moves": [
     {
      "add": "drive_pulleys[0]",
@@ -956,6 +975,37 @@
    ]
   },
   {
+   "title": "Cinghia del gomito col suo morsetto",
+   "note": "Taglia dalla cinghia aperta uno spezzone di 123 denti ({belt_open.cut_length as length}), con le forbici nel vano tra due denti. Le fibbie di rame non servono, e la fessura al centro della cinghia è solo nel disegno.\nPassalo attorno alla puleggia motrice e ingrana i due capi dal primo vano intero ai due lati della spianata.\nMorsetto sopra i due capi, due viti svasate M3 × 14. Stringile un po' per volta, finché preme bene la cinghia.",
+   "moves": [
+    {
+     "add": "elbow_belt",
+     "on": "pulley_crank",
+     "from": "-x"
+    },
+    {
+     "add": "clamps[0]",
+     "on": "pulley_crank",
+     "from": [
+      0,
+      -0.971,
+      0.239
+     ]
+    },
+    {
+     "add": "clamp_e_s",
+     "on": "clamps[0]",
+     "from": [
+      0,
+      -0.971,
+      0.239
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
    "title": "Avvita la guancia destra al piatto",
    "note": "Sorreggi il braccio. L'albero entra nel cuscinetto del montante.\nIl motore sporge di lato: reggilo.\nPorta il suo cavo dentro dalla finestra e fallo scendere nel foro centrale del piatto.\nQuattro viti svasate M3 × 14.",
    "moves": [
@@ -975,7 +1025,7 @@
   },
   {
    "title": "Prepara la guancia sinistra",
-   "note": "Colonnina M5 all'interno, vite svasata M5 × 14 da fuori, e rullo tendicinghia.\nSubito dopo un'asta di livellamento, con M5 × 12: più tardi la vite resta coperta.\nCinghia, puleggia da 32 denti, vite M3 × 10 e albero come a destra.",
+   "note": "Colonnina M5 all'interno, vite svasata M5 × 14 da fuori, e rullo tendicinghia.\nSubito dopo un'asta di livellamento, con M5 × 12: più tardi la vite resta coperta.\nPuleggia da 32 denti, vite M3 × 10 e albero come a destra.\nTaglia il secondo spezzone, uguale al primo, passalo attorno alla puleggia motrice e fermalo col nastro.",
    "moves": [
     {
      "add": "level_post",
@@ -1036,17 +1086,12 @@
      "add": "idler_shafts[1]",
      "on": "drive_pulleys[1]",
      "from": "+x"
-    },
-    {
-     "add": "main_belts[1]",
-     "on": "drive_pulleys[1]",
-     "from": "+x"
     }
    ]
   },
   {
    "title": "Chiudi la torretta",
-   "note": "Passa la cinghia sulla puleggia della spalla mentre accosti la guancia alla vite M8.\nQuattro viti svasate M3 × 14, poi il dado M8.\nStringilo finché il gioco sparisce: il braccio deve ancora muoversi con un dito.\nInfine aggancia le due molle ai loro occhielli, con le pinze: sono in tensione, usa gli occhiali.",
+   "note": "Accosta la guancia alla vite M8, coi due capi della cinghia liberi verso il davanti.\nQuattro viti svasate M3 × 14, poi il dado M8.\nStringilo finché il gioco sparisce: il braccio deve ancora muoversi con un dito.\nInfine aggancia le due molle ai loro occhielli, con le pinze: sono in tensione, usa gli occhiali.",
    "moves": [
     {
      "add": "cheek_l",
@@ -1095,8 +1140,39 @@
    ]
   },
   {
+   "title": "Cinghia della spalla col suo morsetto",
+   "note": "Togli il nastro e ingrana i due capi sulla puleggia della spalla, dal primo vano intero ai due lati della spianata.\nMorsetto e due viti svasate M3 × 14, dal davanti.\nPorta il braccio a fine corsa nei due versi: il morsetto non deve toccare niente.",
+   "moves": [
+    {
+     "add": "shoulder_belt",
+     "on": "pulley_arm",
+     "from": "-x"
+    },
+    {
+     "add": "clamps[1]",
+     "on": "pulley_arm",
+     "from": [
+      0,
+      -0.919,
+      0.394
+     ]
+    },
+    {
+     "add": "clamp_s_s",
+     "on": "clamps[1]",
+     "from": [
+      0,
+      -0.919,
+      0.394
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
    "title": "Tendi le due cinghie",
-   "note": "Premi il rullo sul dorso della cinghia e stringi la sua vite: deve flettere di circa 2 mm.\nMuovi il braccio a mano: nessun dente deve saltare e la puleggia motrice non deve ballare sulla chiave.\nSotto le cinghie e tra le pulegge le dita si pizzicano: toglile prima di dare corrente."
+   "note": "Il morsetto dà la lunghezza, il rullo la tensione.\nPremi il rullo sul dorso della cinghia e stringi la sua vite: deve flettere di circa 2 mm.\nSe il rullo arriva in fondo e la cinghia è ancora lenta, allontana un capo di un dente dalla spianata.\nMuovi il braccio a mano: nessun dente deve saltare e la puleggia motrice non deve ballare sulla chiave.\nSotto le cinghie e tra le pulegge le dita si pizzicano: toglile prima di dare corrente."
   },
   {
    "title": "Avambraccio sul gomito",
