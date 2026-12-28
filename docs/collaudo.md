@@ -1,13 +1,18 @@
 # Collaudo da banco
 
-## Compilazione e caricamento
+Il firmware è lo stesso per due schede: la Creality V1.1.5 (ambiente
+`creality_v115`) e la [Creality V4.2.7](#creality-v427) (ambiente
+`creality_v427`). Indica sempre l'ambiente con `-e`: senza, PlatformIO li
+esegue tutti.
+
+## Creality V1.1.5: compilazione e caricamento
 
 Dalla cartella ARMOC-E3, compila il firmware e identifica la porta USB.
 Confronta l'elenco delle porte prima e dopo aver collegato la scheda.
 
 ```sh
 cd firmware
-pio run
+pio run -e creality_v115
 pio device list
 ```
 
@@ -21,11 +26,11 @@ Sostituisci `/dev/cu.PORTA` con la porta comparsa. Chiudi il monitor seriale
 prima di ripetere l'upload.
 
 ```sh
-pio run -t upload --upload-port /dev/cu.PORTA
+pio run -e creality_v115 -t upload --upload-port /dev/cu.PORTA
 pio device monitor --port /dev/cu.PORTA
 ```
 
-## Sequenza di prova
+## Creality V1.1.5: sequenza di prova
 
 1. A scheda spenta, lascia scollegati riscaldatori e motori e collega il
    pannello originale alla porta EXP1 del display, verificando orientamento e
@@ -47,9 +52,122 @@ pio device monitor --port /dev/cu.PORTA
    prima di spostare ogni connettore motore. Ripeti sulle altre schede e
    annota per ciascuna porta USB, velocità di upload e risultato dei test.
 
+## Creality V4.2.7
+
+Microcontrollore STM32F103RET6, 24 V, quattro TMC2225 con corrente regolata
+dai trimmer. PC3 abilita **tutti e quattro** i motori insieme. Le uscite di
+hotend, piatto e ventola restano sempre spente.
+
+### Caricamento da microSD
+
+```sh
+cd firmware
+pio run -e creality_v427
+```
+
+Ogni compilazione crea `firmware/dist/armoc-v427-AAAAMMGG-HHMM.bin`.
+
+1. Copia **solo l'ultimo** `.bin` nella radice di una microSD FAT32.
+2. A scheda spenta e USB scollegata, inserisci la microSD.
+3. Accendi e attendi l'avvio.
+
+Il bootloader ignora un file con lo stesso nome dell'ultimo caricato: per
+ripetere il caricamento ricompila, così il nome cambia. L'upload da USB è
+bloccato di proposito.
+
+```sh
+pio device monitor -e creality_v427 --port /dev/cu.PORTA
+```
+
+All'avvio la seriale (115200 baud) stampa versione, scheda, flash, clock e
+causa dell'ultimo reset. Valori attesi: `Flash: 512 KB` e
+`Clock: 72 MHz, quarzo`. Il bootloader può azzerare la causa del reset: in
+quel caso compare "sconosciuta".
+
+### Caricamento con ST-Link
+
+Serve solo per il debug e richiede i pin saldati su P2.
+
+```sh
+pio run -e creality_v427_stlink -t upload
+```
+
+Scrive a `0x08007000` e lascia intatto il bootloader. Non usare `-t erase` e
+non rimuovere l'eventuale protezione in lettura del chip: entrambe le
+operazioni cancellano anche il bootloader.
+
+### Comandi
+
+| Seriale | Pannello | Effetto |
+|---|---|---|
+| `1` `2` `3` `4` | elenco assi | sceglie X, Y, Z, E0 |
+| `+` `-` | menu Movimento | 160 impulsi da seriale, corsa impostata da menu |
+| `!` | click | ferma il movimento; **non** toglie la tenuta e non spegne il servo |
+| `i` | Ingressi | stato degli ingressi e ADC grezzo di TH e TB (0-4095) |
+| `h` | Tenuta | alimenta o libera subito tutti i motori |
+| `s` | Servo | attiva o spegne gli impulsi, sempre partendo da 1500 µs |
+| `<` `>` | Servo, Durata | meno o più 50 µs, tra 1000 e 2000 |
+| `?` | | aiuto |
+
+Durante un movimento la seriale accetta solo `!`. Le righe ricevute su PB11
+compaiono precedute da `PB11>`; oltre 80 caratteri vengono spezzate.
+
+### Sequenza di prova
+
+PA4, PA5, PA6, PA7, PB0 e PB1 **non tollerano 5 V**.
+
+1. **Solo scheda e pannello.** Niente motori né riscaldatori. Verifica avvio,
+   scritta ARMOC-E3, encoder nei due sensi, click e risposta a `?`.
+2. **Tester, a scheda accesa.** Hotend, piatto e ventola (PA1, PA2, PA0)
+   spenti. Misura a riposo il pin S di J1: attesi 3,3 V. **Se è 5 V, non
+   collegare l'ESP32-C3.**
+3. **Ingressi.** Apri la voce Ingressi e chiudi a massa un ingresso alla volta:
+   finecorsa X, Y e Z, poi PA4 (J1) e PB1. Deve cambiare solo quello, da
+   "aperto" a "chiuso".
+4. **Motore su X.** Scheda spenta e USB scollegata per collegarlo, fissato al
+   banco e con l'albero libero. Prova `+` e `-`, poi un giro completo dal menu
+   Movimento. Con 1/16 di passo servono 3200 impulsi: se il giro non torna, il
+   microstepping è diverso.
+5. **Motore su Y, Z ed E0.** Ripeti la prova. Spegni la scheda e scollega
+   l'USB prima di ogni spostamento.
+6. **Tenuta.** Albero bloccato e scritta TENUTA sul display quando è attiva,
+   albero libero quando è spenta. Controlla la temperatura dei driver.
+7. **Servo.** Segnale da PB0, alimentazione a 5 V esterna, massa in comune.
+   Nessun movimento finché non invii `s`. Prova poi `<` e `>` a piccoli passi,
+   senza arrivare contro i fermi meccanici.
+8. **Seriale su PB11.** Adattatore a **3,3 V**, 115200 baud, massa in comune.
+   Invia alcune righe e controlla che arrivino sulla USB. Ripeti girando
+   l'encoder: deve continuare a funzionare.
+
+### Risultati
+
+Data: ____________ File caricato: ____________
+
+| Prova | Esito | Valori misurati e note |
+|---|---|---|
+| 1. Avvio, scritta, encoder, seriale | | |
+| 1. Flash, clock e causa del reset | | |
+| 2. PA0, PA1, PA2 spenti | | |
+| 2. Tensione su S di J1 | | |
+| 3. Finecorsa X | | |
+| 3. Finecorsa Y | | |
+| 3. Finecorsa Z | | |
+| 3. PA4 (J1) | | |
+| 3. PB1 | | |
+| 4. Motore su X, impulsi per giro | | |
+| 5. Motore su Y | | |
+| 5. Motore su Z | | |
+| 5. Motore su E0 | | |
+| 6. Tenuta e temperatura dei driver | | |
+| 7. Servo su PB0 | | |
+| 8. Seriale su PB11 | | |
+
 ## Riferimenti
 
 - [Marlin, piedinatura Creality Melzi e display originale](https://github.com/MarlinFirmware/Marlin/blob/2.1.x/Marlin/src/pins/sanguino/pins_MELZI_CREALITY.h)
 - [Marlin, segnali STEP e DIR](https://github.com/MarlinFirmware/Marlin/blob/2.1.x/Marlin/src/pins/sanguino/pins_SANGUINOLOLU_11.h)
 - [Marlin, enable e riscaldatori](https://github.com/MarlinFirmware/Marlin/blob/2.1.x/Marlin/src/pins/sanguino/pins_SANGUINOLOLU_12.h)
 - [Marlin, profili di upload AVR](https://github.com/MarlinFirmware/Marlin/blob/2.1.x/ini/avr.ini)
+- [Marlin, piedinatura Creality V4.2.7](https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/src/pins/stm32f1/pins_CREALITY_V427.h)
+- [Marlin, piedinatura comune Creality V4](https://github.com/MarlinFirmware/Marlin/blob/bugfix-2.1.x/Marlin/src/pins/stm32f1/pins_CREALITY_V4.h)
+- [Klipper, configurazione Creality V4.2.7](https://github.com/Klipper3d/klipper/blob/master/config/generic-creality-v4.2.7.cfg)
