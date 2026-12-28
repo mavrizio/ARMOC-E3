@@ -67,10 +67,12 @@ part "Base" {
   xt_opening = cut(xt_plan, depth: 5 mm)
   xt_screws = hole(body.back, at: [[-22.25 mm, 32 mm], [-1.75 mm, 32 mm]], d: 2.8 mm, depth: 5 mm)
   fuse_hole = hole(body.back, at: [15 mm, 32 mm], d: 12.4 mm, depth: 5 mm)
-  sketch grille_plan on body.back { grille = repeat(slot(from: [-13 mm, 0], to: [13 mm, 0], width: 3.4 mm), at: row(from: [47 mm, 26 mm], to: [47 mm, 54 mm], count: 5)) }
+  // why: ventola 3,4 mm piu in alto, sopra la zavorra arretrata
+  let fan_z = 43.4 mm
+  sketch grille_plan on body.back { grille = repeat(slot(from: [-13 mm, 0], to: [13 mm, 0], width: 3.4 mm), at: row(from: [47 mm, fan_z - 14 mm], to: [47 mm, fan_z + 14 mm], count: 5)) }
   grille = cut(grille_plan, depth: 5 mm)
-  fan_screws = hole(body.back, at: grid(center: [47 mm, 40 mm], count: [2, 2], step: [32 mm, 32 mm]), d: 3.4 mm, depth: 5 mm)
-  // Finestra larga per USB e SD: la V1.1.5 puo averle in punti diversi
+  fan_screws = hole(body.back, at: grid(center: [47 mm, fan_z], count: [2, 2], step: [32 mm, 32 mm]), d: 3.4 mm, depth: 5 mm)
+  // Finestra larga per micro-USB e microSD: la 4.2.7 si aggiorna dalla scheda di memoria
   sketch port_plan on body.left { ports = rect(46 mm, 17 mm, center: [48 mm, 19 mm], corner: 2 mm) }
   port_opening = cut(port_plan, depth: 5 mm)
   // Finestra per la spina USB-C dell'ESP32: ci entra anche il guscio del connettore
@@ -103,7 +105,7 @@ part "Base" {
   frame panel_frame = place(origin: [-26 mm, -77.498 mm, 54.01 mm], z: [0, -0.8793, 0.4763], x: [1, 0, 0])
   frame xt_seat = place(origin: [12 mm, 68 mm, 32 mm], z: [0, 1, 0], x: [-1, 0, 0])
   frame fuse_seat = place(origin: [-15 mm, 68 mm, 32 mm], z: [0, 1, 0], x: [-1, 0, 0])
-  frame fan_seat = place(origin: [-47 mm, 64 mm, 40 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame fan_seat = place(origin: [-47 mm, 64 mm, fan_z], z: [0, 1, 0], x: [-1, 0, 0])
   frame fan_screw_seats = axis(fan_screws, at: body.back)
   frame bearing_seats_high = place(origin: [0, 0, 92.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame bearing_seats_low = place(origin: [0, 0, 68 mm], z: [0, 0, 1], x: [1, 0, 0])

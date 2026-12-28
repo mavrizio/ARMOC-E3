@@ -4,7 +4,7 @@ part "Fungo di emergenza" {
   color "#33373d"
   mass 25 g
   bought
-  designation "Pulsante a fungo 16 mm a ritenuta, contatto NC da almeno 5 A a 24 V DC"
+  designation "Pulsante a fungo LA16-11ZS, 16 mm, a ritenuta, 1 NC + 1 NO, testa da 30 mm"
   sketch neck_plan on xy { neck_shape = circle(d: 20 mm) }
   neck = extrude(neck_plan, 9 mm)
   sketch barrel_plan on xy(0.5 mm) { barrel_shape = circle(d: 15.8 mm) }

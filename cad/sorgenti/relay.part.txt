@@ -1,0 +1,31 @@
+partdown 3
+part "Relè 24 V" {
+  // why: misure del corpo e della staffa dal disegno quotato dell'annuncio
+  param body_w = 27 mm in 25..30 mm "Corpo, larghezza"
+  param body_d = 28 mm in 25..30 mm "Corpo, profondità"
+  param body_h = 25 mm in 23..28 mm "Corpo, altezza senza lame"
+  param blade = 12 mm in 10..13 mm "Lame, sporgenza"
+  param tab_w = 14 mm in 10..18 mm "Staffa, larghezza"
+  param tab_l = 17 mm in 0..20 mm "Staffa, sporgenza"
+  // rough: spessore della staffa e massa stimati; la quota del foro da 6 mm non e indicata
+  let tab_t = 1.2 mm
+  color "#26282b"
+  mass 35 g
+  bought
+  designation "Relè QitinDasen JD2912, bobina 24 V, 40 A, 4 pin NO, con zoccolo cablato (confezione da 5)"
+  // Si monta con le lame in alto: l'origine sta sulla faccia che poggia
+  sketch plan on xy { body_shape = rect(body_w, body_d, corner: 1.5 mm) }
+  body = extrude(plan, body_h)
+  // Disposizione standard dei quattro contatti: 30 e 87 di fronte, 85 e 86 ai lati
+  sketch blade_plan on body.end { blades = rect(6.3 mm, 0.8 mm, center: [0, -8.4 mm]) + rect(6.3 mm, 0.8 mm, center: [0, 8.4 mm]) + rect(0.8 mm, 6.3 mm, center: [-8.4 mm, 0]) + rect(0.8 mm, 6.3 mm, center: [8.4 mm, 0]) }
+  blades = extrude(blade_plan, blade)
+  color blades "#d8c27a"
+  // Staffa metallica, a filo di un fianco, dal lato opposto alle lame
+  sketch tab_plan on xy(0.5 mm) { tab_shape = rect(tab_t, tab_w, center: [body_w / 2 - tab_t / 2, 0]) }
+  tab = extrude(tab_plan, tab_l + 0.5 mm, down: true)
+  sketch tab_view on yz(body_w / 2) { tab_hole = circle(d: 6 mm, center: [0, 8 mm - tab_l]) }
+  tab_hole = cut(tab_view, depth: 1.5 mm)
+  color tab "#b9bec4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_seat = place(origin: [0, 0, body_h], z: [0, 0, 1], x: [1, 0, 0])
+}

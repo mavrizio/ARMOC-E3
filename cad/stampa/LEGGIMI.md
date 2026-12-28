@@ -21,29 +21,34 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`10_zampe_davanti`](A1_mini/10_zampe_davanti.3mf) | zampa davanti destra, zampa davanti sinistra | no | 42 g |
 | [`09_zampe`](A1_mini/09_zampe.3mf) | le quattro zampe insieme, **al posto** dei piatti 09 e 10 | no | 94 g |
 | [`11_aste`](A1_mini/11_aste.3mf) | asta di livellamento 1 di 2, asta di livellamento 2 di 2, asta motrice | no | 35 g |
-| [`12_pannello_frontale`](A1_mini/12_pannello_frontale.3mf) | pannello frontale | no | 38 g |
+| [`12_pannello_frontale`](A1_mini/12_pannello_frontale.3mf) | pannello frontale | no | 37 g |
 | [`13_avambraccio`](A1_mini/13_avambraccio.3mf) | avambraccio | no | 97 g |
 | [`14_braccio`](A1_mini/14_braccio.3mf) | braccio | no | 195 g |
-| [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 84 g |
+| [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 87 g |
 | [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
+| [`17_mensola_rele`](A1_mini/17_mensola_rele.3mf) | mensola rele | no | 6 g |
 
-Totale circa 1486 g, senza supporti e scarti.
+Totale circa 1494 g, senza supporti e scarti.
 
 - **La puleggia motrice del piatto 01 è solo di prova**: ha ancora un bordo sospeso sui denti. Usala per controllare la sede quadra; quelle da montare sono nel piatto 03.
 - **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
 - **Piatto 05**: le due pulegge hanno ora la sede del morsetto, per usare la cinghia aperta. Se ne hai già stampata una versione precedente, va rifatta.
-- **Staffa del finecorsa** (piatto 03): è alta 31 mm su una base stretta, aggiungi un brim.
+- **Piatto 12**: il pannello ha la finestra dell'OLED sotto il fungo. Se ne hai già stampata una versione precedente, va rifatto.
+- **Piatto 15 (o K1)**: il fondo ha le torrette del relè e la zavorra 10 mm più indietro. Le versioni precedenti vanno rifatte.
+- **Piatto 16 (o K2)**: la ventola è 3,4 mm più in alto, sopra la zavorra. Le versioni precedenti vanno rifatte.
+- **Piatto 17**: mensola del relè, nuova. Il piatto K1 la contiene già.
+- **Staffa del finecorsa** (piatto 03): ha ora un po' di gioco per le teste delle viti. È alta 31 mm su una base stretta, aggiungi un brim.
 
 ## Kobra X, 260 × 260 mm
 
 Alternative agli stessi pezzi, **non da stampare in più**. Non servono supporti.
 
-- [`K1_fondo`](Kobra_X/K1_fondo.3mf) al posto di `15_fondo`
+- [`K1_fondo`](Kobra_X/K1_fondo.3mf) al posto di `15_fondo` e `17_mensola_rele`
 - [`K2_base`](Kobra_X/K2_base.3mf) al posto di `16_base`
 - [`K3_braccio`](Kobra_X/K3_braccio.3mf) al posto di `14_braccio`
 
-Sulla A1 mini questi tre restano a 1–5 mm dal bordo, senza spazio per il brim: meglio la Kobra X.
+Sulla A1 mini fondo, base e braccio restano a 1–5 mm dal bordo, senza spazio per il brim: meglio la Kobra X.
 
 ## Impostazioni
 
@@ -83,6 +88,7 @@ Il file contiene pareti, riempimento e altezza dello strato di ogni pezzo.
 | traversa posteriore | 5 | 40% | 0,2 mm | – |
 | ponticello esp32 | 4 | 50% | 0,2 mm | – |
 | morsetto cinghia | 6 | 100% | 0,2 mm | – |
+| mensola rele | 4 | 40% | 0,2 mm | – |
 
 Zampe, guance e dita hanno le stesse impostazioni a destra e a sinistra.
 Gli STL in [`STL/`](STL/) sono già appoggiati sul lato giusto, ma senza impostazioni. `_x2` vuol dire stampane due.

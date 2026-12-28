@@ -11,21 +11,24 @@ Non è ancora stata provata su un esemplare reale: dove qualcosa non torna, fida
 
 ## Prima di stampare tutto
 
-**Misura display, servo e connettori**  
+**Misura display, OLED, servo e connettori**  
 Prima di stampare confronta col calibro:  
 fori display 88 mm × 65 mm; dal circuito alla faccia dell'LCD, poco meno di 9,3 mm.  
 Servo: fori delle alette 49,5 mm × 10 mm, corpo 39,5 mm × 20 mm.  
 Foro XT60: 16,6 mm × 9 mm.  
 Correggi le misure diverse nella scheda Editor.  
 Finecorsa: punta della leva a 23,2 mm dai fori. Convertitore: fori 30,6 mm × 16,3 mm.  
-ESP32-C3 SuperMini: circuito 22,5 mm × 18 mm, spesso 1,2 mm. ADXL345: fori dal bordo 2,6 mm.
+ESP32-C3 SuperMini: circuito 22,5 mm × 18 mm, spesso 1,2 mm. ADXL345: fori dal bordo 2,6 mm.  
+OLED: fori 20 mm × 23 mm, larghi almeno 2,7 mm; dal circuito alla faccia del vetro, poco meno di 2,5 mm.
 
 **Prova la chiave del riduttore**  
 Misura la chiave dell'uscita: 20 mm di lato, alta 4 mm. Misura il corpo con spacer e cap: 37 mm.  
 Stampa una puleggia motrice: la chiave deve entrare a mano, senza gioco, e il bordo smussato non deve toccare il cap. Se balla, stringi la sede nella scheda Editor.
 
-**Controlla il contatto del fungo**  
-Deve essere NC e adatto ad almeno 5 A a 24 V in continua (DC). Il valore in alternata non basta.
+**Controlla fungo e relè**  
+Fungo LA16-11ZS a ritenuta, testa da 30 mm: col tester trova il contatto NC, che si apre quando premi. Misura quanto sporge dietro il pannello: qui sono previsti 40 mm.  
+Relè: sul corpo deve esserci scritto 24 V. Corpo 27 mm × 28 mm × 25 mm, zoccolo 28 mm di lato e 28 mm di altezza: la misura dello zoccolo è una stima, controllala.  
+Cerca sullo schema del corpo se c'è già un diodo tra 85 e 86.
 
 **Stampa prima un pezzo di prova**  
 Le sedi dei cuscinetti 608 e 625 sono già provate in PETG e vanno bene.  
@@ -76,7 +79,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 1 + 1 | Vite M8 × 120 e M8 × 50, con 2 dadi M8 autobloccanti |
 | 9 | Vite M3 × 6 a testa bombata |
 | 6 | Vite M3 × 8 a testa bombata |
-| 6 / 2 | Vite autofilettante per plastica 2,6 × 6 / 2,6 × 8, testa bombata (convertitore, ADXL345, ponticello ESP32) |
+| 4 / 6 / 5 | Vite autofilettante per plastica 2,6 × 5 / 2,6 × 6 / 2,6 × 8, testa bombata (OLED / convertitore e ADXL345 / ponticello ESP32 e mensola del relè) |
 | 14 | Vite M3 × 10 a testa bombata |
 | 19 | Vite M3 × 16 a testa bombata |
 | 8 / 18 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
@@ -99,13 +102,16 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | Q.tà | Pezzo |
 |---|---|
 | 3 | NEMA17 42 × 42 × 40 mm (già disponibili) |
-| 1 | Creality V1.1.5 con display ENH12864Z-1 (già disponibili) |
+| 1 | Creality V4.2.7 (STM32F103RET6) con display ENH12864Z-1 (già disponibili) |
+| 1 | OLED 0,96" 128 × 64 I2C, pin GND-VDD-SCK-SDA (già disponibile) |
 | 3 | Finecorsa Creality (già disponibili) |
 | 1 | Servo GWS S03N (già disponibile) |
 | 2 | ADXL345, 20 × 16 mm (uno già disponibile) |
 | 1 | ESP32-C3 SuperMini |
 | 1 | Modulo LM2596, 43,4 × 21,4 mm, regolato a 5,0 V (già disponibile) |
-| 1 | Fungo da 16 mm a ritenuta, contatto NC da almeno 5 A a 24 V **DC**, con disco giallo |
+| 1 | Fungo LA16-11ZS, 16 mm, a ritenuta, 1 NC + 1 NO, testa da 30 mm (disco giallo a parte) |
+| 1 | Relè QitinDasen JD2912, bobina **24 V**, 40 A, 4 pin NO, con zoccolo cablato (confezione da 5) |
+| 1 | Diodo 1N4007, sulla bobina del relè, se il relè non ne ha già uno |
 | 1 | Portafusibile da pannello 5 × 20 mm con fusibile T 5 A |
 | 1 | XT60 da pannello (XT60E-M) |
 | 1 | Ventola 24 V 40 × 40 × 10 mm |
@@ -128,7 +134,8 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 - 1 × Molla di trazione spalla, 0,5 N/mm – Lunga 30 mm a riposo tra i ganci, allungabile almeno fino a 70 mm, diametro 8 mm circa
 - 1 × Molla di trazione gomito, 0,6 N/mm – Lunga 45 mm a riposo tra i ganci, allungabile almeno fino a 90 mm, diametro 8 mm circa
 - 1 × Cavo multipolare a 6 fili sottili, flessibile, circa 1 m – Per il sensore del polso, meglio se schermato
-- 10 × Cavetti Dupont femmina, 20 cm – Per il sensore della base
+- 20 × Cavetti Dupont femmina, 20 cm – Per il sensore della base e l'OLED
+- 1 × Fascetta da 3,6 mm, lunga almeno 150 mm – Stringe il relè nella sua mensola
 - Biadesivo strutturale, per la zavorra
 
 Attrezzi: Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera; Due chiavi da 13 mm e una da 8 mm; Saldatore con punta per inserti; Calibro; Tester (multimetro); Seghetto per metallo e lima; Morsa; Spelafili e pinza crimpatrice.
@@ -184,8 +191,9 @@ Tre viti M3 × 16 da sotto: dopo, la base le copre.
 Finecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M2.5 × 12 e dadi, a metà asola.  
 Avvita i due occhielli M4.
 
-### 8. Fermo e finecorsa sulla base
+### 8. Ventola, fermo e finecorsa sulla base
 
+Prima la ventola, dall'interno, con l'aria che soffia fuori: viti M3 × 16 da fuori, dadi dentro. Dopo, il finecorsa ne coprirebbe uno.  
 Finecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.  
 Fermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.
 
@@ -206,10 +214,9 @@ Alza la piastra col motore da sotto e passa la cinghia sulla puleggia.
 Quattro viti M3 × 10 ai lati del motore, ancora lente. Spingi la piastra lontano dal centro per tendere, poi stringi.  
 La cinghia deve flettere di circa 2 mm.
 
-### 12. Connettori e ventola sul retro
+### 12. Connettori sul retro
 
-Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.  
-Ventola dall'interno, con l'aria che soffia fuori. Viti M3 × 16 da fuori, dadi dentro.
+Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.
 
 ### 13. Riduttori e motori fuori dalle guance
 
@@ -327,75 +334,101 @@ Il suo cavo segue quello del servo, con le stesse anse larghe ai giunti.
 
 ### 32. Scheda, convertitore e zavorra sul fondo
 
-USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.  
-Convertitore con due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.
+Creality 4.2.7: micro-USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.  
+I fili entrano nei morsetti dal lato della zavorra, dove restano circa 12 mm.  
+Regola il convertitore a 5 V al banco, col tester: dopo, la mensola del relè copre il trimmer. Saldagli anche i fili.  
+Poi due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.
 
-### 33. Sensore ed ESP32 sul fondo
+### 33. Relè sopra il convertitore
+
+Mensola sulle tre torrette alte, tre autofilettanti 2,6 × 8.  
+Relè con le lame in alto: la staffa metallica scende nella feritoia verso il fianco destro. Una fascetta nella gola stringe i quattro angoli.  
+Saldando i fili dello zoccolo, metti il diodo 1N4007 tra 86 e 85, con la banda verso l'86. Se il relè ha già un diodo dentro non serve, ma rispetta la polarità stampata.
+
+### 34. Sensore ed ESP32 sul fondo
 
 Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.  
 Sensore coi pin in alto, due autofilettanti 2,6 × 6, senza biadesivo né gomma: falserebbero la misura.  
 ESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due autofilettanti 2,6 × 8.  
 Ferma i fili con una fascetta nelle due asole.
 
-### 34. Display e manopola nel pannello
+### 35. Display e manopola nel pannello
 
 Viti M3 × 6 da dietro, appena strette.  
 Premi la manopola reggendo il circuito da dietro: deve girare e fare clic.
 
-### 35. Fungo di emergenza nel pannello
+### 36. OLED nel pannello
 
-Stacca contatto e dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.
+Salda prima quattro fili sottili da 25 cm ai pin, dal retro. Leggi l'ordine sul circuito: GND, VDD, SCK, SDA.  
+Circuito sulle quattro torrette, pin in alto. Quattro autofilettanti 2,6 × 5, appena strette: non quelle da 6, che forerebbero il pannello.  
+Il vetro non deve toccare il pannello, e la testa delle viti in basso non deve premere il nastro giallo.
 
-### 36. Cabla i 24 V: fusibile, poi fungo
+### 37. Fungo di emergenza nel pannello
+
+Se il contatto si stacca, toglilo insieme al dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.  
+Salda adesso due fili al contatto NC, lunghi almeno 25 cm.
+
+### 38. Cabla i 24 V: fusibile, relè e fungo
 
 Alimentatore staccato dalla presa.  
-Rosso: XT60 → fusibile → contatto NC del fungo → + della scheda. Nero: XT60 → – della scheda.  
-Prendi l'ingresso del convertitore dopo il fungo, così si spegne anche il servo.  
-Usa i puntali e lascia 25 cm liberi verso il pannello.
+Potenza: XT60 + → fusibile → 30 del relè; 87 → + della scheda e ingresso + del convertitore.  
+Comando: dopo il fusibile → contatto NC del fungo → 86; 85 → massa.  
+Nero: XT60 → – della scheda e del convertitore.  
+Segui + e – stampati accanto ai morsetti. Usa i puntali e lascia 25 cm liberi verso il pannello. Premendo il fungo la bobina si spegne e il relè dovrebbe staccare scheda e servo.
 
-### 37. Regola il convertitore del servo
+### 39. Collega il convertitore e il servo
 
-Regolalo a 5 V col tester prima di collegare il servo, poi mettici il condensatore in uscita, con la polarità giusta.  
+Uscita già regolata a 5 V: ricontrollala col tester alla prima accensione, prima di collegare il servo. Condensatore in uscita, con la polarità giusta.  
 Il cavo del servo sale dal foro centrale con quelli dei motori.  
-Servo: rosso e nero al convertitore, segnale a un pin libero della scheda. Massa in comune con la scheda.
+Servo: rosso e nero al convertitore, segnale al pin IN di BL_T (PB0). Il pin V di BL_T resta libero: la corrente arriva solo dal convertitore. Massa in comune con la scheda.
 
-### 38. Collega motori, finecorsa e ventola
+### 40. Collega motori, finecorsa e ventola
 
-Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I tre finecorsa allo stesso modo.  
-Segui le scritte sulla scheda: le posizioni nel disegno sono indicative.  
-Nel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato.  
-Passa i cavi lontano da cinghia e puleggia.
+Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I finecorsa allo stesso modo: X-, Y-, Z-.  
+Su questa scheda X- ha i pin nudi: rimetti il guscio o salda i fili.  
+Ventola a un'uscita 24 V sempre accesa: controllala col tester.  
+Nel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato. Passa i cavi lontano da cinghia e puleggia.
 
-### 39. Collega il display
+### 41. Collega il display
 
 Cavo piatto originale, sullo stesso attacco che aveva nella stampante. La tacca dà il verso.
 
-### 40. Collega i sensori all'ESP32
+### 42. Collega sensori e OLED all'ESP32
 
-Usa la SPI per entrambi: SCL, SDA e SDO in comune, un filo CS per ciascuno. Alimentali a 3,3 V.  
+Piedinatura proposta, da confermare nel firmware. Tutto a 3,3 V.  
+ADXL345 in SPI: SCL → 4, SDO → 5, SDA → 6; CS base → 7, CS polso → 10.  
+OLED in I2C: SDA → 0, SCK → 1.  
 Evita i pin 2, 8 e 9, che servono all'avvio.  
-ESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.  
-Massa in comune con la scheda. Prima di chiudere prova che la spina USB-C entri a fondo.
+ESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.
 
-### 41. Controlla col tester, senza corrente
+### 43. Collega l'ESP32 alla scheda
 
-Fusibile montato, fungo rilasciato: il + dell'XT60 suona col + della scheda. Fungo premuto: non suona.  
-Tra + e – nessun corto stabile. Ricontrolla la polarità.
+Prima, a scheda accesa e fili staccati, misura il pin S di J1: a riposo deve stare a 3,3 V. Se è a 5 V non collegarlo.  
+Pin 3 → S di J1 (PA4), massa in comune. Il + di J1 resta libero.  
+È la linea “tutto ok”: l'ESP32 la tiene bassa; se si spegne o si stacca un filo, la scheda dovrebbe leggere allarme.  
+Facoltativo e da verificare: pin 21 → PB11, il quarto polo del connettore del display, per inviare gli angoli.  
+Prima di chiudere prova che la spina USB-C entri a fondo e che la microSD si tolga con le dita o una pinzetta.
 
-### 42. Fondo e zampe
+### 44. Controlla col tester, senza corrente
+
+Fusibile montato, fungo rilasciato: il + dell'XT60 suona col 30 e con l'86 del relè. Fungo premuto: l'86 non suona più.  
+Il + dell'XT60 non deve suonare col + della scheda: senza corrente il relè è aperto.  
+Tra + e – nessun corto stabile. Ricontrolla la polarità e la banda del diodo.
+
+### 45. Fondo e zampe
 
 Ogni coppia di viti M3 × 16 prende insieme zampa, fondo e base.  
 Servono contro il ribaltamento: non ometterle. Per lavori veloci avvita le zampe al tavolo, dai loro fori da 5 mm.
 
-### 43. Chiudi il pannello frontale
+### 46. Chiudi il pannello frontale
 
 Gira prima il braccio di lato.  
 Raccogli i cavi lontano dalla puleggia, poi sei viti svasate M3 × 8.  
 Gira la torretta a mano da un fermo all'altro: nessun cavo deve tirare.
 
-### 44. Prima prova, a bassa corrente
+### 47. Prima prova, a bassa corrente
 
-Motori a corrente ridotta e velocità minima. Prova prima il fungo.  
+Motori a corrente ridotta e velocità minima. Prova prima il fungo: rilasciato, il relè scatta e la scheda si accende; premuto, si spegne tutto.  
 Il fungo toglie corrente: le molle dovrebbero rallentare la caduta, ma il braccio scende. Sostienilo e tieni le mani lontane da aste e pulegge.  
 Riduzioni: rotazione 6:1, spalla e gomito 12,5:1. A 1/16 di passo sono 53,3 e 111,1 passi per grado.  
 Regola i finecorsa nelle asole: devono scattare poco prima della battuta. Premili a mano e controlla che il firmware lo veda, poi azzera: spalla indietro, gomito in alto, rotazione verso il fermo.  

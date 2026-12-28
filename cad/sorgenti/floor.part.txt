@@ -2,6 +2,7 @@ partdown 3
 part "Fondo" {
   use sensor = part("adxl.part")
   use radio = part("esp32.part")
+  use shelf = part("relay_shelf.part")
   material "PETG"
   color "#4b5563"
   made by print(walls: 3, infill: 25)
@@ -24,6 +25,9 @@ part "Fondo" {
   // Cinque torrette sui fori della scheda
   sketch post_plan on xy(6.5 mm) { post_shape = repeat(circle(d: 7.4 mm), at: board_holes) }
   posts = extrude(post_plan, level - 6.5 mm)
+  // why: la torretta accanto alla parete sinistra entrava di 0,2 mm nella base
+  sketch post_flat_plan on xy(20 mm) { post_flat_shape = rect(4 mm, 12 mm, center: [-82.6 mm, low_y + edge_y + 64.47 mm]) }
+  post_flat = cut(post_flat_plan, depth: 13 mm)
   post_inserts = hole(posts.end.near([far - row_x, low_y + edge_y, level]), at: board_holes, d: 4 mm, depth: 6 mm)
   // Fori per le viti che prendono insieme zampe, fondo e base
   leg_screws = hole(plate.end, at: [[-77 mm, 22 mm], [77 mm, 22 mm], [-77 mm, 54 mm], [77 mm, 54 mm], [-77 mm, -90 mm], [77 mm, -90 mm], [-77 mm, -73 mm], [77 mm, -73 mm]], d: 3.4 mm)
@@ -35,8 +39,9 @@ part "Fondo" {
   sketch conv_plan on xy(6.5 mm) { conv_posts = circle(d: 7 mm, center: [48 mm - conv_x / 2, conv_at + conv_y / 2]) + circle(d: 7 mm, center: [48 mm + conv_x / 2, conv_at - conv_y / 2]) }
   conv_posts = extrude(conv_plan, 5.5 mm)
   conv_pilots = hole(conv_posts.end.near([48 mm - conv_x / 2, conv_at + conv_y / 2, 12 mm]), at: [[48 mm - conv_x / 2, conv_at + conv_y / 2], [48 mm + conv_x / 2, conv_at - conv_y / 2]], d: pilot_d, depth: 6.5 mm)
-  // Cornice bassa che centra la zavorra
-  sketch tray_plan on xy(6.5 mm) { tray = rect(95 mm, 49 mm, center: [-24 mm, 28.4 mm]) - rect(90.8 mm, 44.8 mm, center: [-24 mm, 28.4 mm]) }
+  // Cornice bassa che centra la zavorra, arretrata per far entrare i fili nei morsetti della scheda
+  let ballast_y = 38.4 mm
+  sketch tray_plan on xy(6.5 mm) { tray = rect(95 mm, 49 mm, center: [-24 mm, ballast_y]) - rect(90.8 mm, 44.8 mm, center: [-24 mm, ballast_y]) }
   tray = extrude(tray_plan, 4.5 mm)
   // Sensore di inclinazione: due torrette rigide, niente biadesivo
   let sense = [41 mm, -47 mm]
@@ -63,6 +68,13 @@ part "Fondo" {
   sketch clip_plan on xy(6.5 mm) { clip_posts = circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y - 12.6 mm]) + circle(d: 6.4 mm, center: [front - 3.5 mm, usb_y + 12.6 mm]) }
   clip_posts = extrude(clip_plan, 8.45 mm + radio.pcb_t)
   clip_pilots = hole(clip_posts.end.near([front - 1 mm, usb_y - 12.6 mm, 16 mm]), at: [[front - 3.5 mm, usb_y - 12.6 mm], [front - 3.5 mm, usb_y + 12.6 mm]], d: pilot_d, depth: 7 mm)
+  // Tre torrette alte: portano la mensola del relè sopra il convertitore
+  let relay_at = [63 mm, -12.5 mm]
+  let relay_level = 25.5 mm
+  let relay_dots = [[relay_at[0], relay_at[1] + shelf.front_y], [relay_at[0] - shelf.rear_x, relay_at[1] + shelf.rear_y], [relay_at[0] + shelf.rear_x, relay_at[1] + shelf.rear_y]]
+  sketch relay_plan on xy(6.5 mm) { relay_posts = repeat(circle(d: 8 mm), at: relay_dots) }
+  relay_posts = extrude(relay_plan, relay_level - 6.5 mm)
+  relay_pilots = hole(relay_posts.end.near([relay_at[0], relay_at[1] + shelf.front_y - 3 mm, relay_level]), at: relay_dots, d: pilot_d, depth: 8 mm)
   // Passaggi per una fascetta: tengono fermi i fili dei sensori
   sketch tie_plan on plate.end { tie_slots = rect(4 mm, 2 mm, center: [30 mm, -72 mm]) + rect(4 mm, 2 mm, center: [30 mm, -80 mm]) }
   tie_slots = cut(tie_plan)
@@ -72,10 +84,11 @@ part "Fondo" {
   frame print_bed = place(plate.start, at: [0, 0])
   frame mirror_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame ballast_seat = place(origin: [-24 mm, 28.4 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ballast_seat = place(origin: [-24 mm, ballast_y, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame converter_seat = place(origin: [48 mm, conv_at, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame sense_seat = place(origin: [sense[0], sense[1], 12 mm], z: [0, 0, 1], x: [-1, 0, 0])
   frame esp_seat = place(origin: [front - 0.2 mm, usb_y, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame clip_seat = place(origin: [front - 3.5 mm, usb_y, 15.15 mm + radio.pcb_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame relay_shelf_seat = place(origin: [relay_at[0], relay_at[1], relay_level], z: [0, 0, 1], x: [1, 0, 0])
   frame board_seat = place(origin: [far, low_y, level], z: [0, 0, 1], x: [1, 0, 0])
 }

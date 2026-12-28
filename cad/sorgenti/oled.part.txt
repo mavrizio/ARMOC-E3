@@ -1,0 +1,30 @@
+partdown 3
+part "Display OLED 0,96" {
+  use bezel = part("bezel.part")
+  // why: 25 x 27 mm, fori 20 x 23 mm e parte visibile misurati dall'utente col calibro
+  param pcb_t = 1.2 mm in 0.8..1.8 mm "Spessore circuito"
+  // why: fori 2,8 mm e spessore totale 3,1 mm misurati dal vivo; i pin no
+  param hole_d = 2.8 mm in 2.6..3.4 mm "Diametro fori"
+  param glass_t = 1.9 mm in 1.2..2.5 mm "Spessore vetro"
+  param pin_out = 11 mm in 0..14 mm "Pin dietro il circuito"
+  color "#1b2a4a"
+  mass 5 g
+  bought
+  designation "OLED 0,96 pollici 128 x 64, I2C, pin GND VDD SCK SDA (gia disponibile)"
+  sketch pcb_plan on xy { pcb_shape = rect(25 mm, 27 mm) }
+  pcb = extrude(pcb_plan, pcb_t, down: true)
+  screw_holes = hole(pcb.end, at: grid(center: [0, 0], count: [2, 2], step: [bezel.oled_w, bezel.oled_h]), d: hole_d)
+  // Vetro: la parte visibile parte a 8,3 mm dal bordo basso ed e alta 14 mm
+  sketch glass_plan on xy { glass_shape = rect(24.8 mm, 17.2 mm, center: [0, 0.3 mm]) }
+  glass = extrude(glass_plan, glass_t)
+  // Pin in alto, rivolti all'indietro: base di plastica e quattro punte
+  sketch header_plan on pcb.end { header_shape = rect(10.2 mm, 2.5 mm, center: [0, -11.8 mm]) }
+  header = extrude(header_plan, 2.5 mm)
+  sketch pins_plan on header.end { pin_shape = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-3.81 mm, -11.8 mm], to: [3.81 mm, -11.8 mm], count: 4)) }
+  pins = extrude(pins_plan, pin_out - 2.5 mm)
+  color glass "#0d1526"
+  color header "#26282b"
+  color pins "#c9b15a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: pcb.end)
+}

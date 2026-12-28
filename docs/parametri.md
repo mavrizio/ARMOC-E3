@@ -54,7 +54,7 @@ Sono verificati a campione sul modello rigido, non in tutte le posizioni.
 ## Cosa cambia nel firmware
 
 1. La v0.3.0 disabilita i driver a fine corsa: con il braccio montato **scenderebbe dopo ogni movimento**. I motori devono restare alimentati.
-2. X, Y ed E0 condividono l'enable: rotazione e spalla si accendono e spengono insieme.
+2. Sulla 4.2.7 l'enable (PC3) è comune a tutti i motori: si accendono e spengono insieme.
 3. Servono lettura dei finecorsa, azzeramento, movimento coordinato e i limiti qui sopra.
 4. Rampe dolci: in movimento la coppia copre a malapena un'accelerazione di 1 g.
 
@@ -76,9 +76,43 @@ Restano fuori viti, urti ripetuti, fatica, calore, vibrazioni e gioco del ridutt
 
 ## Alimentazione
 
-24 V → XT60 → fusibile T 5 A → contatto NC del fungo → scheda Creality e convertitore LM2596.
+Potenza: 24 V → XT60 → fusibile T 5 A → relè, 30–87 → scheda Creality e convertitore LM2596.
+Comando: dopo il fusibile → contatto NC del fungo → bobina del relè, 86–85 → massa, con un 1N4007 in antiparallelo (banda verso l'86).
+Nel fungo passa solo la corrente della bobina. Se lo premi, o se si stacca un filo della bobina, il relè dovrebbe aprirsi e togliere i 24 V.
+La portata del relè è quella dichiarata dal venditore. Lo stacco non è ancora stato provato, e un contatto incollato resterebbe chiuso.
 Dal convertitore, a **5,0 V**, partono due rami separati: servo (con 1000 µF) ed ESP32 (diodo Schottky, poi 470 µF).
 Massa in comune in un punto solo.
+
+## Schede e segnali
+
+La scheda prevista è la **Creality V4.2.7**, ancora da collaudare. Rispetto alla 4.2.2 ha STEP e DIR scambiati.
+
+| Segnale | Pin della 4.2.7 | Dove |
+|---|---|---|
+| X, Y, Z: STEP / DIR | PB9 / PC2, PB7 / PB8, PB5 / PB6 | connettori motore |
+| E0: STEP / DIR | PB3 / PB4 | libero |
+| Enable, attivo basso | PC3 | comune |
+| Finecorsa X-, Y-, Z- | PA5, PA6, PA7 | X- ha i pin nudi |
+| Servo della pinza | PB0 | BL_T, pin IN |
+| “Tutto ok” dall'ESP32-C3 | PA4 | J1, pin S |
+| Telemetria dall'ESP32-C3 | PB11 | connettore del display, polo 4, **da verificare** |
+| Debug | PA13, PA14 | P2, da saldare |
+
+Il “tutto ok” è un filo diretto, senza transistor: l'ESP32 lo tiene basso con un'uscita open-drain. Se si spegne o il filo si stacca,
+il pull-up della scheda lo porta alto e il firmware deve leggerlo come allarme: decelerare, fermarsi e **tenere i motori alimentati**.
+Prima di collegarlo misura il pin S a riposo: deve stare a 3,3 V. Non collegare il + di J1.
+
+Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
+
+| GPIO | Uso |
+|---|---|
+| 4 / 5 / 6 | SPI: clock / MISO / MOSI |
+| 7 / 10 | CS del sensore nella base / sul polso |
+| 0 / 1 | OLED I2C: SDA / SCL |
+| 3 | “tutto ok”, open-drain |
+| 21 | telemetria, solo trasmissione |
+| 20 | libero |
+| 2, 8, 9 | da evitare, servono all'avvio |
 
 ## Misure
 
@@ -94,7 +128,17 @@ Massa in comune in un punto solo.
 | Sedi dei cuscinetti 608 e 625 | 22,08 e 16,08 mm | provate in PETG |
 | Sede quadra della puleggia motrice | 20,25 mm, profonda 4,9 mm | approfondita dopo la prova, da riprovare |
 | ESP32-C3 SuperMini | 22,5 × 18 mm | confermato |
-| Display, fori | 88 × 65 mm | da foto, ±0,5 mm |
-| Display, circuito–faccia LCD | 9,3 mm | **ipotesi, da misurare** |
+| Relè JD2912 | 27 × 28 × 25 mm, lame 12 mm, staffa 14 × 17 mm | disegno dell'annuncio |
+| Zoccolo del relè | 28 × 28 × 28 mm | **ipotesi, da misurare**; spazio per i fili sopra: 15 mm |
+| Fungo, sporgenza dietro il pannello | 40 mm | **ipotesi, da misurare** |
+| Scheda 4.2.7, fori | come sopra | ritrovati sulla foto entro 1 mm |
+| Scheda 4.2.7, connettori | vedi modello | stimati dalla foto, circa 1,5 mm |
+| OLED, circuito e fori | 25 × 27 mm, 20 × 23 mm | misurati |
+| OLED, parte visibile | 24 × 14 mm, da 8,3 mm sopra il bordo basso | misurata |
+| OLED, diametro fori | 2,8 mm | misurato |
+| OLED, spessore totale con il vetro | 3,1 mm (circuito 1,2 + vetro 1,9) | misurato |
+| OLED, torrette del pannello | 2,5 mm | 0,6 mm d'aria davanti al vetro |
+| Display, fori | 88 × 65 mm | misurati |
+| Display, circuito–faccia LCD | 8,8 mm | misurato; torrette da 9,3 mm, 0,5 mm d'aria |
 | ADXL345, fori dal bordo | 2,6 mm | da foto, da misurare |
 | Servo S03N e foro XT60 | vedi montaggio | misure tipiche, da controllare |

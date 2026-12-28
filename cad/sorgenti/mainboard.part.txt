@@ -1,11 +1,11 @@
 partdown 3
-part "Scheda Creality V1.1.5" {
+part "Scheda Creality V4.2.7" {
   use holder = part("floor.part")
-  // rough: contorno e fori dal disegno verificato; componenti solo indicativi
-  color "#2c6e4f"
+  // rough: contorno e fori dal disegno verificato, ritrovati sulla foto della 4.2.7 entro 1 mm
+  color "#23272b"
   mass 75 g
   bought
-  designation "Creality V1.1.5 (gia disponibile)"
+  designation "Creality V4.2.7, STM32F103RET6 (gia disponibile)"
   let long = holder.board_l
   let wide = holder.board_w
   let ex = holder.edge_x
@@ -14,31 +14,50 @@ part "Scheda Creality V1.1.5" {
   sketch pcb_plan on xy { pcb_shape = rect(long, wide, center: [-long / 2, wide / 2], corner: 1 mm) }
   pcb = extrude(pcb_plan, 1.6 mm)
   screw_holes = hole(pcb.top, at: [[-rx, ey], [-rx - 62.15 mm, ey], [-ex, ey + 34.98 mm], [-ex - 31.8 mm, ey + 37.63 mm], [-ex - 95.68 mm, ey + 64.47 mm]], d: 3.4 mm)
-  sketch sd_plan on pcb.top { sd_shape = rect(14 mm, 14 mm, center: [-93.7 mm, 10.5 mm]) }
+  // rough: posizioni stimate dalla foto della scheda, corrette per la prospettiva, circa 1.5 mm
+  swd_holes = hole(pcb.top, at: row(from: [-91.4 mm, 36 mm], to: [-99 mm, 36 mm], count: 4), d: 1 mm)
+  sketch sd_plan on pcb.top { sd_shape = rect(14.5 mm, 14.5 mm, center: [-93.7 mm, 8.8 mm]) }
   sd = extrude(sd_plan, 2 mm)
-  sketch usb_plan on pcb.top { usb_shape = rect(9 mm, 8 mm, center: [-96.2 mm, 26 mm]) }
-  usb = extrude(usb_plan, 4 mm)
-  sketch sink_plan on pcb.top { sink_shape = repeat(rect(9 mm, 9 mm), at: row(from: [-10 mm, 18 mm], to: [-70 mm, 18 mm], count: 4)) }
+  sketch usb_plan on pcb.top { usb_shape = rect(5.6 mm, 7.6 mm, center: [-98.3 mm, 25.3 mm]) }
+  usb = extrude(usb_plan, 2.8 mm)
+  sketch sink_plan on pcb.top { sink_shape = repeat(rect(9 mm, 9 mm), at: [[-10.7 mm, 16.8 mm], [-30.6 mm, 16.8 mm], [-49.5 mm, 16.8 mm], [-68.3 mm, 16.8 mm]]) }
   sinks = extrude(sink_plan, 9 mm)
-  sketch chip_plan on pcb.top { chip_shape = rect(12 mm, 12 mm, center: [-56 mm, 36 mm]) }
-  chip = extrude(chip_plan, 1.6 mm)
-  sketch cap_plan on pcb.top { cap_shape = repeat(circle(d: 8 mm), at: [[-6 mm, 49 mm], [-40.5 mm, 11.5 mm], [-60 mm, 11.5 mm]]) }
-  caps = extrude(cap_plan, 12 mm)
-  sketch jst_plan on pcb.top { jst_shape = repeat(rect(12 mm, 6 mm), at: [[-10 mm, 3.6 mm], [-30.5 mm, 3.6 mm], [-44 mm, 3.6 mm], [-57.5 mm, 3.6 mm], [-71 mm, 3.6 mm]]) }
+  // Dissipatore grande dei MOSFET
+  sketch big_sink_plan on pcb.top { big_sink_shape = rect(19 mm, 13 mm, center: [-34.8 mm, 51.5 mm]) }
+  big_sink = extrude(big_sink_plan, 14 mm)
+  sketch chip_plan on pcb.top { chip_shape = rect(10 mm, 10 mm, center: [-71.3 mm, 42.4 mm]) }
+  chip = extrude(chip_plan, 1.5 mm)
+  sketch coil_plan on pcb.top { coil_shape = rect(7 mm, 7 mm, center: [-20 mm, 39.7 mm]) }
+  coil = extrude(coil_plan, 4 mm)
+  sketch cap_plan on pcb.top { cap_shape = repeat(circle(d: 6.3 mm), at: [[-7 mm, 43.2 mm], [-5.1 mm, 9.9 mm], [-24 mm, 10.6 mm], [-43.2 mm, 10.6 mm], [-61.4 mm, 9.9 mm]]) }
+  caps = extrude(cap_plan, 8 mm)
+  // Motori X, Y, Z, E lungo il bordo opposto ai morsetti
+  sketch jst_plan on pcb.top { jst_shape = repeat(rect(12.5 mm, 5.8 mm), at: [[-11 mm, 3.3 mm], [-31.4 mm, 3.3 mm], [-50.2 mm, 3.3 mm], [-69.2 mm, 3.3 mm]]) }
   jst = extrude(jst_plan, 7 mm)
-  sketch small_plan on pcb.top { small_shape = repeat(rect(7 mm, 5.5 mm), at: row(from: [-50 mm, 66 mm], to: [-88 mm, 66 mm], count: 5)) }
+  // J1, Y-, Z-, TH; poi K-FAN2, K-FAN1 e BLTouch. X- e TB hanno solo i pin
+  sketch small_plan on pcb.top { small_shape = rect(9.9 mm, 5.8 mm, center: [-50.8 mm, 67 mm]) + repeat(rect(7.4 mm, 5.8 mm), at: [[-67.9 mm, 67 mm], [-75.5 mm, 67 mm], [-89.7 mm, 67 mm], [-51.2 mm, 58.2 mm], [-51.2 mm, 51.4 mm]]) + rect(14.9 mm, 5.8 mm, center: [-82.3 mm, 54.8 mm]) }
   small = extrude(small_plan, 7 mm)
-  sketch term_plan on pcb.top { term_shape = repeat(rect(10 mm, 9.5 mm), at: [[-5.5 mm, 65 mm], [-18 mm, 65 mm], [-29.5 mm, 65 mm], [-40.5 mm, 65 mm]]) }
-  terms = extrude(term_plan, 11 mm)
-  sketch exp_plan on pcb.top { exp_shape = rect(8.5 mm, 20 mm, center: [-96 mm, 50 mm]) }
+  sketch bare_plan on pcb.top { bare_shape = repeat(rect(0.8 mm, 0.8 mm), at: [[-58.1 mm, 67.5 mm], [-60.6 mm, 67.5 mm], [-80.6 mm, 67.5 mm], [-83.1 mm, 67.5 mm]]) }
+  bare_pins = extrude(bare_plan, 7 mm)
+  // Morsetti verdi: per primo l'ingresso a 24 V
+  sketch term_plan on pcb.top { term_shape = rect(10.5 mm, 11 mm, center: [-6.8 mm, 64.4 mm]) + rect(31 mm, 11 mm, center: [-29.5 mm, 64.4 mm]) }
+  terms = extrude(term_plan, 13 mm)
+  sketch fuse_plan on pcb.top { fuse_shape = rect(18 mm, 7.5 mm, center: [-10 mm, 50.8 mm]) }
+  fuse_box = extrude(fuse_plan, 9 mm)
+  sketch blade_plan on fuse_box.end { blade_shape = rect(19 mm, 5 mm, center: [-10 mm, 50.6 mm], corner: 0.5 mm) }
+  fuse_blade = extrude(blade_plan, 10 mm)
+  sketch exp_plan on pcb.top { exp_shape = rect(9 mm, 20.3 mm, center: [-95.3 mm, 48.5 mm]) }
   exp = extrude(exp_plan, 9 mm)
   color usb + sd "#c9ccd0"
-  color sinks "#9aa3aa"
-  color chip "#2a2c2f"
-  color caps "#33373d"
+  color bare_pins "#c9b15a"
+  color sinks + big_sink "#33373d"
+  color chip + coil "#2a2c2f"
+  color caps "#9aa3aa"
   color jst "#efece2"
   color small "#efece2"
   color terms "#3f8f5a"
+  color fuse_box "#2a2c2f"
+  color fuse_blade "#2f6fd0"
   color exp "#2a2c2f"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seats = axis(screw_holes, at: pcb.top)

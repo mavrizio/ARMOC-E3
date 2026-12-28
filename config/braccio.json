@@ -74,33 +74,43 @@
     "rapporto_pignone_dito": 2.6,
     "dito_min": 0,
     "dito_max": 42,
-    "pin_segnale": null
+    "pin_segnale": "PB0",
+    "nota_segnale": "BL_T, pin IN; il pin V resta libero"
   },
   "scheda": {
-    "modello": "Creality V1.1.5",
-    "pin_sanguino": {
+    "modello": "Creality V4.2.7",
+    "microcontrollore": "STM32F103RET6",
+    "logica_V": 3.3,
+    "stato": "da collaudare",
+    "pin": {
       "X": {
-        "step": 15,
-        "dir": 21,
-        "enable": 14
+        "step": "PB9",
+        "dir": "PC2",
+        "finecorsa": "PA5"
       },
       "Y": {
-        "step": 22,
-        "dir": 23,
-        "enable": 14
+        "step": "PB7",
+        "dir": "PB8",
+        "finecorsa": "PA6"
       },
       "Z": {
-        "step": 3,
-        "dir": 2,
-        "enable": 26
+        "step": "PB5",
+        "dir": "PB6",
+        "finecorsa": "PA7"
       },
       "E0": {
-        "step": 1,
-        "dir": 0,
-        "enable": 14
-      }
+        "step": "PB3",
+        "dir": "PB4"
+      },
+      "enable": "PC3"
     },
-    "nota_enable": "X, Y ed E0 condividono l'enable"
+    "nota_enable": "PC3 e' comune a tutti i motori, attivo basso",
+    "sempre_bassi": [
+      "PA0",
+      "PA1",
+      "PA2"
+    ],
+    "debug": "P2: PA13 SWDIO, PA14 SWCLK"
   },
   "sensori": {
     "controller": "ESP32-C3 SuperMini",
@@ -110,12 +120,52 @@
       8,
       9
     ],
+    "gpio_proposta": {
+      "spi_sck": 4,
+      "spi_miso": 5,
+      "spi_mosi": 6,
+      "cs_base": 7,
+      "cs_polso": 10,
+      "i2c_sda": 0,
+      "i2c_scl": 1,
+      "tutto_ok": 3,
+      "telemetria_tx": 21,
+      "libero": 20
+    },
+    "nota_gpio": "proposta, da confermare nel firmware dell'ESP32",
     "adxl345_base": {
       "montaggio": "capovolto, asse Z invertito"
     },
     "adxl345_polso": {
       "montaggio": "pin in alto"
     },
-    "allarme_verso_creality": null
+    "allarme_verso_creality": {
+      "nome": "tutto ok",
+      "da_gpio": 3,
+      "uscita": "open-drain",
+      "a_pin": "PA4",
+      "connettore": "J1, pin S",
+      "livello_ok": "basso",
+      "livello_allarme": "alto",
+      "verifica": "S a riposo deve stare a 3,3 V, non a 5 V, prima di collegarlo"
+    },
+    "telemetria": {
+      "da_gpio": 21,
+      "a_pin": "PB11",
+      "connettore": "display, polo 4",
+      "baud": 115200,
+      "stato": "facoltativa, da verificare"
+    }
+  },
+  "oled": {
+    "tipo": "0,96 pollici 128x64 I2C",
+    "controllore": null,
+    "ordine_pin": [
+      "GND",
+      "VDD",
+      "SCK",
+      "SDA"
+    ],
+    "alimentazione_V": 3.3
   }
 }

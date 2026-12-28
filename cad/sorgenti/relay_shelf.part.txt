@@ -1,0 +1,47 @@
+partdown 3
+part "Mensola del relè" {
+  material "PETG"
+  color "#e07a3a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use relay = part("relay.part")
+  param play = 0.4 mm in 0.2..1 mm "Gioco per lato intorno al relè"
+  let thick = 2.5 mm
+  let wall = 2.8 mm
+  // why: quadrata sulla misura maggiore, cosi il relè entra in qualunque verso
+  let half = max(relay.body_w, relay.body_d) / 2 + play
+  let out = half + wall
+  let tall = 14 mm
+  let front_y = -21.5 mm
+  let rear_y = 22 mm
+  let rear_x = 10 mm
+  sketch plan on xy {
+    deck = rect(2 * out, 2 * out, corner: 2 mm)
+    front_ear = slot(from: [0, front_y + 6 mm], to: [0, front_y], width: 9 mm)
+    rear_ears = slot(from: [-rear_x, rear_y - 6 mm], to: [-rear_x, rear_y], width: 9 mm) + slot(from: [rear_x, rear_y - 6 mm], to: [rear_x, rear_y], width: 9 mm)
+    shelf = deck + front_ear + rear_ears
+  }
+  shelf = extrude(plan, thick)
+  // Quattro angoli che si flettono: la fascetta li stringe sul relè
+  sketch corner_plan on xy(thick - 0.5 mm) {
+    ring = rect(2 * out, 2 * out, corner: 2 mm) - rect(2 * half, 2 * half)
+    gap_x = rect(80 mm, 2 * half - 14 mm)
+    gap_y = rect(2 * half - 14 mm, 80 mm)
+    corners = ring - gap_x - gap_y
+  }
+  corners = extrude(corner_plan, tall + 0.5 mm)
+  // Gola per una fascetta da 3,6 mm
+  sketch groove_plan on xy(thick + 11.4 mm) { groove = rect(90 mm, 90 mm) - rect(2 * out - 2.4 mm, 2 * out - 2.4 mm, corner: 1.5 mm) }
+  groove = cut(groove_plan, depth: 4.4 mm)
+  // Passaggio della staffa metallica, largo: la sua posizione cambia da un relè all'altro
+  sketch tab_plan on shelf.end { tab_slot = rect(4.2 mm, 19 mm, center: [half - 1.8 mm, 0], corner: 1 mm) }
+  tab_slot = cut(tab_plan)
+  // Finestra: lascia uscire il calore del convertitore
+  sketch window_plan on shelf.end { window = rect(14 mm, 16 mm, center: [-2 mm, 0], corner: 2 mm) }
+  window = cut(window_plan)
+  screws = hole(shelf.end, at: [[0, front_y], [-rear_x, rear_y], [rear_x, rear_y]], d: 2.9 mm)
+  frame print_bed = place(shelf.start, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame relay_seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: shelf.end)
+}

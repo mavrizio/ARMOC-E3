@@ -24,7 +24,15 @@
   "2 mm <= adxl.edge <= 3.5 mm",
   "21.5 mm <= esp32.pcb_l <= 23.5 mm",
   "17.5 mm <= esp32.pcb_w <= 18.4 mm",
-  "1 mm <= esp32.pcb_t <= 1.6 mm"
+  "1 mm <= esp32.pcb_t <= 1.6 mm",
+  "25 mm <= relay.body_w <= 30 mm",
+  "25 mm <= relay.body_d <= 30 mm",
+  "24 mm <= relay_socket.side <= 32 mm",
+  "20 mm <= relay_socket.high <= 32 mm",
+  "19.5 mm <= bezel.oled_w <= 20.5 mm",
+  "22.5 mm <= bezel.oled_h <= 23.5 mm",
+  "1.6 mm <= bezel.oled_deep <= 2.6 mm",
+  "2.7 mm <= oled.hole_d <= 3.4 mm"
  ],
  "buy": [
   {
@@ -74,7 +82,8 @@
     "switch_bracket.part",
     "pulley_drive.part",
     "brace.part",
-    "esp_clip.part"
+    "esp_clip.part",
+    "relay_shelf.part"
    ],
    "note": "Circa {parts.mass as mass}, più il 10%, per: {parts}",
    "inputs": [
@@ -170,12 +179,22 @@
   },
   {
    "name": "Cavetti Dupont femmina, 20 cm",
-   "note": "Per il sensore della base",
-   "count": 10
+   "note": "Per il sensore della base e l'OLED",
+   "count": 20
   },
   {
    "name": "Diodo Schottky 1N5819",
    "note": "Tra il convertitore e i 5 V dell'ESP32",
+   "count": 1
+  },
+  {
+   "name": "Diodo 1N4007",
+   "note": "Sulla bobina del relè. Non serve se il relè ne ha già uno dentro",
+   "count": 1
+  },
+  {
+   "name": "Fascetta da 3,6 mm, lunga almeno 150 mm",
+   "note": "Stringe il relè nella sua mensola",
    "count": 1
   }
  ],
@@ -191,16 +210,16 @@
  ],
  "before": [
   {
-   "title": "Misura display, servo e connettori",
-   "note": "Prima di stampare confronta col calibro:\nfori display {bezel.hole_w as length} × {bezel.hole_h as length}; dal circuito alla faccia dell'LCD, poco meno di {bezel.lcd_front as length}.\nServo: fori delle alette {gripper.tab_pitch as length} × {gripper.tab_gap as length}, corpo {gripper.servo_l as length} × {gripper.servo_w as length}.\nForo XT60: {base.xt_w as length} × {base.xt_h as length}.\nCorreggi le misure diverse nella scheda Editor.\nFinecorsa: punta della leva a {switch.tip as length} dai fori. Convertitore: fori {floor.conv_x as length} × {floor.conv_y as length}.\nESP32-C3 SuperMini: circuito {esp32.pcb_l as length} × {esp32.pcb_w as length}, spesso {esp32.pcb_t as length}. ADXL345: fori dal bordo {adxl.edge as length}."
+   "title": "Misura display, OLED, servo e connettori",
+   "note": "Prima di stampare confronta col calibro:\nfori display {bezel.hole_w as length} × {bezel.hole_h as length}; dal circuito alla faccia dell'LCD, poco meno di {bezel.lcd_front as length}.\nServo: fori delle alette {gripper.tab_pitch as length} × {gripper.tab_gap as length}, corpo {gripper.servo_l as length} × {gripper.servo_w as length}.\nForo XT60: {base.xt_w as length} × {base.xt_h as length}.\nCorreggi le misure diverse nella scheda Editor.\nFinecorsa: punta della leva a {switch.tip as length} dai fori. Convertitore: fori {floor.conv_x as length} × {floor.conv_y as length}.\nESP32-C3 SuperMini: circuito {esp32.pcb_l as length} × {esp32.pcb_w as length}, spesso {esp32.pcb_t as length}. ADXL345: fori dal bordo {adxl.edge as length}.\nOLED: fori {bezel.oled_w as length} × {bezel.oled_h as length}, larghi almeno 2,7 mm; dal circuito alla faccia del vetro, poco meno di {bezel.oled_deep as length}."
   },
   {
    "title": "Prova la chiave del riduttore",
    "note": "Misura la chiave dell'uscita: {gearbox.key_w as length} di lato, alta {gearbox.key_h as length}. Misura il corpo con spacer e cap: {gearbox.body_h as length}.\nStampa una puleggia motrice: la chiave deve entrare a mano, senza gioco, e il bordo smussato non deve toccare il cap. Se balla, stringi la sede nella scheda Editor."
   },
   {
-   "title": "Controlla il contatto del fungo",
-   "note": "Deve essere NC e adatto ad almeno 5 A a 24 V in continua (DC). Il valore in alternata non basta."
+   "title": "Controlla fungo e relè",
+   "note": "Fungo LA16-11ZS a ritenuta, testa da 30 mm: col tester trova il contatto NC, che si apre quando premi. Misura quanto sporge dietro il pannello: qui sono previsti 40 mm.\nRelè: sul corpo deve esserci scritto 24 V. Corpo {relay.body_w as length} × {relay.body_d as length} × {relay.body_h as length}, zoccolo {relay_socket.side as length} di lato e {relay_socket.high as length} di altezza: la misura dello zoccolo è una stima, controllala.\nCerca sullo schema del corpo se c'è già un diodo tra 85 e 86."
   },
   {
    "title": "Stampa prima un pezzo di prova",
@@ -665,9 +684,28 @@
    ]
   },
   {
-   "title": "Fermo e finecorsa sulla base",
-   "note": "Finecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.\nFermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.",
+   "title": "Ventola, fermo e finecorsa sulla base",
+   "note": "Prima la ventola, dall'interno, con l'aria che soffia fuori: viti M3 × 16 da fuori, dadi dentro. Dopo, il finecorsa ne coprirebbe uno.\nFinecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.\nFermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.",
    "moves": [
+    {
+     "add": "fan",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "fan_s",
+     "on": "base",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "fan_n",
+     "on": "fan",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
     {
      "add": "turn_stop",
      "on": "base",
@@ -769,8 +807,8 @@
    ]
   },
   {
-   "title": "Connettori e ventola sul retro",
-   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.\nVentola dall'interno, con l'aria che soffia fuori. Viti M3 × 16 da fuori, dadi dentro.",
+   "title": "Connettori sul retro",
+   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.",
    "moves": [
     {
      "add": "xt60",
@@ -781,25 +819,6 @@
      "add": "fuse",
      "on": "base",
      "from": "+y"
-    },
-    {
-     "add": "fan",
-     "on": "base",
-     "from": "-z"
-    },
-    {
-     "add": "fan_s",
-     "on": "base",
-     "from": "+y",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "fan_n",
-     "on": "fan",
-     "from": "-y",
-     "by": "screw",
-     "with": "wrench"
     }
    ]
   },
@@ -1381,7 +1400,7 @@
   },
   {
    "title": "Scheda, convertitore e zavorra sul fondo",
-   "note": "USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.\nConvertitore con due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.",
+   "note": "Creality 4.2.7: micro-USB e microSD verso la finestra sul fianco sinistro. Cinque viti M3 × 6, senza forzare.\nI fili entrano nei morsetti dal lato della zavorra, dove restano circa 12 mm.\nRegola il convertitore a 5 V al banco, col tester: dopo, la mensola del relè copre il trimmer. Saldagli anche i fili.\nPoi due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutturale: non ometterla.",
    "moves": [
     {
      "add": "mainboard",
@@ -1411,6 +1430,36 @@
      "add": "ballast",
      "on": "floor",
      "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Relè sopra il convertitore",
+   "note": "Mensola sulle tre torrette alte, tre autofilettanti 2,6 × 8.\nRelè con le lame in alto: la staffa metallica scende nella feritoia verso il fianco destro. Una fascetta nella gola stringe i quattro angoli.\nSaldando i fili dello zoccolo, metti il diodo 1N4007 tra 86 e 85, con la banda verso l'86. Se il relè ha già un diodo dentro non serve, ma rispetta la polarità stampata.",
+   "moves": [
+    {
+     "add": "relay_shelf",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "relay_s",
+     "on": "relay_shelf",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "relay",
+     "on": "relay_shelf",
+     "from": "+z"
+    },
+    {
+     "add": "relay_socket",
+     "on": "relay",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
@@ -1487,8 +1536,34 @@
    ]
   },
   {
+   "title": "OLED nel pannello",
+   "note": "Salda prima quattro fili sottili da 25 cm ai pin, dal retro. Leggi l'ordine sul circuito: GND, VDD, SCK, SDA.\nCircuito sulle quattro torrette, pin in alto. Quattro autofilettanti 2,6 × 5, appena strette: non quelle da 6, che forerebbero il pannello.\nIl vetro non deve toccare il pannello, e la testa delle viti in basso non deve premere il nastro giallo.",
+   "moves": [
+    {
+     "add": "oled",
+     "on": "bezel",
+     "from": [
+      0,
+      0.8793,
+      -0.4763
+     ]
+    },
+    {
+     "add": "oled_s",
+     "on": "oled",
+     "from": [
+      0,
+      0.8793,
+      -0.4763
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
    "title": "Fungo di emergenza nel pannello",
-   "note": "Stacca contatto e dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.",
+   "note": "Se il contatto si stacca, toglilo insieme al dado. Disco giallo e fungo da davanti, dado da dietro, poi riaggancia il contatto.\nSalda adesso due fili al contatto NC, lunghi almeno 25 cm.",
    "moves": [
     {
      "add": "stop_collar",
@@ -1520,8 +1595,8 @@
    ]
   },
   {
-   "title": "Cabla i 24 V: fusibile, poi fungo",
-   "note": "Alimentatore staccato dalla presa.\nRosso: XT60 → fusibile → contatto NC del fungo → + della scheda. Nero: XT60 → – della scheda.\nPrendi l'ingresso del convertitore dopo il fungo, così si spegne anche il servo.\nUsa i puntali e lascia 25 cm liberi verso il pannello.",
+   "title": "Cabla i 24 V: fusibile, relè e fungo",
+   "note": "Alimentatore staccato dalla presa.\nPotenza: XT60 + → fusibile → 30 del relè; 87 → + della scheda e ingresso + del convertitore.\nComando: dopo il fusibile → contatto NC del fungo → 86; 85 → massa.\nNero: XT60 → – della scheda e del convertitore.\nSegui + e – stampati accanto ai morsetti. Usa i puntali e lascia 25 cm liberi verso il pannello. Premendo il fungo la bobina si spegne e il relè dovrebbe staccare scheda e servo.",
    "wires": [
     {
      "color": "red",
@@ -1548,12 +1623,52 @@
      "d": "2 mm",
      "ends": [
       "solder",
-      "screw"
+      "attached"
      ],
      "from": [
       "fuse",
       "4 mm",
       0,
+      "-33.5 mm"
+     ],
+     "to": [
+      "relay_socket",
+      0,
+      "-8.4 mm",
+      "28 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "relay_socket",
+      0,
+      "8.4 mm",
+      "28 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-4.3 mm",
+      "64.4 mm",
+      "14.6 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "fuse",
+      "4 mm",
+      "2 mm",
       "-33.5 mm"
      ],
      "to": [
@@ -1565,10 +1680,10 @@
     },
     {
      "color": "red",
-     "d": "2 mm",
+     "d": "1.2 mm",
      "ends": [
-      "screw",
-      "screw"
+      "solder",
+      "attached"
      ],
      "from": [
       "stop",
@@ -1577,10 +1692,30 @@
       "-40 mm"
      ],
      "to": [
+      "relay_socket",
+      "-8.4 mm",
+      0,
+      "28 mm"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "relay_socket",
+      "8.4 mm",
+      0,
+      "28 mm"
+     ],
+     "to": [
       "mainboard",
-      "-3 mm",
-      "65 mm",
-      "12.6 mm"
+      "-9.3 mm",
+      "66.5 mm",
+      "14.6 mm"
      ]
     },
     {
@@ -1598,20 +1733,20 @@
      ],
      "to": [
       "mainboard",
-      "-8 mm",
-      "65 mm",
-      "12.6 mm"
+      "-9.3 mm",
+      "62.5 mm",
+      "14.6 mm"
      ]
     }
    ]
   },
   {
-   "title": "Regola il convertitore del servo",
-   "note": "Regolalo a 5 V col tester prima di collegare il servo, poi mettici il condensatore in uscita, con la polarità giusta.\nIl cavo del servo sale dal foro centrale con quelli dei motori.\nServo: rosso e nero al convertitore, segnale a un pin libero della scheda. Massa in comune con la scheda."
+   "title": "Collega il convertitore e il servo",
+   "note": "Uscita già regolata a 5 V: ricontrollala col tester alla prima accensione, prima di collegare il servo. Condensatore in uscita, con la polarità giusta.\nIl cavo del servo sale dal foro centrale con quelli dei motori.\nServo: rosso e nero al convertitore, segnale al pin IN di BL_T (PB0). Il pin V di BL_T resta libero: la corrente arriva solo dal convertitore. Massa in comune con la scheda."
   },
   {
    "title": "Collega motori, finecorsa e ventola",
-   "note": "Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I tre finecorsa allo stesso modo.\nSegui le scritte sulla scheda: le posizioni nel disegno sono indicative.\nNel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato.\nPassa i cavi lontano da cinghia e puleggia.",
+   "note": "Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I finecorsa allo stesso modo: X-, Y-, Z-.\nSu questa scheda X- ha i pin nudi: rimetti il guscio o salda i fili.\nVentola a un'uscita 24 V sempre accesa: controllala col tester.\nNel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato. Passa i cavi lontano da cinghia e puleggia.",
    "wires": [
     {
      "color": [
@@ -1628,8 +1763,8 @@
      "from": "motors[2]",
      "to": [
       "mainboard",
-      "-30.5 mm",
-      "3.6 mm",
+      "-11 mm",
+      "3.3 mm",
       "8.6 mm"
      ]
     },
@@ -1651,8 +1786,8 @@
      ],
      "to": [
       "mainboard",
-      "-69 mm",
-      "66 mm",
+      "-51.2 mm",
+      "51.4 mm",
       "8.6 mm"
      ]
     }
@@ -1677,20 +1812,76 @@
      ],
      "to": [
       "mainboard",
-      "-96 mm",
-      "50 mm",
+      "-95.3 mm",
+      "48.5 mm",
       "10.6 mm"
      ]
     }
    ]
   },
   {
-   "title": "Collega i sensori all'ESP32",
-   "note": "Usa la SPI per entrambi: SCL, SDA e SDO in comune, un filo CS per ciascuno. Alimentali a 3,3 V.\nEvita i pin 2, 8 e 9, che servono all'avvio.\nESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.\nMassa in comune con la scheda. Prima di chiudere prova che la spina USB-C entri a fondo."
+   "title": "Collega sensori e OLED all'ESP32",
+   "note": "Piedinatura proposta, da confermare nel firmware. Tutto a 3,3 V.\nADXL345 in SPI: SCL → 4, SDO → 5, SDA → 6; CS base → 7, CS polso → 10.\nOLED in I2C: SDA → 0, SCK → 1.\nEvita i pin 2, 8 e 9, che servono all'avvio.\nESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "yellow",
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "oled",
+      "0 mm",
+      "11.8 mm",
+      "-10 mm"
+     ],
+     "to": [
+      "esp",
+      "-10 mm",
+      "7.62 mm",
+      "1.4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Collega l'ESP32 alla scheda",
+   "note": "Prima, a scheda accesa e fili staccati, misura il pin S di J1: a riposo deve stare a 3,3 V. Se è a 5 V non collegarlo.\nPin 3 → S di J1 (PA4), massa in comune. Il + di J1 resta libero.\nÈ la linea “tutto ok”: l'ESP32 la tiene bassa; se si spegne o si stacca un filo, la scheda dovrebbe leggere allarme.\nFacoltativo e da verificare: pin 21 → PB11, il quarto polo del connettore del display, per inviare gli angoli.\nPrima di chiudere prova che la spina USB-C entri a fondo e che la microSD si tolga con le dita o una pinzetta.",
+   "wires": [
+    {
+     "color": [
+      "green",
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "solder",
+      "plug"
+     ],
+     "from": [
+      "esp",
+      "-15 mm",
+      "-7.62 mm",
+      "1.4 mm"
+     ],
+     "to": [
+      "mainboard",
+      "-50.8 mm",
+      "67 mm",
+      "8.6 mm"
+     ]
+    }
+   ]
   },
   {
    "title": "Controlla col tester, senza corrente",
-   "note": "Fusibile montato, fungo rilasciato: il + dell'XT60 suona col + della scheda. Fungo premuto: non suona.\nTra + e – nessun corto stabile. Ricontrolla la polarità."
+   "note": "Fusibile montato, fungo rilasciato: il + dell'XT60 suona col 30 e con l'86 del relè. Fungo premuto: l'86 non suona più.\nIl + dell'XT60 non deve suonare col + della scheda: senza corrente il relè è aperto.\nTra + e – nessun corto stabile. Ricontrolla la polarità e la banda del diodo."
   },
   {
    "title": "Fondo e zampe",
@@ -1754,7 +1945,7 @@
   },
   {
    "title": "Prima prova, a bassa corrente",
-   "note": "Motori a corrente ridotta e velocità minima. Prova prima il fungo.\nIl fungo toglie corrente: le molle dovrebbero rallentare la caduta, ma il braccio scende. Sostienilo e tieni le mani lontane da aste e pulegge.\nRiduzioni: rotazione 6:1, spalla e gomito 12,5:1. A 1/16 di passo sono 53,3 e 111,1 passi per grado.\nRegola i finecorsa nelle asole: devono scattare poco prima della battuta. Premili a mano e controlla che il firmware lo veda, poi azzera: spalla indietro, gomito in alto, rotazione verso il fermo.\nNon collegare o staccare motori con la corrente accesa."
+   "note": "Motori a corrente ridotta e velocità minima. Prova prima il fungo: rilasciato, il relè scatta e la scheda si accende; premuto, si spegne tutto.\nIl fungo toglie corrente: le molle dovrebbero rallentare la caduta, ma il braccio scende. Sostienilo e tieni le mani lontane da aste e pulegge.\nRiduzioni: rotazione 6:1, spalla e gomito 12,5:1. A 1/16 di passo sono 53,3 e 111,1 passi per grado.\nRegola i finecorsa nelle asole: devono scattare poco prima della battuta. Premili a mano e controlla che il firmware lo veda, poi azzera: spalla indietro, gomito in alto, rotazione verso il fermo.\nNon collegare o staccare motori con la corrente accesa."
   }
  ]
 }

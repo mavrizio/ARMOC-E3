@@ -20,6 +20,15 @@ part "Pannello frontale" {
   param knob_y = -35 mm in -40..-28 mm "Manopola, verticale"
   param stop_d = 16.3 mm in 12..22.5 mm "Foro pulsante di emergenza"
   let thick = 3 mm
+  // why: OLED da 0,96", misurato dall'utente col calibro; il resto del modulo sta in oled.part
+  param oled_w = 20 mm in 19..22 mm "OLED, interasse fori orizzontale"
+  param oled_h = 23 mm in 21..24.5 mm "OLED, interasse fori verticale"
+  // rough: dal circuito alla faccia del vetro, piu 0.4 mm d'aria: non va mai premuto
+  param oled_deep = 2.5 mm in 1.6..3 mm "OLED, torrette dal pannello"
+  // why: finestra allineata al centro del fungo, a meta tra il disco giallo e il bordo basso
+  let oled_at = [84 mm, -31.8 mm]
+  let oled_x = oled_at[0]
+  let oled_y = oled_at[1]
   let pcb_w = 93 mm
   let pcb_h = 88.7 mm
   let top_y = pcb_h / 2 - hole_top
@@ -41,12 +50,21 @@ part "Pannello frontale" {
   // Foro largo: la manopola deve poter scendere per il clic
   knob_hole = hole(plate.end, at: [knob_x, knob_y], d: 14 mm)
   stop_hole = hole(plate.end, at: stop_at, d: stop_d)
+  // Finestra dell'OLED: 24 x 14 mm, dal bordo basso del circuito partono 8,3 mm
+  sketch oled_view_plan on plate.end { oled_view_shape = rect(24 mm, 14 mm, center: [oled_x, oled_y + 1.8 mm], corner: 0.8 mm) }
+  oled_view = cut(oled_view_plan, depth: thick + 1 mm)
+  oled_bevel = chamfer(edges(oled_view.walls, plate.end), 1.8 mm)
+  // Quattro torrette sottili fuori dal vetro; il preforo cieco lascia 0,8 mm davanti
+  sketch oled_post_plan on xy(0.5 mm) { oled_post_shape = repeat(circle(d: 4.4 mm), at: grid(center: oled_at, count: [2, 2], step: [oled_w, oled_h])) }
+  oled_posts = extrude(oled_post_plan, oled_deep + 0.5 mm, down: true)
+  oled_pilots = hole(oled_posts.end.near([oled_x + oled_w / 2 + 1.6 mm, oled_y + oled_h / 2, -oled_deep]), at: grid(center: [oled_x, -oled_y], count: [2, 2], step: [oled_w, oled_h]), d: 2 mm, depth: oled_deep + thick - 0.8 mm)
   // Viti verso la base e inserti per il display
   screws = hole(plate.end, at: [[-51.2 mm, 42 mm], [103.2 mm, 42 mm], [-51.2 mm, -7 mm], [103.2 mm, -7 mm], [-51.2 mm, -46 mm], [103.2 mm, -46 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
   post_inserts = hole(posts.end.near([hole_w / 2, top_y, -lcd_front]), at: [[-hole_w / 2, -top_y], [hole_w / 2, -top_y], [-hole_w / 2, hole_h - top_y], [hole_w / 2, hole_h - top_y]], d: 4 mm, depth: 7 mm)
 
   frame print_bed = place(plate.end, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame oled_seat = place(origin: [oled_x, oled_y, -oled_deep], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seats = axis(screws, at: plate.end)
   frame knob_seat = place(origin: [knob_x, knob_y, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame stop_seat = place(origin: [84 mm, 12 mm, thick], z: [0, 0, 1], x: [1, 0, 0])

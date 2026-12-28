@@ -14,6 +14,9 @@ part "Staffa finecorsa gomito" {
   sketch slot_view on yz(41 mm) { slots = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 2.8 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 2.8 mm) }
   slots = cut(slot_view, depth: 9 mm)
   screws = hole(foot.top, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 3.4 mm)
+  // Gioco per le teste delle viti: toccavano la parete di 0,05 mm
+  sketch head_plan on xy(19 mm) { heads = circle(d: 6.4 mm, center: [43.4 mm, -28 mm]) + circle(d: 6.4 mm, center: [43.4 mm, -16 mm]) }
+  head_room = cut(head_plan, depth: 3 mm)
   frame print_bed = place(foot.bottom, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seats = axis(screws, at: foot.top)

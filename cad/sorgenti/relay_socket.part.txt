@@ -1,0 +1,20 @@
+partdown 3
+part "Zoccolo del relè" {
+  use relay = part("relay.part")
+  // rough: misure non indicate dall'annuncio, da controllare col calibro
+  param side = 28 mm in 24..32 mm "Zoccolo, lato"
+  param high = 28 mm in 20..32 mm "Zoccolo, altezza"
+  color "#33373d"
+  mass 25 g
+  bought
+  designation ""
+  sketch plan on xy { shell = rect(side, side, corner: 2 mm) }
+  shell = extrude(plan, high)
+  // Vano delle lame
+  sketch room_plan on xy(relay.blade + 1 mm) { room = rect(20 mm, 20 mm) }
+  room = cut(room_plan, depth: relay.blade + 1 mm)
+  // Uscite dei quattro cavi, in alto
+  sketch exit_plan on shell.end { exits = circle(d: 4 mm, center: [0, -8.4 mm]) + circle(d: 4 mm, center: [0, 8.4 mm]) + circle(d: 4 mm, center: [-8.4 mm, 0]) + circle(d: 4 mm, center: [8.4 mm, 0]) }
+  exits = cut(exit_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
