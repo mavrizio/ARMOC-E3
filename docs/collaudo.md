@@ -116,6 +116,9 @@ compaiono precedute da `PB11>`; oltre 80 caratteri vengono spezzate.
 
 PA4, PA5, PA6, PA7, PB0 e PB1 **non tollerano 5 V**.
 
+Su questa scheda il pin OUT di BL_T (PB1) sta a circa 4,86 V a vuoto. Usalo solo
+con un contatto pulito verso massa e non collegarlo mai all'ESP32-C3.
+
 1. **Solo scheda e pannello.** Niente motori né riscaldatori. Verifica avvio,
    scritta ARMOC-E3, encoder nei due sensi, click e risposta a `?`.
 2. **Tester, a scheda accesa.** Hotend, piatto e ventola (PA1, PA2, PA0)
@@ -148,16 +151,16 @@ Data: ____________ File caricato: ____________
 | 1. Avvio, scritta, encoder, seriale | | |
 | 1. Flash, clock e causa del reset | | |
 | 2. PA0, PA1, PA2 spenti | | |
-| 2. Tensione su S di J1 | | |
-| 3. Finecorsa X | | |
-| 3. Finecorsa Y | | |
-| 3. Finecorsa Z | | |
-| 3. PA4 (J1) | | |
-| 3. PB1 | | |
-| 4. Motore su X, impulsi per giro | | |
-| 5. Motore su Y | | |
-| 5. Motore su Z | | |
-| 5. Motore su E0 | | |
+| 2. Tensione su S di J1 | OK | circa 3,3 V a riposo |
+| 3. Finecorsa X | OK | |
+| 3. Finecorsa Y | OK | |
+| 3. Finecorsa Z | OK | |
+| 3. PA4 (J1) | OK | chiuso con 1 kΩ verso massa |
+| 3. PB1 | OK | chiuso con 1 kΩ verso massa; **circa 4,86 V a vuoto** su OUT di BL_T |
+| 4. Motore su X, impulsi per giro | motore OK | impulsi per giro da annotare |
+| 5. Motore su Y | OK | |
+| 5. Motore su Z | OK | |
+| 5. Motore su E0 | OK | |
 | 6. Tenuta e temperatura dei driver | | |
 | 7. Servo su PB0 | | |
 | 8. Seriale su PB11 | | |
