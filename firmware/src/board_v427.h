@@ -219,8 +219,14 @@ inline const char* resetCause(uint32_t flags) {
 }
 
 inline void printBanner() {
-    const uint32_t flags = RCC->CSR;
-    __HAL_RCC_CLEAR_RESET_FLAGS();
+    // Keep the flags of the first call, at boot: the report can be repeated.
+    static uint32_t flags = 0;
+    static bool saved = false;
+    if (!saved) {
+        flags = RCC->CSR;
+        __HAL_RCC_CLEAR_RESET_FLAGS();
+        saved = true;
+    }
     const bool crystal = RCC->CFGR & RCC_CFGR_PLLSRC;
     Serial.println();
     Serial.println("ARMOC-E3 v" FIRMWARE_VERSION " | ? per aiuto");

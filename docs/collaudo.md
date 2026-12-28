@@ -82,7 +82,8 @@ pio device monitor -e creality_v427 --port /dev/cu.PORTA
 All'avvio la seriale (115200 baud) stampa versione, scheda, flash, clock e
 causa dell'ultimo reset. Valori attesi: `Flash: 512 KB` e
 `Clock: 72 MHz, quarzo`. Il bootloader può azzerare la causa del reset: in
-quel caso compare "sconosciuta".
+quel caso compare "sconosciuta". Con l'USB collegata la scheda resta accesa
+anche senza i 24 V: per rileggere queste righe invia `v`.
 
 ### Caricamento con ST-Link
 
@@ -107,6 +108,7 @@ operazioni cancellano anche il bootloader.
 | `h` | Tenuta | alimenta o libera subito tutti i motori |
 | `s` | Servo | attiva o spegne gli impulsi, sempre partendo da 1500 µs |
 | `<` `>` | Servo, Durata | meno o più 50 µs, tra 1000 e 2000 |
+| `v` | | ristampa le righe di avvio, compresa la causa dell'ultimo reset |
 | `?` | | aiuto |
 
 Durante un movimento la seriale accetta solo `!`. Le righe ricevute su PB11
@@ -144,26 +146,35 @@ con un contatto pulito verso massa e non collegarlo mai all'ESP32-C3.
 
 ### Risultati
 
-Data: ____________ File caricato: ____________
+Data: 28/12/2026. Firmware: dalla v0.4.0 alla v0.4.2, ultimo file
+`armoc-v427-20261228-2129.bin`.
 
 | Prova | Esito | Valori misurati e note |
 |---|---|---|
-| 1. Avvio, scritta, encoder, seriale | | |
-| 1. Flash, clock e causa del reset | | |
-| 2. PA0, PA1, PA2 spenti | | |
+| 1. Avvio, scritta, encoder, seriale | OK | |
+| 1. Flash, clock e causa del reset | OK | 512 KB; 72 MHz, quarzo; accensione (RCC_CSR 0xC000000) |
+| 2. PA0, PA1, PA2 spenti | OK | circa 0 V sulle uscite |
 | 2. Tensione su S di J1 | OK | circa 3,3 V a riposo |
 | 3. Finecorsa X | OK | |
 | 3. Finecorsa Y | OK | |
 | 3. Finecorsa Z | OK | |
 | 3. PA4 (J1) | OK | chiuso con 1 kΩ verso massa |
 | 3. PB1 | OK | chiuso con 1 kΩ verso massa; **circa 4,86 V a vuoto** su OUT di BL_T |
-| 4. Motore su X, impulsi per giro | motore OK | impulsi per giro da annotare |
+| 4. Motore su X, impulsi per giro | OK | 3200 impulsi = un giro esatto, 1/16 di passo |
 | 5. Motore su Y | OK | |
 | 5. Motore su Z | OK | |
 | 5. Motore su E0 | OK | |
-| 6. Tenuta e temperatura dei driver | | |
+| 6. Tenuta e temperatura dei driver | tenuta OK | albero bloccato; temperatura da annotare |
 | 7. Servo su PB0 | OK | con la v0.4.1; la v0.4.0 si bloccava all'attivazione |
 | 8. Seriale su PB11 | | |
+
+### Da ricordare per il firmware del braccio
+
+Con l'USB collegata il microcontrollore resta acceso anche senza i 24 V. Dopo il
+fungo il firmware non riparte da zero: al ritorno dei 24 V una tenuta attiva
+rialimenta subito i motori e un movimento in corso può continuare. Fino a quando
+il firmware non rileva la mancanza dei 24 V, usa il braccio senza USB collegata.
+Il firmware definitivo dovrà rilevarla, fermarsi e richiedere l'azzeramento.
 
 ## Riferimenti
 

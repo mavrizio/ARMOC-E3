@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <U8g2lib.h>
 
-#define FIRMWARE_VERSION "0.4.1"
+#define FIRMWARE_VERSION "0.4.2"
 
 struct Axis {
     const char* name;
@@ -453,7 +453,9 @@ void handleCommand(int command) {
     } else if (command == '?') {
         Serial.println(F("1=X 2=Y 3=Z 4=E0 | +/-: 160 impulsi | !: stop | ?: aiuto"));
 #if BOARD_HAS_BENCH_IO
-        Serial.println("i: ingressi | h: tenuta | s: servo | < >: servo -/+ 50 us");
+        Serial.println("i: ingressi | h: tenuta | s: servo | < >: servo -/+ 50 us | v: versione");
+    } else if (command == 'v') {
+        board::printBanner();
     } else if (command == 'i') {
         printInputs();
     } else if (command == 'h') {
