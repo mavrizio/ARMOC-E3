@@ -131,7 +131,7 @@ Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
 | Sede quadra della puleggia motrice | 20,25 mm, profonda 4,9 mm | approfondita dopo la prova, da riprovare |
 | ESP32-C3 SuperMini | 22,5 × 18 mm | confermato |
 | Relè JD2912 | 27 × 28 × 25 mm, lame 12 mm; linguetta metallica non montata | disegno dell'annuncio |
-| Relè, guida in rilievo della linguetta | sporgenza 3 mm, larghezza 26 mm | **stima dalle foto**; tra guida e base restano 4 mm |
+| Relè, guida in rilievo della linguetta | larghezza 21 mm, sporgenza 3 mm | larghezza misurata, sporgenza **stimata dalle foto**; tra guida e base restano 4 mm |
 | Zoccolo del relè | 28 × 28 × 28 mm | **ipotesi, da misurare**; spazio per i fili sopra: 15 mm |
 | Fungo, sporgenza dietro il pannello | 40 mm | **ipotesi, da misurare** |
 | Scheda 4.2.7, fori | come sopra | ritrovati sulla foto entro 1 mm |

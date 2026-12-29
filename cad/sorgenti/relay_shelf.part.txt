@@ -24,13 +24,13 @@ part "Mensola del relè" {
     shelf = deck + front_ear + rear_ears
   }
   shelf = extrude(plan, thick)
-  // why: sul fianco destro il relè ha in rilievo la guida della linguetta, quindi quel lato resta aperto
-  param open_x = 9 mm in 6..12 mm "Sponde, fin dove arrivano verso la guida"
-  // Tre sponde: la fascetta le stringe e spinge il relè contro quella di sinistra
+  // why: sul fianco destro il relè ha in rilievo la guida della linguetta, larga 21 mm: li resta solo un accenno di angolo
+  param open_w = 22.4 mm in 15..26 mm "Apertura per la guida della linguetta"
+  // Sponde e due angoli corti a destra: il relè non scivola via e la fascetta li stringe
   sketch corner_plan on xy(thick - 0.5 mm) {
     ring = rect(2 * out, 2 * out, center: [shift, 0], corner: 2 mm) - rect(2 * half, 2 * half, center: [shift, 0])
     gap_x = rect(80 mm, 2 * half - 14 mm)
-    open_side = rect(40 mm, 80 mm, center: [shift + open_x + 20 mm, 0])
+    open_side = rect(40 mm, open_w, center: [shift + 20 mm, 0])
     corners = ring - gap_x - open_side
   }
   corners = extrude(corner_plan, tall + 0.5 mm)

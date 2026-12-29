@@ -350,7 +350,7 @@ Poi due autofilettanti 2,6 × 6. Zavorra nella sua cornice, col biadesivo strutt
 ### 33. Relè sopra il convertitore
 
 Mensola sulle tre torrette alte, tre autofilettanti 2,6 × 8.  
-Relè con le lame in alto: la guida in rilievo va sul lato aperto, verso il fianco destro. Togli la linguetta metallica. Una fascetta nella gola stringe sponde e guida.  
+Relè con le lame in alto: la guida in rilievo va tra i due angoli corti, verso il fianco destro. Togli la linguetta metallica. Una fascetta nella gola stringe tutto.  
 Saldando i fili dello zoccolo, metti il diodo 1N4007 tra 86 e 85, con la banda verso l'86. Se il relè ha già un diodo dentro non serve, ma rispetta la polarità stampata.
 
 ### 34. Sensore ed ESP32 sul fondo

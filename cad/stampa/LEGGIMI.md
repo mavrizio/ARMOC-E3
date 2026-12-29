@@ -41,7 +41,7 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 15 (o K1)**: il fondo ha le torrette del relè e la zavorra 10 mm più indietro. Le versioni precedenti vanno rifatte.
 - **Puleggia di rotazione** (piatto 03): il dente del finecorsa ora è a filo sotto e il pezzo poggia piatto, senza supporti. Le versioni precedenti vanno rifatte e non vanno d'accordo con la base nuova.
 - **Piatto 16 (o K2)**: la ventola è 3,4 mm più in alto, sopra la zavorra, e il finecorsa di rotazione 1,3 mm. Le versioni precedenti vanno rifatte.
-- **Piatto 17**: mensola del relè, rifatta il 29 dicembre 2026. Il lato destro è aperto per la guida in rilievo della linguetta, che nella versione precedente poggiava sugli angoli. I fori sono gli stessi: il fondo non cambia. Il piatto K1 la contiene già aggiornata, `A1_mini_completo` no.
+- **Piatto 17**: mensola del relè, rifatta il 29 dicembre 2026. Il lato destro ha un'apertura da 22,4 mm per la guida in rilievo della linguetta (21 mm), con due angoli corti che fermano il relè. Nella prima versione la guida poggiava sugli angoli. I fori sono gli stessi: il fondo non cambia. Il piatto K1 la contiene già aggiornata, `A1_mini_completo` no.
 - **Staffa del finecorsa** (piatto 03): ha ora un po' di gioco per le teste delle viti. È alta 31 mm su una base stretta, aggiungi un brim.
 
 ## Kobra X, 260 × 260 mm

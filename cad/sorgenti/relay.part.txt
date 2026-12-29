@@ -5,8 +5,8 @@ part "Relè 24 V" {
   param body_d = 28 mm in 25..30 mm "Corpo, profondità"
   param body_h = 25 mm in 23..28 mm "Corpo, altezza senza lame"
   param blade = 12 mm in 10..13 mm "Lame, sporgenza"
-  // rough: guida della linguetta metallica, stimata dalle foto; la linguetta non si monta
-  param guide_w = 26 mm in 14..28 mm "Guida della linguetta, larghezza"
+  // rough: guida della linguetta metallica: larghezza misurata, sporgenza e quota stimate dalle foto; la linguetta non si monta
+  param guide_w = 21 mm in 14..28 mm "Guida della linguetta, larghezza"
   param guide_t = 3 mm in 1..6 mm "Guida della linguetta, sporgenza"
   param guide_z = 4 mm in 0..10 mm "Guida della linguetta, quota dal fondo"
   // rough: massa stimata
