@@ -6,10 +6,10 @@ part "Dito" {
   or made by print(process: "SLS"), material "PA12"
   param phase = 0 deg in 0..18 deg "Fase dei denti"
   // why: la lama flette e fa da molla, cosi il servo non resta in stallo
-  param leaf = 4 mm in 3..6 mm "Spessore lama"
+  param leaf = 5 mm in 3..6 mm "Spessore lama"
   sketch plan on xy { gear_shape = gear(26, module: 1.5 mm, backlash: 0.2 mm, turn: phase, pressure_angle: 28 deg) }
   hub = extrude(plan, 8 mm)
-  sketch leaf_plan on xy { leaf_shape = stroke([[4 mm, -8 mm], [8 mm, -30 mm], [-14.5 mm, -50 mm]], width: leaf) }
+  sketch leaf_plan on xy { leaf_shape = stroke([[4 mm, -8 mm], [8 mm, -30 mm], [-14.5 mm, -49.4 mm]], width: leaf) }
   blade = extrude(leaf_plan, 8 mm)
   // why: faccia inclinata di 15 gradi, cosi le punte sono parallele su un oggetto da 30 mm e non lo spingono in basso
   // Punta larga, dove si incolla la gomma

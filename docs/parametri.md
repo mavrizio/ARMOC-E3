@@ -69,6 +69,8 @@ Sono calcoli, non misure. Il carico previsto è 250 g.
 | Guancia, scossa da 3 g sui motori | margine 3,3 (obiettivo 2) |
 | Braccio, spinta laterale | margine 3,5 |
 | Avambraccio, urto sul tavolo | margine 2,2; stampato male cederebbe |
+| Dito, coppia di stallo del servo a 6 V su un dito solo | margine 2,3 (era 1,4 con la lama da 4 mm) |
+| Dito, urto laterale da 20 N in punta | margine 1,8, sotto l'obiettivo di 2 (era 1,3) |
 | Morsetto della cinghia, strappo a 126 N | margine 3,5 al calcolatore, circa 2 a mano (obiettivo 2) |
 | Inclinazione dell'asse della puleggia, scossa da 3 g | 0,27° con la traversa, 1,3° senza |
 
@@ -141,6 +143,6 @@ Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
 | Display, fori | 88 × 65 mm | misurati |
 | Display, circuito–faccia LCD | 8,8 mm | misurato; torrette da 9,3 mm, 0,5 mm d'aria |
 | ADXL345, fori dal bordo | 2,6 mm | da foto, da misurare |
-| Servo S03N | vedi montaggio | corpo e disco misurati, interasse alette ricavato dalle foto |
+| Servo S03N | vedi montaggio | corpo e disco misurati; fori delle alette **provati** nelle asole del corpo pinza |
 | Pignone sul disco del servo | 4 fori a 7,4 mm dal centro | **provato sul pezzo**, 29 dicembre 2026: calza e i fori coincidono |
 | Foro XT60 | vedi montaggio | misure tipiche, da controllare |
