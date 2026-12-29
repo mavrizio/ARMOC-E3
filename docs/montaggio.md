@@ -89,10 +89,10 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
-| 60 + 4 | Inserto a caldo M3 × 5 e M3 × 4, foro 4 mm |
+| 64 | Inserto a caldo M3 × 5,7, diametro esterno 4,6, foro 4 mm (Ruthex RX-M3x5.7) |
 | 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
-| 1 + 2 | Inserto a caldo M5 × 9,5 e M5 × 7, foro 6,4 mm |
-| 2 + 2 | Vite ad occhiello M4 × 10 e inserto M4 |
+| 1 + 2 | Inserto a caldo M5 × 9,5 (manovella) e M5 × 7, diametro esterno 7, foro 6,4 mm |
+| 2 + 2 | Vite ad occhiello M4 × 10 e inserto a caldo M4 × 6, diametro esterno 6, foro 5,6 mm |
 | 4 | Dado M3 (ventola) |
 | 1 | Piatto in acciaio 90 × 44 × 15 mm (zavorra) |
 | 4 | Piedino in gomma adesivo 12 × 4 mm |

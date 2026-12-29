@@ -25,7 +25,7 @@ part "Piatto girevole" {
   cable_way = hole(deck.end, at: [0, 0], d: cable_d)
   // Ganci delle molle di bilanciamento
   eye_holes = hole(deck.end, at: [[-0.5 mm, -17 mm], [16 mm, -4 mm]], d: 5.6 mm, depth: 10 mm)
-  bracket_inserts = hole(deck.end, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 4 mm, depth: 5 mm)
+  bracket_inserts = hole(deck.end, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 4 mm, depth: 7 mm)
   // Quattro viti stringono la puleggia e i cuscinetti
   pulley_inserts = hole(tube_body.end, at: ring(center: [0, 0], d: 31.8 mm, count: 4, start: 45 deg), d: 4 mm, depth: 8 mm)
   // Guance

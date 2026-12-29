@@ -34,7 +34,7 @@ part "Corpo pinza" {
   boss_rest_b = extrude(boss_side_b, 8 mm)
   pivots = hole(bosses.end.near([19.5 mm, -23.7 mm, -44 mm]), at: [[-19.5 mm, -44 mm], [19.5 mm, -44 mm]], d: 5.2 mm)
   sinks = hole(front_plate.start, at: [[-19.5 mm, -44 mm], [19.5 mm, -44 mm]], d: 5 mm, depth: 3 mm, countersink_d: 10.4 mm)
-  inserts = hole(top_plate.top, at: grid(center: [0, 0], count: [2, 2], step: [45 mm, 20 mm]), d: 4 mm, depth: 5 mm)
+  inserts = hole(top_plate.top, at: grid(center: [0, 0], count: [2, 2], step: [45 mm, 20 mm]), d: 4 mm, depth: 6 mm)
   frame print_bed = place(top_plate.top, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame right_pivot = place(origin: [19.5 mm, -24 mm, -44 mm], z: [0, -1, 0], x: [0, 0, 1])
