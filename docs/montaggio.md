@@ -355,9 +355,9 @@ Saldando i fili dello zoccolo, metti il diodo 1N4007 tra 86 e 85, con la banda v
 
 ### 34. Sensore ed ESP32 sul fondo
 
-Prima salda i fili all'ESP32 da sopra: sotto deve restare piatto.  
+Salda all'ESP32 i due header coi pin in alto (o i fili, da sopra): sotto deve restare piatto.  
 Sensore coi pin in alto, due autofilettanti 2,6 × 6, senza biadesivo né gomma: falserebbero la misura.  
-ESP32 nella culla, USB-C verso il fianco destro. Il ponticello preme sulla presa USB: due autofilettanti 2,6 × 8.  
+ESP32 nella culla, USB-C verso il fianco destro. Il ponticello V1.1 passa davanti ai pin e preme sulla presa USB, linguetta tra le due file: due autofilettanti 2,6 × 8.  
 Ferma i fili con una fascetta nelle due asole.
 
 ### 35. Display e manopola nel pannello

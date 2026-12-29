@@ -4,11 +4,28 @@ part "Ponticello ESP32" {
   color "#e07a3a"
   made by print(walls: 4, infill: 50)
   or made by print(process: "SLS"), material "PA12"
-  // why: preme sulla USB, non sul circuito: la spina non deve muovere la scheda
-  sketch plan on xy { bar = slot(from: [0, -12.6 mm], to: [0, 12.6 mm], width: 7 mm) }
-  bar = extrude(plan, 3 mm)
-  screws = hole(bar.top, at: [[0, -12.6 mm], [0, 12.6 mm]], d: 3.4 mm)
-  frame print_bed = place(bar.bottom, at: [0, 0])
+  // why: V1.1, la barra dritta copriva i primi pin: ora gira davanti alle due file e preme solo sulla USB
+  param thick = 5 mm in 3..6 mm "Altezza"
+  // rough: bordo del primo pin, connettore Dupont compreso; da controllare sul modulo vero
+  param pin_edge = 2.75 mm in 2.5..3.2 mm "Inizio della barra davanti ai pin"
+  // Meta larghezza della linguetta: passa tra le due file, connettori Dupont compresi
+  let tongue = 6 mm
+  let row_out = 9.4 mm
+  sketch plan on xy {
+    tab = rect(6.6 mm, 2 * tongue, center: [1.1 mm, 0])
+    // Al centro resta dietro la bocca della USB, per il guscio della spina
+    bar_mid = rect(4.4 mm - pin_edge, 26 mm, center: [(4.4 mm + pin_edge) / 2, 0])
+    bar_sides = rect(4.7 mm - pin_edge, 28 mm, center: [(4.7 mm + pin_edge) / 2, 0]) - rect(20 mm, 16 mm)
+    arms = rect(4.7 mm, 28 mm, center: [2.35 mm, 0]) - rect(20 mm, 2 * row_out)
+    ears = circle(d: 7 mm, center: [0, -12.6 mm]) + circle(d: 7 mm, center: [0, 12.6 mm]) - rect(20 mm, 2 * row_out)
+    shape = tab + bar_mid + bar_sides + arms + ears
+  }
+  bar = extrude(plan, thick)
+  // Orecchie piu basse: la vite 2,6 x 8 prende come prima
+  sketch ear_plan on bar.end { low = rect(7.4 mm, 60 mm, center: [-1.1 mm, 0]) - rect(20 mm, 2 * row_out - 0.4 mm) }
+  lowered = cut(ear_plan, depth: thick - 3 mm)
+  screws = hole(lowered.floor, at: [[0, -12.6 mm], [0, 12.6 mm]], d: 3.4 mm)
+  frame print_bed = place(bar.start, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_seats = axis(screws, at: bar.top)
+  frame screw_seats = axis(screws, at: lowered.floor)
 }
