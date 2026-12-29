@@ -1,0 +1,210 @@
+{
+ "title": "Map reach",
+ "about": "Dove arriva la pinza sul tavolo?",
+ "show": "model",
+ "format": "4.161",
+ "headline": "Da {rmin as length (mm):0} a {rmax as length (mm):0}",
+ "note": "Distanza dall'asse di rotazione, alla quota scelta. Calcolo geometrico coi limiti dei giunti, non una misura. Il colore è il margine dal limite più vicino.",
+ "look": [
+  0.5,
+  -1,
+  1.1
+ ],
+ "let": {
+  "suolo": "feet.zmin",
+  "zp": "suolo + quota",
+  "bq": "zp - 63.3 mm",
+  "ae": "sqrt((300 mm * cos(15 deg))^2 - bq^2)",
+  "cg": "(bq + 150 mm * sin(70 deg)) / 150 mm",
+  "ag": "if(abs(cg) <= 1, 150 mm * cos(70 deg) + 150 mm * sqrt(max(0, 1 - cg^2)), 0 mm)",
+  "ad": "sqrt(max(0 mm^2, (300 mm * cos(70 deg))^2 - bq^2))",
+  "qs": "(150 mm * cos(15 deg) - bq) / 150 mm",
+  "as": "if(abs(qs) <= 1, 150 mm * sqrt(max(0, 1 - qs^2)) - 150 mm * sin(15 deg), 0 mm)",
+  "rmin": "43 mm + max(ag, ad, as)",
+  "rmax": "43 mm + ae",
+  "rora": "43 mm + 150 mm * sin(shoulder) + 150 mm * cos(elbow_drive)",
+  "zora": "63.3 mm + 150 mm * cos(shoulder) - 150 mm * sin(elbow_drive)",
+  "hora": "zora - suolo",
+  "fuori": "max(shoulder - elbow_drive - 60 deg, elbow_drive - shoulder - 50 deg)",
+  "ta": "sqrt(x^2 + y^2) - 43 mm",
+  "tb": "zp - 63.3 mm",
+  "td": "sqrt(ta^2 + tb^2)",
+  "th": "if(td <= 300 mm, acos(min(1, td / 300 mm)))",
+  "tt": "atan2(tb, ta)",
+  "ts": "90 deg - tt - th",
+  "tg": "th - tt",
+  "tm": "min(ts + 15 deg, 90 deg - ts, tg + 20 deg, 70 deg - tg, 60 deg - ts + tg, 50 deg - tg + ts)",
+  "la": "(0 mm - y) - 43 mm",
+  "lb": "z - 63.3 mm",
+  "ld": "sqrt(la^2 + lb^2)",
+  "lh": "if(ld <= 300 mm, acos(min(1, ld / 300 mm)))",
+  "lt": "atan2(lb, la)",
+  "ls": "90 deg - lt - lh",
+  "lg": "lh - lt",
+  "lm": "min(ls + 15 deg, 90 deg - ls, lg + 20 deg, 70 deg - lg, 60 deg - ls + lg, 50 deg - lg + ls)"
+ },
+ "rows": [
+  {
+   "name": "Quota della mappa",
+   "slider": "quota",
+   "range": [
+    "0 mm",
+    "200 mm"
+   ],
+   "start": "0 mm",
+   "step": "5 mm",
+   "shownAs": "length (mm)",
+   "note": "Altezza delle punte sopra il tavolo. La mappa in piano si sposta con lei."
+  },
+  {
+   "name": "Rotazione",
+   "slider": "turn",
+   "range": [
+    "-150 deg",
+    "150 deg"
+   ],
+   "start": "0 deg",
+   "shownAs": "angle",
+   "color": "gray",
+   "parts": [
+    "deck"
+   ],
+   "note": "Dietro restano 60° che il braccio non raggiunge."
+  },
+  {
+   "name": "Spalla",
+   "slider": "shoulder",
+   "range": [
+    "-15 deg",
+    "90 deg"
+   ],
+   "start": "72 deg",
+   "shownAs": "angle",
+   "parts": [
+    "lower_arm"
+   ],
+   "color": "orange"
+  },
+  {
+   "name": "Gomito",
+   "slider": "elbow_drive",
+   "range": [
+    "-20 deg",
+    "70 deg"
+   ],
+   "start": "52 deg",
+   "shownAs": "angle",
+   "parts": [
+    "forearm"
+   ],
+   "color": "blue"
+  },
+  {
+   "name": "Pinza a",
+   "value": "{rora as length (mm):0} dall'asse",
+   "parts": [
+    "finger_r",
+    "finger_l"
+   ],
+   "color": "green",
+   "note": "Distanza delle punte dall'asse di rotazione, con spalla e gomito scelti qui."
+  },
+  {
+   "name": "Punte sopra il tavolo",
+   "value": "{hora as length (mm):0}",
+   "warn": "0 mm - hora",
+   "note": "In rosso le punte sono sotto il piano del tavolo."
+  },
+  {
+   "name": "Oltre i limiti",
+   "value": "{max(0 deg, fuori) as angle:0}",
+   "warn": "fuori",
+   "note": "Spalla meno gomito: al massimo 60°. Gomito meno spalla: al massimo 50°. In rosso la posa va vietata nel firmware."
+  },
+  {
+   "name": "Fascia utile",
+   "value": "{rmax - rmin as length (mm):0}",
+   "note": "Larghezza della corona raggiungibile alla quota scelta."
+  }
+ ],
+ "maps": [
+  {
+   "name": "In piano",
+   "shownAs": "angle",
+   "range": [
+    "0 deg",
+    "20 deg"
+   ],
+   "value": "if(tm >= 0 deg, if(abs(atan2(x, 0 mm - y)) <= 150 deg, tm))",
+   "slice": [
+    [
+     "-340 mm",
+     "-340 mm",
+     "zp"
+    ],
+    [
+     "340 mm",
+     "340 mm",
+     "zp"
+    ]
+   ],
+   "over": true,
+   "colors": [
+    "#d9480f",
+    "#f2c037",
+    "#2f9e44"
+   ]
+  },
+  {
+   "name": "Di lato",
+   "shownAs": "angle",
+   "range": [
+    "0 deg",
+    "20 deg"
+   ],
+   "value": "if(lm >= 0 deg, lm)",
+   "slice": [
+    [
+     "0 mm",
+     "-340 mm",
+     "suolo"
+    ],
+    [
+     "0 mm",
+     "-100 mm",
+     "suolo + 260 mm"
+    ]
+   ],
+   "over": true,
+   "on": "deck",
+   "colors": [
+    "#d9480f",
+    "#f2c037",
+    "#2f9e44"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "0 mm",
+    "0 mm",
+    "zp"
+   ],
+   "to": [
+    "0 mm",
+    "0 mm - rmax",
+    "zp"
+   ],
+   "text": "{length as length (mm):0}"
+  },
+  {
+   "at": [
+    "0 mm",
+    "0 mm - rmin",
+    "zp"
+   ],
+   "text": "{rmin as length (mm):0}"
+  }
+ ]
+}

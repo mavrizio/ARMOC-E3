@@ -53,6 +53,8 @@ La nuova puleggia si prova con [`01b_puleggia_prova.3mf`](../cad/stampa/A1_mini/
 
 La **manopola** è già stata stampata e provata: il foro calza bene sull'alberino da 6 mm.
 
+Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattro fori coincidono con quelli del disco bianco.
+
 ## Dopo la stampa
 
 - Togli i supporti dalla sede quadra delle due **pulegge motrici** e spiana il fondo: la puleggia deve poggiare sul disco da 30 mm e girare senza sfiorare il cap.
