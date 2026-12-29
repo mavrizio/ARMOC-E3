@@ -140,13 +140,18 @@
   },
   {
    "name": "Molla di trazione spalla, 0,5 N/mm",
-   "note": "Lunga 30 mm a riposo tra i ganci, allungabile almeno fino a 70 mm, diametro 8 mm circa",
+   "note": "Filo 0,8 mm, esterno 8 mm, lunga 30 mm a riposo. Deve arrivare a 70 mm",
    "count": 1
   },
   {
    "name": "Molla di trazione gomito, 0,6 N/mm",
-   "note": "Lunga 45 mm a riposo tra i ganci, allungabile almeno fino a 90 mm, diametro 8 mm circa",
+   "note": "Filo 0,9 mm, esterno 8 mm, lunga 45 mm a riposo. Deve arrivare a 90 mm",
    "count": 1
+  },
+  {
+   "name": "Rondelle M5, spesse 1 mm",
+   "note": "Tra il codino del braccio e l'occhiello della molla della spalla",
+   "count": 3
   },
   {
    "name": "Inserti M4 a caldo, foro 5,6 mm",
@@ -255,7 +260,7 @@
    "steps": [
     {
      "title": "Taglia i distanziali",
-     "note": "Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10, 5 e 1,5 mm.\nLe facce devono essere parallele: spianale sulla lima e controlla col calibro."
+     "note": "Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10 e 1,5 mm.\nLe facce devono essere parallele: spianale sulla lima e controlla col calibro."
     }
    ]
   }
@@ -864,7 +869,7 @@
   },
   {
    "title": "Puleggia della spalla sul braccio",
-   "note": "Prima il distanziale da 42 mm nel mozzo del braccio.\nPoi quattro viti M3 × 10 nei fori incassati: i fori non sono simmetrici, quindi entra in un solo verso.\nNel codino in basso la vite M5 × 14, con sotto la testa l'occhiello della molla della spalla.",
+   "note": "Prima il distanziale da 42 mm nel mozzo del braccio.\nPoi quattro viti M3 × 10 nei fori incassati: i fori non sono simmetrici, quindi entra in un solo verso.\nNel codino in basso la vite M5 × 14, con l'occhiello della molla della spalla sotto la testa e poi tre rondelle M5 da 1 mm contro il codino.",
    "moves": [
     {
      "add": "spring_screw",
@@ -894,7 +899,7 @@
   },
   {
    "title": "Asta motrice sulla manovella",
-   "note": "Vite M5 × 20 nell'inserto, col distanziale da 5 mm: sotto la testa infila l'occhiello della molla del gomito.\nVite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.",
+   "note": "Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi il dado basso M5.\nAvvita la vite nell'inserto per 10 mm e stringi il dado contro il cuscinetto: l'occhiello deve girare libero tra testa e dado.\nVite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.",
    "moves": [
     {
      "add": "rod_drive",

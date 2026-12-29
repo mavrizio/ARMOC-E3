@@ -1,6 +1,6 @@
 partdown 3
 part "Inserto M5 a caldo" {
-  param length = 9.5 mm in 6..12 mm "Lunghezza"
+  param length = 9.5 mm in 5..12 mm "Lunghezza"
   // Distanza tra la testa della vite e l'inserto
   param drop = 4 mm in 0..20 mm "Distanza dalla testa della vite"
   material "360 brass"

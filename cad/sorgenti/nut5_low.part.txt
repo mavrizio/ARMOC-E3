@@ -1,0 +1,11 @@
+partdown 3
+part "Dado M5 basso" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "DIN 439 M5, alto 2.7 mm"
+  // Fa da controdado sul cuscinetto e lascia libero l'occhiello della molla
+  sketch plan on xy { nut_shape = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  nut = extrude(plan, 2.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

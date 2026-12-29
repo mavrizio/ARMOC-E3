@@ -24,7 +24,7 @@ part "Piatto girevole" {
   turn_lug = extrude(lug_plan, 5 mm)
   cable_way = hole(deck.end, at: [0, 0], d: cable_d)
   // Ganci delle molle di bilanciamento
-  eye_holes = hole(deck.end, at: [[-0.5 mm, -17 mm], [16 mm, -4 mm]], d: 5.6 mm, depth: 10 mm)
+  eye_holes = hole(deck.end, at: [[-0.5 mm, -17 mm], [16 mm, 4 mm]], d: 5.6 mm, depth: 10 mm)
   bracket_inserts = hole(deck.end, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 4 mm, depth: 7 mm)
   // Quattro viti stringono la puleggia e i cuscinetti
   pulley_inserts = hole(tube_body.end, at: ring(center: [0, 0], d: 31.8 mm, count: 4, start: 45 deg), d: 4 mm, depth: 8 mm)
@@ -41,7 +41,7 @@ part "Piatto girevole" {
   frame idler = place(origin: [0, 47.6 mm, 82 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame level_pin = place(origin: [-32 mm, 17.7 mm, 111.7 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame eye_a = place(origin: [-0.5 mm, -17 mm, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame eye_b = place(origin: [16 mm, -4 mm, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye_b = place(origin: [16 mm, 4 mm, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame roller_axis = place(origin: [0, 32.25 mm, 107.2 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame post_screw_seats = axis(post_screws, at: deck.start)
 }

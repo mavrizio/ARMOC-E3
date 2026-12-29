@@ -75,7 +75,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 1 | Puleggia GT2 20 denti, foro 5 mm (dalla Ender, se sfilabile) |
 | 2 | Barra rettificata 8 mm, lunga 41 mm |
 | – | Tubetto alluminio 12 × 8 mm: 42, 16, 6, 6, 1, 1 mm |
-| – | Tubetto alluminio 8 × 5 mm: 10, 5, 1,5 mm |
+| – | Tubetto alluminio 8 × 5 mm: 10, 1,5 mm |
 | 1 + 1 | Vite M8 × 120 e M8 × 50, con 2 dadi M8 autobloccanti |
 | 9 | Vite M3 × 6 a testa bombata |
 | 6 | Vite M3 × 8 a testa bombata |
@@ -88,11 +88,16 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 25 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
+| 1 | Dado M5 basso, alto 2,7 mm (DIN 439), per la manovella |
+| 3 | Rondella M5, spessa 1 mm, per la molla della spalla |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
 | 64 | Inserto a caldo M3 × 5,7, diametro esterno 4,6, foro 4 mm (Ruthex RX-M3x5.7) |
 | 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
-| 1 + 2 | Inserto a caldo M5 × 9,5 (manovella) e M5 × 7, diametro esterno 7, foro 6,4 mm |
+| 1 | Inserto a caldo M5 × 9,5, foro 6,4 mm (Ruthex GE-M5X95-001), per la manovella |
+| 2 | Inserto a caldo M5 × 5,8, diametro esterno 7,1, foro 6,4 mm (Ruthex RX-M5Sx5.8), per coda dell'avambraccio e codino del braccio |
 | 2 + 2 | Vite ad occhiello M4 × 10 e inserto a caldo M4 × 6, diametro esterno 6, foro 5,6 mm |
+| 1 | Molla di trazione della spalla, 0,8 × 8 × 30 mm (filo × esterno × lunghezza), circa 0,5 N/mm, allungabile fino a 70 mm |
+| 1 | Molla di trazione del gomito, 0,9 × 8 × 45 mm, circa 0,6 N/mm, allungabile fino a 90 mm |
 | 4 | Dado M3 (ventola) |
 | 1 | Piatto in acciaio 90 × 44 × 15 mm (zavorra) |
 | 4 | Piedino in gomma adesivo 12 × 4 mm |
@@ -131,8 +136,6 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 - 10 × Capicorda a puntale 1 mm²
 - Guaina termorestringente e fascette da 2,5 mm
 - Gomma adesiva da 1–2 mm – Due strisce per le punte delle dita
-- 1 × Molla di trazione spalla, 0,5 N/mm – Lunga 30 mm a riposo tra i ganci, allungabile almeno fino a 70 mm, diametro 8 mm circa
-- 1 × Molla di trazione gomito, 0,6 N/mm – Lunga 45 mm a riposo tra i ganci, allungabile almeno fino a 90 mm, diametro 8 mm circa
 - 1 × Cavo multipolare a 6 fili sottili, flessibile, circa 1 m – Per il sensore del polso, meglio se schermato
 - 20 × Cavetti Dupont femmina, 20 cm – Per il sensore della base e l'OLED
 - 1 × Fascetta da 3,6 mm, lunga almeno 150 mm – Stringe il relè nella sua mensola
@@ -143,7 +146,7 @@ Attrezzi: Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera; Due chiavi d
 ## Preparazione
 
 - **Taglia i due alberi.** Barra da 8 mm, lunghi 41 mm. Togli la bava con la lima: devono entrare a mano nella puleggia e nel cuscinetto 608.
-- **Taglia i distanziali.** Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10, 5 e 1,5 mm.  
+- **Taglia i distanziali.** Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10 e 1,5 mm.  
 Le facce devono essere parallele: spianale sulla lima e controlla col calibro.
 
 ### Riduttori
@@ -228,11 +231,12 @@ Inserto M3 nel foro da 4,6 della chiave. Cavi verso il basso, dentro dalla fines
 
 Prima il distanziale da 42 mm nel mozzo del braccio.  
 Poi quattro viti M3 × 10 nei fori incassati: i fori non sono simmetrici, quindi entra in un solo verso.  
-Nel codino in basso la vite M5 × 14, con sotto la testa l'occhiello della molla della spalla.
+Nel codino in basso la vite M5 × 14, con l'occhiello della molla della spalla sotto la testa e poi tre rondelle M5 da 1 mm contro il codino.
 
 ### 15. Asta motrice sulla manovella
 
-Vite M5 × 20 nell'inserto, col distanziale da 5 mm: sotto la testa infila l'occhiello della molla del gomito.  
+Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi il dado basso M5.  
+Avvita la vite nell'inserto per 10 mm e stringi il dado contro il cuscinetto: l'occhiello deve girare libero tra testa e dado.  
 Vite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.
 
 ### 16. Impila la spalla sulla guancia destra

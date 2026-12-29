@@ -34,6 +34,7 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
 - **Piatti 02 e 04**: i fori per gli inserti M3 sono più profondi, per gli inserti da 5,7 mm: 6 mm nel corpo pinza, 7 mm per la staffa sul piatto girevole.
+- **Piatto 04**: l'occhiello della molla del gomito è 8 mm più indietro, così la molla non striscia. Con la versione precedente limita il gomito a 60°.
 - **Piatto 05**: le due pulegge hanno ora la sede del morsetto, per usare la cinghia aperta. Se ne hai già stampata una versione precedente, va rifatta.
 - **Piatto 12**: il pannello ha la finestra dell'OLED sotto il fungo. Se ne hai già stampata una versione precedente, va rifatto.
 - **Piatto 15 (o K1)**: il fondo ha le torrette del relè e la zavorra 10 mm più indietro. Le versioni precedenti vanno rifatte.
