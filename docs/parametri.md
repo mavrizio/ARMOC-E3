@@ -141,5 +141,5 @@ Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
 | Display, fori | 88 × 65 mm | misurati |
 | Display, circuito–faccia LCD | 8,8 mm | misurato; torrette da 9,3 mm, 0,5 mm d'aria |
 | ADXL345, fori dal bordo | 2,6 mm | da foto, da misurare |
-| Servo S03N | vedi montaggio | corpo misurato, interasse alette dalle foto, disco da misurare |
+| Servo S03N | vedi montaggio | corpo e disco misurati, interasse alette e fori del disco ricavati dalle foto |
 | Foro XT60 | vedi montaggio | misure tipiche, da controllare |

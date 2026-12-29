@@ -1,7 +1,7 @@
 partdown 3
 part "Servo GWS S03N" {
   use body = part("gripper.part")
-  // rough: corpo e fori misurati, altezza del disco da misurare
+  // Corpo e disco misurati col calibro, forma semplificata
   color "#26282b"
   mass 41 g
   bought
@@ -13,10 +13,12 @@ part "Servo GWS S03N" {
   tabs = extrude(tab_plan, 2.5 mm, down: true)
   sketch rib_plan on xy { rib_shape = rect(body.servo_l + 8 mm, 2 mm, center: [cx, 0]) }
   ribs = extrude(rib_plan, 3 mm)
-  sketch neck_plan on case_body.start { neck_shape = circle(d: 12 mm) }
-  neck = extrude(neck_plan, 2.2 mm)
+  sketch neck_plan on case_body.start { neck_shape = circle(d: 9 mm) }
+  neck = extrude(neck_plan, 5.3 mm)
   sketch horn_plan on neck.end { horn_shape = circle(d: 20 mm) }
-  horn = extrude(horn_plan, 3 mm)
+  horn = extrude(horn_plan, 2.2 mm)
+  sketch cap_plan on horn.end { cap_shape = circle(d: 5 mm) }
+  horn_screw = extrude(cap_plan, 2 mm)
   color horn "#e8e8e8"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -126,7 +126,8 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 
 ### Altro
 
-- 4 × Viti M4 × 12 a testa bombata – Per le alette del servo, con rondella. M4 × 16 se servono spessori sotto le alette
+- 4 × Viti M4 × 25 a testa bombata – Per le alette del servo, con rondella sotto il dado
+- 4 × Viti autofilettanti 2 × 6 – Tra disco del servo e pignone, testa non oltre 4 mm
 - 4 × Dadi M4 autobloccanti
 - 2 × Dadi M2.5 – Per le due viti del connettore XT60
 - 2 × Rondelle di spessore 8 × 12 × 1 mm – Se non vuoi tagliare dal tubetto i due distanziali da 1 mm
@@ -321,11 +322,11 @@ Muovi il braccio: la base del polso deve restare in piano.
 
 ### 29. Dita e servo nella pinza
 
-Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.  
-Servo GWS S03N da dietro, con le nervature nelle tacche, quattro M4 × 12, rondelle e dadi. Prima di stringere centra il pignone tra le asole.  
-Il disco non deve toccare la dentatura del dito: la sua faccia esterna deve stare al massimo 13,2 mm davanti alla faccia di appoggio delle alette. Se sporge di più, metti rondelle M4 tra alette e piastra e usa viti M4 × 16.  
-Portalo a metà corsa col firmware o un tester per servo.  
-Avvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.
+Prima le quattro M4 × 25 da davanti, con le teste verso le dita. Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.  
+Servo GWS S03N da dietro, con le nervature nelle tacche: rondelle e dadi sulle alette, ancora lenti.  
+Allarga a 2 mm i quattro fori del disco a 7,4 mm dal centro: sono quelli in mezzo a ogni gruppo di tre. Avvita il pignone al disco da dietro, con quattro autofilettanti 2 × 6.  
+Porta il servo a metà corsa col firmware o un tester per servo. Infila disco e pignone sul suo albero, a dita semiaperte, e stringi la vite originale attraverso il foro del pignone.  
+Centra il pignone sulle asole e stringi i dadi. Tra flangia e dentatura del dito resta circa 1 mm: a mano deve girare senza toccare.
 
 ### 30. Pinza sotto il polso
 

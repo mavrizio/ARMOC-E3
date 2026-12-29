@@ -11,6 +11,8 @@ part "Corpo pinza" {
   param tab_gap = 10 mm in 8..11 mm "Servo, interasse alette corto"
   param shaft_off = 10 mm in 8..11 mm "Servo, albero dal centro"
   param front = 8 mm in 7..12 mm "Servo, corpo davanti alle alette"
+  // why: il disco del servo sporge 15,5 mm dalle alette; cosi resta dietro la dentatura del dito
+  param pad = 6 mm in 4..10 mm "Servo, spessore dietro la piastra"
   let sx = 19.5 mm - shaft_off
   sketch top_plan on xy(-6 mm) { top_shape = rect(72 mm, 38 mm, center: [8 mm, 3 mm], corner: 3 mm) }
   top_plate = extrude(top_plan, 6 mm)
@@ -21,14 +23,16 @@ part "Corpo pinza" {
   left_rib = extrude(side_view, 3 mm)
   sketch side_view_b on yz(41 mm) { gusset_b = polygon([[-11 mm, -1 mm], [20 mm, -1 mm], [-11 mm, -30 mm]]) }
   right_rib = extrude(side_view_b, 3 mm)
+  sketch pad_view on xz(10 mm) { pad_shape = rect(58 mm, 30 mm, center: [sx, -16 mm]) }
+  servo_pad = extrude(pad_view, pad, down: true)
   sketch servo_view on front_plate.end { servo_shape = rect(servo_l + 0.8 mm, servo_w + 0.8 mm, center: [sx, -17 mm]) }
   servo_window = cut(servo_view)
   // Asole: accettano interassi lunghi da 47,5 a 50,5 mm
   sketch tab_view on front_plate.end { tab_slots = repeat(slot(from: [-0.75 mm, 0], to: [0.75 mm, 0], width: 4.4 mm), at: grid(center: [sx, -17 mm], count: [2, 2], step: [tab_pitch, tab_gap])) }
   tabs = cut(tab_view)
   // Tacche per le nervature tra corpo e alette del servo
-  sketch rib_view on front_plate.end { rib_shape = rect(servo_l + 10 mm, 3 mm, center: [sx, -17 mm]) }
-  rib_notches = cut(rib_view)
+  sketch rib_view on xz(10 mm) { rib_shape = rect(servo_l + 10 mm, 3 mm, center: [sx, -17 mm]) }
+  rib_notches = cut(rib_view, depth: pad)
   // Colonnine dei due perni
   sketch boss_view on front_plate.end { boss_shape = circle(d: 12 mm, center: [-19.5 mm, -44 mm]) + circle(d: 12 mm, center: [19.5 mm, -44 mm]) }
   bosses = extrude(boss_view, 7.7 mm)
@@ -45,7 +49,7 @@ part "Corpo pinza" {
   frame right_pivot = place(origin: [19.5 mm, -24 mm, -44 mm], z: [0, -1, 0], x: [0, 0, 1])
   frame left_pivot = place(origin: [-19.5 mm, -24 mm, -44 mm], z: [0, -1, 0], x: [0, 0, 1])
   frame pinion_axis = place(origin: [19.5 mm, -24 mm, -17 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame servo_seat = place(origin: [19.5 mm, -10 mm, -17 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [19.5 mm, pad - 10 mm, -17 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame screw_r = place(origin: [19.5 mm, -10 mm, -44 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame screw_l = place(origin: [-19.5 mm, -10 mm, -44 mm], z: [0, 1, 0], x: [1, 0, 0])
 }
