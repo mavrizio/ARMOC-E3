@@ -14,7 +14,7 @@ Non è ancora stata provata su un esemplare reale: dove qualcosa non torna, fida
 **Misura display, OLED, servo e connettori**  
 Prima di stampare confronta col calibro:  
 fori display 88 mm × 65 mm; dal circuito alla faccia dell'LCD, poco meno di 9,3 mm.  
-Servo: fori delle alette 49,5 mm × 10 mm, corpo 39,5 mm × 20 mm.  
+Servo: fori delle alette 49 mm × 10 mm, corpo 40 mm × 20 mm.  
 Foro XT60: 16,6 mm × 9 mm.  
 Correggi le misure diverse nella scheda Editor.  
 Finecorsa: punta della leva a 23,2 mm dai fori. Convertitore: fori 30,6 mm × 16,3 mm.  
@@ -126,7 +126,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 
 ### Altro
 
-- 4 × Viti M4 × 12 a testa bombata – Per le alette del servo
+- 4 × Viti M4 × 12 a testa bombata – Per le alette del servo, con rondella. M4 × 16 se servono spessori sotto le alette
 - 4 × Dadi M4 autobloccanti
 - 2 × Dadi M2.5 – Per le due viti del connettore XT60
 - 2 × Rondelle di spessore 8 × 12 × 1 mm – Se non vuoi tagliare dal tubetto i due distanziali da 1 mm
@@ -322,7 +322,8 @@ Muovi il braccio: la base del polso deve restare in piano.
 ### 29. Dita e servo nella pinza
 
 Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.  
-Servo GWS S03N da dietro, con quattro M4 × 12 e dadi.  
+Servo GWS S03N da dietro, con le nervature nelle tacche, quattro M4 × 12, rondelle e dadi. Prima di stringere centra il pignone tra le asole.  
+Il disco non deve toccare la dentatura del dito: la sua faccia esterna deve stare al massimo 13,2 mm davanti alla faccia di appoggio delle alette. Se sporge di più, metti rondelle M4 tra alette e piastra e usa viti M4 × 16.  
 Portalo a metà corsa col firmware o un tester per servo.  
 Avvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.
 

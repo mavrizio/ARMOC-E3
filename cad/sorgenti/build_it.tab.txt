@@ -97,7 +97,7 @@
   },
   {
    "name": "Viti M4 × 12 a testa bombata",
-   "note": "Per le alette del servo",
+   "note": "Per le alette del servo, con rondella. M4 × 16 se servono spessori sotto le alette",
    "count": 4
   },
   {
@@ -1324,7 +1324,7 @@
   },
   {
    "title": "Dita e servo nella pinza",
-   "note": "Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.\nServo GWS S03N da dietro, con quattro M4 × 12 e dadi.\nPortalo a metà corsa col firmware o un tester per servo.\nAvvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.",
+   "note": "Viti svasate M5 × 30 da dietro, dita davanti, denti ingranati e dita simmetriche. Dadi fermi, ma le dita girano libere.\nServo GWS S03N da dietro, con le nervature nelle tacche, quattro M4 × 12, rondelle e dadi. Prima di stringere centra il pignone tra le asole.\nIl disco non deve toccare la dentatura del dito: la sua faccia esterna deve stare al massimo 13,2 mm davanti alla faccia di appoggio delle alette. Se sporge di più, metti rondelle M4 tra alette e piastra e usa viti M4 × 16.\nPortalo a metà corsa col firmware o un tester per servo.\nAvvita il pignone al disco del servo, a dita semiaperte, poi al suo albero.",
    "moves": [
     {
      "add": "finger_screws",

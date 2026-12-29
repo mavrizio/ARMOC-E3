@@ -34,6 +34,7 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola e il ponticello ESP32** ci sono solo nel piatto 01.
 - **Piatti 02 e 04**: i fori per gli inserti M3 sono più profondi, per gli inserti da 5,7 mm: 6 mm nel corpo pinza, 7 mm per la staffa sul piatto girevole.
+- **Piatto 02**: la sede del servo è adattata al GWS S03N STD misurato: finestra da 40,8 mm, asole per le alette e tacche per le nervature. Le versioni precedenti del corpo pinza vanno rifatte. Il pignone è ancora da confermare con le misure del disco: per ora toglilo dal piatto.
 - **Piatto 04**: l'occhiello della molla del gomito è 8 mm più indietro, così la molla non striscia. Con la versione precedente limita il gomito a 60°.
 - **Piatto 05**: le due pulegge hanno ora la sede del morsetto, per usare la cinghia aperta. Se ne hai già stampata una versione precedente, va rifatta.
 - **Piatto 12**: il pannello ha la finestra dell'OLED sotto il fungo. Se ne hai già stampata una versione precedente, va rifatto.

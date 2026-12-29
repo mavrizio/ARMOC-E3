@@ -4,13 +4,13 @@ part "Corpo pinza" {
   color "#e07a3a"
   made by print(walls: 5, infill: 40, supports: true)
   or made by print(process: "SLS"), material "PA12"
-  // rough: ingombri tipici di un servo standard GWS S03N, da controllare col calibro
-  param servo_l = 39.5 mm in 38..42 mm "Servo, lunghezza corpo"
+  // Corpo misurato sul servo GWS S03N STD; interasse lungo e albero stimati dalle foto, per questo i fori sono asole
+  param servo_l = 40 mm in 38..42 mm "Servo, lunghezza corpo"
   param servo_w = 20 mm in 19..21 mm "Servo, larghezza corpo"
-  param tab_pitch = 49.5 mm in 47..52 mm "Servo, interasse alette lungo"
+  param tab_pitch = 49 mm in 47..52 mm "Servo, interasse alette lungo"
   param tab_gap = 10 mm in 8..11 mm "Servo, interasse alette corto"
-  param shaft_off = 9.8 mm in 8..11 mm "Servo, albero dal centro"
-  param front = 9 mm in 7..12 mm "Servo, corpo davanti alle alette"
+  param shaft_off = 10 mm in 8..11 mm "Servo, albero dal centro"
+  param front = 8 mm in 7..12 mm "Servo, corpo davanti alle alette"
   let sx = 19.5 mm - shaft_off
   sketch top_plan on xy(-6 mm) { top_shape = rect(72 mm, 38 mm, center: [8 mm, 3 mm], corner: 3 mm) }
   top_plate = extrude(top_plan, 6 mm)
@@ -23,7 +23,12 @@ part "Corpo pinza" {
   right_rib = extrude(side_view_b, 3 mm)
   sketch servo_view on front_plate.end { servo_shape = rect(servo_l + 0.8 mm, servo_w + 0.8 mm, center: [sx, -17 mm]) }
   servo_window = cut(servo_view)
-  tabs = hole(front_plate.end, at: grid(center: [sx, -17 mm], count: [2, 2], step: [tab_pitch, tab_gap]), d: 4.4 mm)
+  // Asole: accettano interassi lunghi da 47,5 a 50,5 mm
+  sketch tab_view on front_plate.end { tab_slots = repeat(slot(from: [-0.75 mm, 0], to: [0.75 mm, 0], width: 4.4 mm), at: grid(center: [sx, -17 mm], count: [2, 2], step: [tab_pitch, tab_gap])) }
+  tabs = cut(tab_view)
+  // Tacche per le nervature tra corpo e alette del servo
+  sketch rib_view on front_plate.end { rib_shape = rect(servo_l + 10 mm, 3 mm, center: [sx, -17 mm]) }
+  rib_notches = cut(rib_view)
   // Colonnine dei due perni
   sketch boss_view on front_plate.end { boss_shape = circle(d: 12 mm, center: [-19.5 mm, -44 mm]) + circle(d: 12 mm, center: [19.5 mm, -44 mm]) }
   bosses = extrude(boss_view, 7.7 mm)
