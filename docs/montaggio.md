@@ -88,7 +88,7 @@ La **manopola** è già stata stampata e provata: il foro calza bene sull'alberi
 | 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 25 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
-| 1 | Dado M5 basso, alto 2,7 mm (DIN 439), per la manovella |
+| 1 | Dado M5 standard, alto 4 mm (DIN 934), per la manovella |
 | 3 | Rondella M5, spessa 1 mm, per la molla della spalla |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
 | 64 | Inserto a caldo M3 × 5,7, diametro esterno 4,6, foro 4 mm (Ruthex RX-M3x5.7) |
@@ -235,8 +235,8 @@ Nel codino in basso la vite M5 × 14, con l'occhiello della molla della spalla s
 
 ### 15. Asta motrice sulla manovella
 
-Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi il dado basso M5.  
-Avvita la vite nell'inserto per 10 mm e stringi il dado contro il cuscinetto: l'occhiello deve girare libero tra testa e dado.  
+Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi un dado M5 standard.  
+Avvita la vite nell'inserto finché tra il cuscinetto e il sotto della testa restano 6 mm, poi stringi il dado contro il cuscinetto: l'occhiello deve girare libero e la testa non deve toccare il braccio.  
 Vite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.
 
 ### 16. Impila la spalla sulla guancia destra

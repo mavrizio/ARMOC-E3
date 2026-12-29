@@ -899,7 +899,7 @@
   },
   {
    "title": "Asta motrice sulla manovella",
-   "note": "Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi il dado basso M5.\nAvvita la vite nell'inserto per 10 mm e stringi il dado contro il cuscinetto: l'occhiello deve girare libero tra testa e dado.\nVite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.",
+   "note": "Sulla vite M5 × 20 infila l'occhiello della molla del gomito, poi un dado M5 standard.\nAvvita la vite nell'inserto finché tra il cuscinetto e il sotto della testa restano 6 mm, poi stringi il dado contro il cuscinetto: l'occhiello deve girare libero e la testa non deve toccare il braccio.\nVite ferma, ma l'asta deve girare libera. Fallo ora, perché il braccio coprirà la vite.",
    "moves": [
     {
      "add": "rod_drive",
