@@ -25,10 +25,11 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`13_avambraccio`](A1_mini/13_avambraccio.3mf) | avambraccio | no | 97 g |
 | [`14_braccio`](A1_mini/14_braccio.3mf) | braccio | no | 195 g |
 | [`15_fondo`](A1_mini/15_fondo.3mf) | fondo | no | 87 g |
-| [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
+| [`16_base`](A1_mini/16_base.3mf) | base | no | 309 g |
 | [`17_mensola_rele`](A1_mini/17_mensola_rele.3mf) | mensola rele | no | 6 g |
 | [`18_ponticello_esp32`](A1_mini/18_ponticello_esp32.3mf) | ponticello ESP32 V1.1 | no | 1 g |
 | [`19_colonnina_provvisoria`](A1_mini/19_colonnina_provvisoria.3mf) | 2 colonnine M5 provvisorie (una di scorta) | no | 2 g |
+| [`20_rinforzi_base`](A1_mini/20_rinforzi_base.3mf) | 2 rinforzi da incollare negli angoli dietro, solo per la base stampata prima del 31 dicembre 2026 | no | 11 g |
 
 Totale circa 1494 g, senza supporti e scarti.
 

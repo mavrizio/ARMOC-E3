@@ -14,11 +14,13 @@ part "Base" {
   // Profilo a leggio, faccia frontale inclinata
   sketch side_view on yz { profile = polygon([[-106.375 mm, 7 mm], [68 mm, 7 mm], [68 mm, 100 mm], [-56 mm, 100 mm]]) }
   body = extrude(side_view, 170 mm, both: true)
-  back_corners = fillet(edges(body.back, body.left + body.right), 14 mm)
-  top_edge = chamfer(edges(body.top, body.back + back_corners + body.left + body.right), 1.5 mm)
   // Vano interno, aperto sotto; davanti restano 9 mm per pannello e battuta
   sketch room_view on yz { room = polygon([[-96.14 mm, 6 mm], [68 mm - wall, 6 mm], [68 mm - wall, 96 mm], [-47.4 mm, 96 mm]]) }
   room = cut(room_view, both: true, depth: 170 mm - 2 * wall)
+  // why: raggio interno = 14 mm esterni meno la parete, altrimenti gli angoli dietro si aprono
+  room_corners = fillet(edges(room.walls.near([0, 64 mm, 50 mm]), room.start + room.floor), 14 mm - wall)
+  back_corners = fillet(edges(body.back, body.left + body.right), 14 mm)
+  top_edge = chamfer(edges(body.top, body.back + back_corners + body.left + body.right), 1.5 mm)
 
   // Mensole a 45 gradi sopra le colonne davanti: si stampano senza supporti
   sketch gusset_view on xz(90 mm) { gussets = polygon([[-82 mm, 18 mm], [-73 mm, 18 mm], [-73 mm, 19 mm], [-82 mm, 28 mm]]) + polygon([[82 mm, 18 mm], [73 mm, 18 mm], [73 mm, 19 mm], [82 mm, 28 mm]]) }
