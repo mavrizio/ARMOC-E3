@@ -53,6 +53,7 @@ Alternative agli stessi pezzi, **non da stampare in più**. Non servono supporti
 - [`K1_fondo`](Kobra_X/K1_fondo.3mf) al posto di `15_fondo` e `17_mensola_rele`
 - [`K2_base`](Kobra_X/K2_base.3mf) al posto di `16_base`
 - [`K3_braccio`](Kobra_X/K3_braccio.3mf) al posto di `14_braccio`
+- [`K4_piatto_girevole`](Kobra_X/K4_piatto_girevole.3mf) e [`04b_montante`](A1_mini/04b_montante.3mf) (A1 mini) al posto di `04_torretta`: stessi due pezzi, separati, con riempimento gyroid. Il tubo del piatto è 39,95 mm: provalo in un 6808 prima di mettere gli inserti
 
 Sulla A1 mini fondo, base e braccio restano a 1–5 mm dal bordo, senza spazio per il brim: meglio la Kobra X.
 
