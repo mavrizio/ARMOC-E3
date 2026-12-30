@@ -69,7 +69,10 @@ part "Base" {
   fuse_hole = hole(body.back, at: [15 mm, 32 mm], d: 12.4 mm, depth: 5 mm)
   // why: ventola 3,4 mm piu in alto, sopra la zavorra arretrata
   let fan_z = 43.4 mm
-  sketch grille_plan on body.back { grille = repeat(slot(from: [-13 mm, 0], to: [13 mm, 0], width: 3.4 mm), at: row(from: [47 mm, fan_z - 14 mm], to: [47 mm, fan_z + 14 mm], count: 5)) }
+  // why: feritoie corte, cosi restano 2,4 mm pieni verso i fori delle viti; una fila in piu recupera l'aria
+  param grille_l = 24.4 mm in 16..25 mm "Lunghezza feritoie della ventola"
+  let grille_end = grille_l / 2 - 1.7 mm
+  sketch grille_plan on body.back { grille = repeat(slot(from: [-grille_end, 0], to: [grille_end, 0], width: 3.4 mm), at: row(from: [47 mm, fan_z - 14 mm], to: [47 mm, fan_z + 14 mm], count: 6)) - rect(1.2 mm, 40 mm, center: [47 mm, fan_z]) }
   grille = cut(grille_plan, depth: 5 mm)
   fan_screws = hole(body.back, at: grid(center: [47 mm, fan_z], count: [2, 2], step: [32 mm, 32 mm]), d: 3.4 mm, depth: 5 mm)
   // Finestra larga per micro-USB e microSD: la 4.2.7 si aggiorna dalla scheda di memoria
