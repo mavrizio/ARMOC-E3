@@ -28,6 +28,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`16_base`](A1_mini/16_base.3mf) | base | no | 306 g |
 | [`17_mensola_rele`](A1_mini/17_mensola_rele.3mf) | mensola rele | no | 6 g |
 | [`18_ponticello_esp32`](A1_mini/18_ponticello_esp32.3mf) | ponticello ESP32 V1.1 | no | 1 g |
+| [`19_colonnina_provvisoria`](A1_mini/19_colonnina_provvisoria.3mf) | 2 colonnine M5 provvisorie (una di scorta) | no | 2 g |
 
 Totale circa 1494 g, senza supporti e scarti.
 
@@ -35,6 +36,7 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 01b**: la stessa puleggia con la sede più profonda di 1 mm. Se va bene è una delle due da montare: nel piatto 03 elimina allora la seconda.
 - **La manopola** c'è solo nel piatto 01.
 - **Ponticello ESP32 V1.1** (piatti 01 e 18, 29 dicembre 2026): gira davanti alle due file di pin e preme solo sulla USB. Si monta sul fondo già stampato, con le stesse viti. La barra dritta di prima copriva i primi pin: non usarla.
+- **Piatto 19**: sostituisce per ora il distanziale esagonale M5 × 15 del passo 20. In verticale, strato 0,16 mm, pieno. Due inserti M5 × 5,8, uno per lato; è alta 14 mm perché tra colonnina e cuscinetto 625 va una rondella M5 da 1 mm, che tocca solo l'anello interno. Non più larga di così: la cinghia della spalla passa a circa 1 mm. Quando arriva il distanziale in acciaio, sostituiscila.
 - **Piatti 02 e 04**: i fori per gli inserti M3 sono più profondi, per gli inserti da 5,7 mm: 6 mm nel corpo pinza, 7 mm per la staffa sul piatto girevole.
 - **Piatto 02**: corpo pinza e pignone sono adattati al GWS S03N STD misurato, col suo disco da 20 mm: finestra da 40,8 mm, asole, tacche per le nervature, servo arretrato di 6 mm, pignone con flangia. Le versioni precedenti di questi due pezzi vanno rifatte; il polso non cambia. Le dita hanno la lama da 5 mm invece di 4 (29 dicembre 2026): se le hai già da 4 mm, vanno bene per le prove di presa ma temono gli urti.
 - **Piatto 04**: l'occhiello della molla del gomito è 8 mm più indietro, così la molla non striscia. Con la versione precedente limita il gomito a 60°.
