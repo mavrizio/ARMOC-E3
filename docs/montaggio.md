@@ -164,10 +164,13 @@ Prima di montarli prova ogni riduttore al banco con il firmware attuale: 4 giri 
 
 ## Passi
 
+Gli stessi passi con le figure, da stampare: [sequenza_montaggio.pdf](disegni/sequenza_montaggio.pdf).
+
 ### 1. Inserti nella base
 
 I fori sono segnati in [mappa_inserti.pdf](disegni/mappa_inserti.pdf). Qui e nella torretta sono tutti M3 × 5,7, salvo i due M4 × 6 degli occhielli.  
-Saldatore a circa 240 °C per il PETG. Spingi dritto e fermati a filo.  
+La parte liscia va nel foro e fa da guida, la zigrinatura resta fuori. Saldatore a circa 240 °C per il PETG, spingi dritto.  
+Quando manca mezzo millimetro togli il saldatore e premi a filo con una piastrina metallica piana.  
 Otto nelle colonne, quattro nelle staffe del motore, sei nella faccia inclinata, due sopra per il fermo.
 
 ### 2. Inserti nella torretta

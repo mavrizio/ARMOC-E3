@@ -4,14 +4,14 @@
 <line x1="176.000" y1="190.000" x2="176.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
 <line x1="214.000" y1="190.000" x2="214.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
 <line x1="250.000" y1="190.000" x2="250.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
-<text x="11.000" y="194.600" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">ARMOC-E3 – Materiali da tagliare e preparare</text>
-<text x="11.000" y="199.600" font-size="3" text-anchor="start" fill="#000">Alberi e distanziali</text>
+<text x="11.000" y="194.600" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">ARMOC-E3 – Materiali da tagliare</text>
+<text x="11.000" y="199.600" font-size="3" text-anchor="start" fill="#000">Alberi e distanziali. Quote in mm, tolleranze proposte.</text>
 <text x="120.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000" font-weight="bold">Scala 1:1 su A4: stampa al 100%</text>
 <text x="120.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">senza "adatta alla pagina"</text>
-<text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Quote in mm</text>
-<text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Tolleranze proposte</text>
+<text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Manuale</text>
+<text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000" font-weight="bold">parte 2 di 4</text>
 <text x="216.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">30 dicembre 2026</text>
-<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione B</text>
+<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione C</text>
 <text x="252.000" y="198.000" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">Foglio 1 di 2</text>
 <text x="14.000" y="16.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Albero Ø8 rettificato h6, acciaio – 2 pezzi</text>
 <circle cx="17" cy="34" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>

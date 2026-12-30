@@ -4,14 +4,14 @@
 <line x1="176.000" y1="190.000" x2="176.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
 <line x1="214.000" y1="190.000" x2="214.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
 <line x1="250.000" y1="190.000" x2="250.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
-<text x="11.000" y="194.600" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">ARMOC-E3 – Materiali da tagliare e preparare</text>
-<text x="11.000" y="199.600" font-size="3" text-anchor="start" fill="#000">Cinghie, zavorra, gomma e cavi</text>
+<text x="11.000" y="194.600" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">ARMOC-E3 – Materiali da tagliare</text>
+<text x="11.000" y="199.600" font-size="3" text-anchor="start" fill="#000">Cinghie, zavorra, gomma e cavi. Quote in mm.</text>
 <text x="120.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000" font-weight="bold">Scala 1:1 su A4: stampa al 100%</text>
 <text x="120.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">senza "adatta alla pagina"</text>
-<text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Quote in mm</text>
-<text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Tolleranze proposte</text>
+<text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Manuale</text>
+<text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000" font-weight="bold">parte 2 di 4</text>
 <text x="216.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">30 dicembre 2026</text>
-<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione B</text>
+<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione C</text>
 <text x="252.000" y="198.000" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">Foglio 2 di 2</text>
 <text x="14.000" y="16.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Cinghia GT2 aperta, passo 2, larga 10 – 2 spezzoni da 123 denti</text>
 <circle cx="18" cy="35" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
@@ -180,7 +180,7 @@
 <line x1="24.000" y1="96.000" x2="122.000" y2="96.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
 <line x1="73.000" y1="73.000" x2="73.000" y2="119.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
 <text x="14.000" y="127.000" font-size="2.7" text-anchor="start" fill="#000">Va nella cornice da 90,8 × 44,8 sul fondo. Zavorra più biadesivo: non oltre 16 mm, sopra c'è la ventola.</text>
-<text x="14.000" y="131.600" font-size="2.7" text-anchor="start" fill="#000">Smussa gli spigoli 1 mm. Vanno bene anche tre piatti 40 × 5 incollati. Tagli e acquisto: lista_ferramenta.pdf.</text>
+<text x="14.000" y="131.600" font-size="2.7" text-anchor="start" fill="#000">Smussa gli spigoli 1 mm. Vanno bene anche tre piatti 40 × 5 incollati. Tagli e acquisto: parte 1.</text>
 <text x="14.000" y="136.200" font-size="2.7" text-anchor="start" fill="#000">Copri con nastro isolante o Kapton: i morsetti della scheda sono a circa 12 mm.</text>
 <text x="14.000" y="146.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Gomma adesiva, spessa 1–2 – 2 strisce</text>
 <circle cx="18" cy="164" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
