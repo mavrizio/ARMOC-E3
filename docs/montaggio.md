@@ -148,6 +148,8 @@ Attrezzi: Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera; Due chiavi d
 
 ## Preparazione
 
+Le quote di tutti i pezzi da tagliare sono nel disegno [materiali_da_tagliare.pdf](disegni/materiali_da_tagliare.pdf): due fogli A4 in scala 1:1, da stampare al 100%.
+
 - **Taglia i due alberi.** Barra da 8 mm, lunghi 41 mm. Togli la bava con la lima: devono entrare a mano nella puleggia e nel cuscinetto 608.
 - **Taglia i distanziali.** Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10 e 1,5 mm.  
 Le facce devono essere parallele: spianale sulla lima e controlla col calibro.

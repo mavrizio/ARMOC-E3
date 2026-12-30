@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Helvetica, Arial, sans-serif"><rect width="297" height="210" fill="#fff"/><rect x="8.000" y="8.000" width="281.000" height="194.000" fill="none" stroke="#000" stroke-width="0.5"/>
+<rect x="8.000" y="190.000" width="281.000" height="12.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="118.000" y1="190.000" x2="118.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
+<line x1="176.000" y1="190.000" x2="176.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
+<line x1="214.000" y1="190.000" x2="214.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
+<line x1="250.000" y1="190.000" x2="250.000" y2="202.000" stroke="#000" stroke-width="0.25"/>
+<text x="11.000" y="194.600" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">ARMOC-E3 – Materiali da tagliare e preparare</text>
+<text x="11.000" y="199.600" font-size="3" text-anchor="start" fill="#000">Alberi e distanziali</text>
+<text x="120.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000" font-weight="bold">Scala 1:1 su A4: stampa al 100%</text>
+<text x="120.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">senza "adatta alla pagina"</text>
+<text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Quote in mm</text>
+<text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Tolleranze proposte</text>
+<text x="216.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">30 dicembre 2026</text>
+<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione A</text>
+<text x="252.000" y="198.000" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">Foglio 1 di 2</text>
+<text x="14.000" y="16.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Albero Ø8 rettificato h6, acciaio – 2 pezzi</text>
+<circle cx="17" cy="34" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="17.000" y="35.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">1</text>
+<polygon points="26,30.5 26.5,30 66.5,30 67,30.5 67,37.5 66.5,38 26.5,38 26,37.5" fill="none" stroke="#000" stroke-width=".35"/>
+<line x1="26.500" y1="30.000" x2="26.500" y2="38.000" stroke="#000" stroke-width="0.18"/>
+<line x1="66.500" y1="30.000" x2="66.500" y2="38.000" stroke="#000" stroke-width="0.18"/>
+<line x1="23.000" y1="34.000" x2="70.000" y2="34.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="26.000" y1="29.200" x2="26.000" y2="23.800" stroke="#000" stroke-width="0.13"/>
+<line x1="67.000" y1="29.200" x2="67.000" y2="23.800" stroke="#000" stroke-width="0.13"/>
+<line x1="26.000" y1="25.000" x2="67.000" y2="25.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="26.000,25.000 27.800,24.500 27.800,25.500" fill="#000"/>
+<polygon points="67.000,25.000 65.200,25.500 65.200,24.500" fill="#000"/>
+<text x="46.500" y="24.200" font-size="3" text-anchor="middle" fill="#000">41</text>
+<line x1="67.800" y1="30.000" x2="75.200" y2="30.000" stroke="#000" stroke-width="0.13"/>
+<line x1="67.800" y1="38.000" x2="75.200" y2="38.000" stroke="#000" stroke-width="0.13"/>
+<line x1="74.000" y1="25.000" x2="74.000" y2="43.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="74.000,30.000 73.500,28.200 74.500,28.200" fill="#000"/>
+<polygon points="74.000,38.000 74.500,39.800 73.500,39.800" fill="#000"/>
+<text x="75.200" y="27.800" font-size="3" text-anchor="start" fill="#000">Ø8 h6</text>
+<circle cx="94" cy="34" r="4" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="88.000" y1="34.000" x2="100.000" y2="34.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="94.000" y1="28.000" x2="94.000" y2="40.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<text x="26.000" y="46.500" font-size="2.7" text-anchor="start" fill="#000">Smusso 0,5 × 45° sui due capi, senza bava</text>
+<text x="14.000" y="56.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Tubetto alluminio 12 × 8 – in sezione</text>
+<circle cx="17" cy="75" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="17.000" y="76.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">2</text>
+<clipPath id="h41"><rect x="26" y="69.0" width="42" height="2.0"/></clipPath>
+<g clip-path="url(#h41)" stroke="#000" stroke-width=".1"><line x1="24.00" y1="71.0" x2="26.00" y2="69.0"/><line x1="25.30" y1="71.0" x2="27.30" y2="69.0"/><line x1="26.60" y1="71.0" x2="28.60" y2="69.0"/><line x1="27.90" y1="71.0" x2="29.90" y2="69.0"/><line x1="29.20" y1="71.0" x2="31.20" y2="69.0"/><line x1="30.50" y1="71.0" x2="32.50" y2="69.0"/><line x1="31.80" y1="71.0" x2="33.80" y2="69.0"/><line x1="33.10" y1="71.0" x2="35.10" y2="69.0"/><line x1="34.40" y1="71.0" x2="36.40" y2="69.0"/><line x1="35.70" y1="71.0" x2="37.70" y2="69.0"/><line x1="37.00" y1="71.0" x2="39.00" y2="69.0"/><line x1="38.30" y1="71.0" x2="40.30" y2="69.0"/><line x1="39.60" y1="71.0" x2="41.60" y2="69.0"/><line x1="40.90" y1="71.0" x2="42.90" y2="69.0"/><line x1="42.20" y1="71.0" x2="44.20" y2="69.0"/><line x1="43.50" y1="71.0" x2="45.50" y2="69.0"/><line x1="44.80" y1="71.0" x2="46.80" y2="69.0"/><line x1="46.10" y1="71.0" x2="48.10" y2="69.0"/><line x1="47.40" y1="71.0" x2="49.40" y2="69.0"/><line x1="48.70" y1="71.0" x2="50.70" y2="69.0"/><line x1="50.00" y1="71.0" x2="52.00" y2="69.0"/><line x1="51.30" y1="71.0" x2="53.30" y2="69.0"/><line x1="52.60" y1="71.0" x2="54.60" y2="69.0"/><line x1="53.90" y1="71.0" x2="55.90" y2="69.0"/><line x1="55.20" y1="71.0" x2="57.20" y2="69.0"/><line x1="56.50" y1="71.0" x2="58.50" y2="69.0"/><line x1="57.80" y1="71.0" x2="59.80" y2="69.0"/><line x1="59.10" y1="71.0" x2="61.10" y2="69.0"/><line x1="60.40" y1="71.0" x2="62.40" y2="69.0"/><line x1="61.70" y1="71.0" x2="63.70" y2="69.0"/><line x1="63.00" y1="71.0" x2="65.00" y2="69.0"/><line x1="64.30" y1="71.0" x2="66.30" y2="69.0"/><line x1="65.60" y1="71.0" x2="67.60" y2="69.0"/><line x1="66.90" y1="71.0" x2="68.90" y2="69.0"/><line x1="68.20" y1="71.0" x2="70.20" y2="69.0"/></g>
+<clipPath id="h43"><rect x="26" y="79.0" width="42" height="2.0"/></clipPath>
+<g clip-path="url(#h43)" stroke="#000" stroke-width=".1"><line x1="24.00" y1="81.0" x2="26.00" y2="79.0"/><line x1="25.30" y1="81.0" x2="27.30" y2="79.0"/><line x1="26.60" y1="81.0" x2="28.60" y2="79.0"/><line x1="27.90" y1="81.0" x2="29.90" y2="79.0"/><line x1="29.20" y1="81.0" x2="31.20" y2="79.0"/><line x1="30.50" y1="81.0" x2="32.50" y2="79.0"/><line x1="31.80" y1="81.0" x2="33.80" y2="79.0"/><line x1="33.10" y1="81.0" x2="35.10" y2="79.0"/><line x1="34.40" y1="81.0" x2="36.40" y2="79.0"/><line x1="35.70" y1="81.0" x2="37.70" y2="79.0"/><line x1="37.00" y1="81.0" x2="39.00" y2="79.0"/><line x1="38.30" y1="81.0" x2="40.30" y2="79.0"/><line x1="39.60" y1="81.0" x2="41.60" y2="79.0"/><line x1="40.90" y1="81.0" x2="42.90" y2="79.0"/><line x1="42.20" y1="81.0" x2="44.20" y2="79.0"/><line x1="43.50" y1="81.0" x2="45.50" y2="79.0"/><line x1="44.80" y1="81.0" x2="46.80" y2="79.0"/><line x1="46.10" y1="81.0" x2="48.10" y2="79.0"/><line x1="47.40" y1="81.0" x2="49.40" y2="79.0"/><line x1="48.70" y1="81.0" x2="50.70" y2="79.0"/><line x1="50.00" y1="81.0" x2="52.00" y2="79.0"/><line x1="51.30" y1="81.0" x2="53.30" y2="79.0"/><line x1="52.60" y1="81.0" x2="54.60" y2="79.0"/><line x1="53.90" y1="81.0" x2="55.90" y2="79.0"/><line x1="55.20" y1="81.0" x2="57.20" y2="79.0"/><line x1="56.50" y1="81.0" x2="58.50" y2="79.0"/><line x1="57.80" y1="81.0" x2="59.80" y2="79.0"/><line x1="59.10" y1="81.0" x2="61.10" y2="79.0"/><line x1="60.40" y1="81.0" x2="62.40" y2="79.0"/><line x1="61.70" y1="81.0" x2="63.70" y2="79.0"/><line x1="63.00" y1="81.0" x2="65.00" y2="79.0"/><line x1="64.30" y1="81.0" x2="66.30" y2="79.0"/><line x1="65.60" y1="81.0" x2="67.60" y2="79.0"/><line x1="66.90" y1="81.0" x2="68.90" y2="79.0"/><line x1="68.20" y1="81.0" x2="70.20" y2="79.0"/></g>
+<rect x="26.000" y="69.000" width="42.000" height="12.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="71.000" x2="68.000" y2="71.000" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="79.000" x2="68.000" y2="79.000" stroke="#000" stroke-width="0.35"/>
+<line x1="23.000" y1="75.000" x2="71.000" y2="75.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="26.000" y1="68.200" x2="26.000" y2="62.800" stroke="#000" stroke-width="0.13"/>
+<line x1="68.000" y1="68.200" x2="68.000" y2="62.800" stroke="#000" stroke-width="0.13"/>
+<line x1="26.000" y1="64.000" x2="68.000" y2="64.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="26.000,64.000 27.800,63.500 27.800,64.500" fill="#000"/>
+<polygon points="68.000,64.000 66.200,64.500 66.200,63.500" fill="#000"/>
+<text x="47.000" y="63.200" font-size="3" text-anchor="middle" fill="#000">42</text>
+<line x1="68.800" y1="69.000" x2="77.200" y2="69.000" stroke="#000" stroke-width="0.13"/>
+<line x1="68.800" y1="81.000" x2="77.200" y2="81.000" stroke="#000" stroke-width="0.13"/>
+<line x1="76.000" y1="69.000" x2="76.000" y2="81.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="76.000,69.000 76.500,70.800 75.500,70.800" fill="#000"/>
+<polygon points="76.000,81.000 75.500,79.200 76.500,79.200" fill="#000"/>
+<text x="75.200" y="75.000" font-size="3" text-anchor="middle" fill="#000" transform="rotate(-90 75.200 75.000)">Ø12</text>
+<circle cx="94" cy="75" r="6" fill="none" stroke="#000" stroke-width="0.35"/>
+<circle cx="94" cy="75" r="4" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="86.000" y1="75.000" x2="102.000" y2="75.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="94.000" y1="67.000" x2="94.000" y2="83.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="96.830" y1="72.170" x2="104.000" y2="65.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="96.830,72.170 97.749,70.544 98.456,71.251" fill="#000"/>
+<text x="104.500" y="65.000" font-size="3" text-anchor="start" fill="#000">foro Ø8</text>
+<circle cx="17" cy="103" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="17.000" y="104.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">3</text>
+<clipPath id="h70"><rect x="26" y="97.0" width="16" height="2.0"/></clipPath>
+<g clip-path="url(#h70)" stroke="#000" stroke-width=".1"><line x1="24.00" y1="99.0" x2="26.00" y2="97.0"/><line x1="25.30" y1="99.0" x2="27.30" y2="97.0"/><line x1="26.60" y1="99.0" x2="28.60" y2="97.0"/><line x1="27.90" y1="99.0" x2="29.90" y2="97.0"/><line x1="29.20" y1="99.0" x2="31.20" y2="97.0"/><line x1="30.50" y1="99.0" x2="32.50" y2="97.0"/><line x1="31.80" y1="99.0" x2="33.80" y2="97.0"/><line x1="33.10" y1="99.0" x2="35.10" y2="97.0"/><line x1="34.40" y1="99.0" x2="36.40" y2="97.0"/><line x1="35.70" y1="99.0" x2="37.70" y2="97.0"/><line x1="37.00" y1="99.0" x2="39.00" y2="97.0"/><line x1="38.30" y1="99.0" x2="40.30" y2="97.0"/><line x1="39.60" y1="99.0" x2="41.60" y2="97.0"/><line x1="40.90" y1="99.0" x2="42.90" y2="97.0"/><line x1="42.20" y1="99.0" x2="44.20" y2="97.0"/></g>
+<clipPath id="h72"><rect x="26" y="107.0" width="16" height="2.0"/></clipPath>
+<g clip-path="url(#h72)" stroke="#000" stroke-width=".1"><line x1="24.00" y1="109.0" x2="26.00" y2="107.0"/><line x1="25.30" y1="109.0" x2="27.30" y2="107.0"/><line x1="26.60" y1="109.0" x2="28.60" y2="107.0"/><line x1="27.90" y1="109.0" x2="29.90" y2="107.0"/><line x1="29.20" y1="109.0" x2="31.20" y2="107.0"/><line x1="30.50" y1="109.0" x2="32.50" y2="107.0"/><line x1="31.80" y1="109.0" x2="33.80" y2="107.0"/><line x1="33.10" y1="109.0" x2="35.10" y2="107.0"/><line x1="34.40" y1="109.0" x2="36.40" y2="107.0"/><line x1="35.70" y1="109.0" x2="37.70" y2="107.0"/><line x1="37.00" y1="109.0" x2="39.00" y2="107.0"/><line x1="38.30" y1="109.0" x2="40.30" y2="107.0"/><line x1="39.60" y1="109.0" x2="41.60" y2="107.0"/><line x1="40.90" y1="109.0" x2="42.90" y2="107.0"/><line x1="42.20" y1="109.0" x2="44.20" y2="107.0"/></g>
+<rect x="26.000" y="97.000" width="16.000" height="12.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="99.000" x2="42.000" y2="99.000" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="107.000" x2="42.000" y2="107.000" stroke="#000" stroke-width="0.35"/>
+<line x1="23.000" y1="103.000" x2="45.000" y2="103.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="26.000" y1="96.200" x2="26.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="42.000" y1="96.200" x2="42.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="26.000" y1="92.000" x2="42.000" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="26.000,92.000 27.800,91.500 27.800,92.500" fill="#000"/>
+<polygon points="42.000,92.000 40.200,92.500 40.200,91.500" fill="#000"/>
+<text x="34.000" y="91.200" font-size="3" text-anchor="middle" fill="#000">16</text>
+<circle cx="60" cy="103" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="60.000" y="104.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">4</text>
+<clipPath id="h86"><rect x="69" y="97.0" width="6" height="2.0"/></clipPath>
+<g clip-path="url(#h86)" stroke="#000" stroke-width=".1"><line x1="67.00" y1="99.0" x2="69.00" y2="97.0"/><line x1="68.30" y1="99.0" x2="70.30" y2="97.0"/><line x1="69.60" y1="99.0" x2="71.60" y2="97.0"/><line x1="70.90" y1="99.0" x2="72.90" y2="97.0"/><line x1="72.20" y1="99.0" x2="74.20" y2="97.0"/><line x1="73.50" y1="99.0" x2="75.50" y2="97.0"/><line x1="74.80" y1="99.0" x2="76.80" y2="97.0"/><line x1="76.10" y1="99.0" x2="78.10" y2="97.0"/></g>
+<clipPath id="h88"><rect x="69" y="107.0" width="6" height="2.0"/></clipPath>
+<g clip-path="url(#h88)" stroke="#000" stroke-width=".1"><line x1="67.00" y1="109.0" x2="69.00" y2="107.0"/><line x1="68.30" y1="109.0" x2="70.30" y2="107.0"/><line x1="69.60" y1="109.0" x2="71.60" y2="107.0"/><line x1="70.90" y1="109.0" x2="72.90" y2="107.0"/><line x1="72.20" y1="109.0" x2="74.20" y2="107.0"/><line x1="73.50" y1="109.0" x2="75.50" y2="107.0"/><line x1="74.80" y1="109.0" x2="76.80" y2="107.0"/><line x1="76.10" y1="109.0" x2="78.10" y2="107.0"/></g>
+<rect x="69.000" y="97.000" width="6.000" height="12.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="69.000" y1="99.000" x2="75.000" y2="99.000" stroke="#000" stroke-width="0.35"/>
+<line x1="69.000" y1="107.000" x2="75.000" y2="107.000" stroke="#000" stroke-width="0.35"/>
+<line x1="66.000" y1="103.000" x2="78.000" y2="103.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="69.000" y1="96.200" x2="69.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="75.000" y1="96.200" x2="75.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="64.000" y1="92.000" x2="69.000" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<line x1="75.000" y1="92.000" x2="81.700" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<line x1="69.000" y1="92.000" x2="75.000" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="69.000,92.000 67.200,92.500 67.200,91.500" fill="#000"/>
+<polygon points="75.000,92.000 76.800,91.500 76.800,92.500" fill="#000"/>
+<text x="79.000" y="91.200" font-size="3" text-anchor="start" fill="#000">6</text>
+<circle cx="94" cy="103" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="94.000" y="104.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">5</text>
+<clipPath id="h104"><rect x="103" y="97.0" width="1" height="2.0"/></clipPath>
+<g clip-path="url(#h104)" stroke="#000" stroke-width=".1"><line x1="101.00" y1="99.0" x2="103.00" y2="97.0"/><line x1="102.30" y1="99.0" x2="104.30" y2="97.0"/><line x1="103.60" y1="99.0" x2="105.60" y2="97.0"/><line x1="104.90" y1="99.0" x2="106.90" y2="97.0"/></g>
+<clipPath id="h106"><rect x="103" y="107.0" width="1" height="2.0"/></clipPath>
+<g clip-path="url(#h106)" stroke="#000" stroke-width=".1"><line x1="101.00" y1="109.0" x2="103.00" y2="107.0"/><line x1="102.30" y1="109.0" x2="104.30" y2="107.0"/><line x1="103.60" y1="109.0" x2="105.60" y2="107.0"/><line x1="104.90" y1="109.0" x2="106.90" y2="107.0"/></g>
+<rect x="103.000" y="97.000" width="1.000" height="12.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="103.000" y1="99.000" x2="104.000" y2="99.000" stroke="#000" stroke-width="0.35"/>
+<line x1="103.000" y1="107.000" x2="104.000" y2="107.000" stroke="#000" stroke-width="0.35"/>
+<line x1="100.000" y1="103.000" x2="107.000" y2="103.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="103.000" y1="96.200" x2="103.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="104.000" y1="96.200" x2="104.000" y2="90.800" stroke="#000" stroke-width="0.13"/>
+<line x1="98.000" y1="92.000" x2="103.000" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<line x1="104.000" y1="92.000" x2="110.700" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<line x1="103.000" y1="92.000" x2="104.000" y2="92.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="103.000,92.000 101.200,92.500 101.200,91.500" fill="#000"/>
+<polygon points="104.000,92.000 105.800,91.500 105.800,92.500" fill="#000"/>
+<text x="108.000" y="91.200" font-size="3" text-anchor="start" fill="#000">1</text>
+<text x="14.000" y="123.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Tubetto alluminio 8 × 5 – in sezione</text>
+<circle cx="17" cy="140" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="17.000" y="141.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">6</text>
+<clipPath id="h123"><rect x="26" y="136.0" width="10" height="1.5"/></clipPath>
+<g clip-path="url(#h123)" stroke="#000" stroke-width=".1"><line x1="24.50" y1="137.5" x2="26.00" y2="136.0"/><line x1="25.80" y1="137.5" x2="27.30" y2="136.0"/><line x1="27.10" y1="137.5" x2="28.60" y2="136.0"/><line x1="28.40" y1="137.5" x2="29.90" y2="136.0"/><line x1="29.70" y1="137.5" x2="31.20" y2="136.0"/><line x1="31.00" y1="137.5" x2="32.50" y2="136.0"/><line x1="32.30" y1="137.5" x2="33.80" y2="136.0"/><line x1="33.60" y1="137.5" x2="35.10" y2="136.0"/><line x1="34.90" y1="137.5" x2="36.40" y2="136.0"/><line x1="36.20" y1="137.5" x2="37.70" y2="136.0"/></g>
+<clipPath id="h125"><rect x="26" y="142.5" width="10" height="1.5"/></clipPath>
+<g clip-path="url(#h125)" stroke="#000" stroke-width=".1"><line x1="24.50" y1="144.0" x2="26.00" y2="142.5"/><line x1="25.80" y1="144.0" x2="27.30" y2="142.5"/><line x1="27.10" y1="144.0" x2="28.60" y2="142.5"/><line x1="28.40" y1="144.0" x2="29.90" y2="142.5"/><line x1="29.70" y1="144.0" x2="31.20" y2="142.5"/><line x1="31.00" y1="144.0" x2="32.50" y2="142.5"/><line x1="32.30" y1="144.0" x2="33.80" y2="142.5"/><line x1="33.60" y1="144.0" x2="35.10" y2="142.5"/><line x1="34.90" y1="144.0" x2="36.40" y2="142.5"/><line x1="36.20" y1="144.0" x2="37.70" y2="142.5"/></g>
+<rect x="26.000" y="136.000" width="10.000" height="8.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="137.500" x2="36.000" y2="137.500" stroke="#000" stroke-width="0.35"/>
+<line x1="26.000" y1="142.500" x2="36.000" y2="142.500" stroke="#000" stroke-width="0.35"/>
+<line x1="23.000" y1="140.000" x2="39.000" y2="140.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="26.000" y1="135.200" x2="26.000" y2="129.800" stroke="#000" stroke-width="0.13"/>
+<line x1="36.000" y1="135.200" x2="36.000" y2="129.800" stroke="#000" stroke-width="0.13"/>
+<line x1="26.000" y1="131.000" x2="36.000" y2="131.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="26.000,131.000 27.800,130.500 27.800,131.500" fill="#000"/>
+<polygon points="36.000,131.000 34.200,131.500 34.200,130.500" fill="#000"/>
+<text x="31.000" y="130.200" font-size="3" text-anchor="middle" fill="#000">10</text>
+<circle cx="60" cy="140" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
+<text x="60.000" y="141.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">7</text>
+<clipPath id="h139"><rect x="69" y="136.0" width="1.5" height="1.5"/></clipPath>
+<g clip-path="url(#h139)" stroke="#000" stroke-width=".1"><line x1="67.50" y1="137.5" x2="69.00" y2="136.0"/><line x1="68.80" y1="137.5" x2="70.30" y2="136.0"/><line x1="70.10" y1="137.5" x2="71.60" y2="136.0"/><line x1="71.40" y1="137.5" x2="72.90" y2="136.0"/></g>
+<clipPath id="h141"><rect x="69" y="142.5" width="1.5" height="1.5"/></clipPath>
+<g clip-path="url(#h141)" stroke="#000" stroke-width=".1"><line x1="67.50" y1="144.0" x2="69.00" y2="142.5"/><line x1="68.80" y1="144.0" x2="70.30" y2="142.5"/><line x1="70.10" y1="144.0" x2="71.60" y2="142.5"/><line x1="71.40" y1="144.0" x2="72.90" y2="142.5"/></g>
+<rect x="69.000" y="136.000" width="1.500" height="8.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="69.000" y1="137.500" x2="70.500" y2="137.500" stroke="#000" stroke-width="0.35"/>
+<line x1="69.000" y1="142.500" x2="70.500" y2="142.500" stroke="#000" stroke-width="0.35"/>
+<line x1="66.000" y1="140.000" x2="73.500" y2="140.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="69.000" y1="135.200" x2="69.000" y2="129.800" stroke="#000" stroke-width="0.13"/>
+<line x1="70.500" y1="135.200" x2="70.500" y2="129.800" stroke="#000" stroke-width="0.13"/>
+<line x1="64.000" y1="131.000" x2="69.000" y2="131.000" stroke="#000" stroke-width="0.13"/>
+<line x1="70.500" y1="131.000" x2="80.600" y2="131.000" stroke="#000" stroke-width="0.13"/>
+<line x1="69.000" y1="131.000" x2="70.500" y2="131.000" stroke="#000" stroke-width="0.13"/>
+<polygon points="69.000,131.000 67.200,131.500 67.200,130.500" fill="#000"/>
+<polygon points="70.500,131.000 72.300,130.500 72.300,131.500" fill="#000"/>
+<text x="74.500" y="130.200" font-size="3" text-anchor="start" fill="#000">1,5</text>
+<circle cx="98" cy="140" r="4" fill="none" stroke="#000" stroke-width="0.35"/>
+<circle cx="98" cy="140" r="2.5" fill="none" stroke="#000" stroke-width="0.35"/>
+<line x1="92.000" y1="140.000" x2="104.000" y2="140.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="98.000" y1="134.000" x2="98.000" y2="146.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<text x="98.000" y="150.000" font-size="2.7" text-anchor="middle" fill="#000">Ø8 / foro Ø5</text>
+<text x="16.000" y="168.000" font-size="2.6" text-anchor="start" fill="#000">Controllo scala: 50 mm esatti</text>
+<line x1="16.000" y1="173.000" x2="66.000" y2="173.000" stroke="#000" stroke-width="0.25"/>
+<line x1="16.000" y1="173.000" x2="16.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<line x1="17.000" y1="173.000" x2="17.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="18.000" y1="173.000" x2="18.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="19.000" y1="173.000" x2="19.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="20.000" y1="173.000" x2="20.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="21.000" y1="173.000" x2="21.000" y2="171.200" stroke="#000" stroke-width="0.13"/>
+<line x1="22.000" y1="173.000" x2="22.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="23.000" y1="173.000" x2="23.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="24.000" y1="173.000" x2="24.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="25.000" y1="173.000" x2="25.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="26.000" y1="173.000" x2="26.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<line x1="27.000" y1="173.000" x2="27.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="28.000" y1="173.000" x2="28.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="29.000" y1="173.000" x2="29.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="30.000" y1="173.000" x2="30.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="31.000" y1="173.000" x2="31.000" y2="171.200" stroke="#000" stroke-width="0.13"/>
+<line x1="32.000" y1="173.000" x2="32.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="33.000" y1="173.000" x2="33.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="34.000" y1="173.000" x2="34.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="35.000" y1="173.000" x2="35.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="36.000" y1="173.000" x2="36.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<line x1="37.000" y1="173.000" x2="37.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="38.000" y1="173.000" x2="38.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="39.000" y1="173.000" x2="39.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="40.000" y1="173.000" x2="40.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="41.000" y1="173.000" x2="41.000" y2="171.200" stroke="#000" stroke-width="0.13"/>
+<line x1="42.000" y1="173.000" x2="42.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="43.000" y1="173.000" x2="43.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="44.000" y1="173.000" x2="44.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="45.000" y1="173.000" x2="45.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="46.000" y1="173.000" x2="46.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<line x1="47.000" y1="173.000" x2="47.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="48.000" y1="173.000" x2="48.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="49.000" y1="173.000" x2="49.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="50.000" y1="173.000" x2="50.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="51.000" y1="173.000" x2="51.000" y2="171.200" stroke="#000" stroke-width="0.13"/>
+<line x1="52.000" y1="173.000" x2="52.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="53.000" y1="173.000" x2="53.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="54.000" y1="173.000" x2="54.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="55.000" y1="173.000" x2="55.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="56.000" y1="173.000" x2="56.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<line x1="57.000" y1="173.000" x2="57.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="58.000" y1="173.000" x2="58.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="59.000" y1="173.000" x2="59.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="60.000" y1="173.000" x2="60.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="61.000" y1="173.000" x2="61.000" y2="171.200" stroke="#000" stroke-width="0.13"/>
+<line x1="62.000" y1="173.000" x2="62.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="63.000" y1="173.000" x2="63.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="64.000" y1="173.000" x2="64.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="65.000" y1="173.000" x2="65.000" y2="172.000" stroke="#000" stroke-width="0.13"/>
+<line x1="66.000" y1="173.000" x2="66.000" y2="170.000" stroke="#000" stroke-width="0.13"/>
+<text x="16.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">0</text>
+<text x="26.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">10</text>
+<text x="36.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">20</text>
+<text x="46.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">30</text>
+<text x="56.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">40</text>
+<text x="66.000" y="176.000" font-size="2.4" text-anchor="middle" fill="#000">50</text>
+<rect x="122.000" y="14.000" width="163.000" height="5.600" fill="#e6e6e6" stroke="#000" stroke-width="0.25"/>
+<text x="123.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Pos.</text>
+<text x="132.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Pz.</text>
+<text x="140.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Materiale</text>
+<text x="174.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Lung.</text>
+<text x="187.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Toll.*</text>
+<text x="205.200" y="17.808" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Dove va</text>
+<rect x="122.000" y="19.600" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="132.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">2</text>
+<text x="140.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">Barra Ø8 h6</text>
+<text x="174.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">41</text>
+<text x="187.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">±0,3</text>
+<text x="205.200" y="23.408" font-size="2.7" text-anchor="start" fill="#000">Pulegge motrici 32 denti, spalla e gomito</text>
+<rect x="122.000" y="25.200" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">2</text>
+<text x="132.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="140.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">Tubetto 12 × 8</text>
+<text x="174.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">42</text>
+<text x="187.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="29.008" font-size="2.7" text-anchor="start" fill="#000">Nel mozzo del braccio, tra i due 608</text>
+<rect x="122.000" y="30.800" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">3</text>
+<text x="132.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="140.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">Tubetto 12 × 8</text>
+<text x="174.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">16</text>
+<text x="187.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="34.608" font-size="2.7" text-anchor="start" fill="#000">Vite M8 × 120: tra manovella e braccio</text>
+<rect x="122.000" y="36.400" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">4</text>
+<text x="132.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">2</text>
+<text x="140.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">Tubetto 12 × 8</text>
+<text x="174.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">6</text>
+<text x="187.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="40.208" font-size="2.7" text-anchor="start" fill="#000">Tra i due 608: uno in manovella, uno nel gomito</text>
+<rect x="122.000" y="42.000" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">5</text>
+<text x="132.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">2</text>
+<text x="140.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">Tubetto 12 × 8</text>
+<text x="174.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="187.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="45.808" font-size="2.7" text-anchor="start" fill="#000">Vite M8 × 120: ai due estremi della pila</text>
+<rect x="122.000" y="47.600" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">6</text>
+<text x="132.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="140.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">Tubetto 8 × 5</text>
+<text x="174.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">10</text>
+<text x="187.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="51.408" font-size="2.7" text-anchor="start" fill="#000">Punta dell'avambraccio, tra i due 625</text>
+<rect x="122.000" y="53.200" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">7</text>
+<text x="132.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">1</text>
+<text x="140.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">Tubetto 8 × 5</text>
+<text x="174.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">1,5</text>
+<text x="187.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">±0,1</text>
+<text x="205.200" y="57.008" font-size="2.7" text-anchor="start" fill="#000">Coda dell'avambraccio, tra coda e cuscinetto</text>
+<line x1="131.000" y1="14.000" x2="131.000" y2="58.800" stroke="#000" stroke-width="0.18"/>
+<line x1="139.000" y1="14.000" x2="139.000" y2="58.800" stroke="#000" stroke-width="0.18"/>
+<line x1="173.000" y1="14.000" x2="173.000" y2="58.800" stroke="#000" stroke-width="0.18"/>
+<line x1="186.000" y1="14.000" x2="186.000" y2="58.800" stroke="#000" stroke-width="0.18"/>
+<line x1="204.000" y1="14.000" x2="204.000" y2="58.800" stroke="#000" stroke-width="0.18"/>
+<text x="122.000" y="63.300" font-size="2.5" text-anchor="start" fill="#000">* Tolleranze proposte. Pila sul perno di spalla (pos. 2+3+4+5+5): 42+16+6+1+1 = 66 mm in tutto, controllala dopo il taglio.</text>
+<text x="122.000" y="71.800" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Spezzoni da comprare</text>
+<rect x="122.000" y="74.300" width="163.000" height="5.600" fill="#e6e6e6" stroke="#000" stroke-width="0.25"/>
+<text x="123.200" y="78.108" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Materiale</text>
+<text x="163.200" y="78.108" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Pezzi finiti</text>
+<text x="185.200" y="78.108" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Con lama e spianatura*</text>
+<text x="221.200" y="78.108" font-size="2.7" text-anchor="start" fill="#000" font-weight="bold">Da comprare</text>
+<rect x="122.000" y="79.900" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="83.708" font-size="2.7" text-anchor="start" fill="#000">Barra Ø8 h6</text>
+<text x="163.200" y="83.708" font-size="2.7" text-anchor="start" fill="#000">82</text>
+<text x="185.200" y="83.708" font-size="2.7" text-anchor="start" fill="#000">86</text>
+<text x="221.200" y="83.708" font-size="2.7" text-anchor="start" fill="#000">100 mm</text>
+<rect x="122.000" y="85.500" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="89.308" font-size="2.7" text-anchor="start" fill="#000">Tubetto alluminio 12 × 8</text>
+<text x="163.200" y="89.308" font-size="2.7" text-anchor="start" fill="#000">72</text>
+<text x="185.200" y="89.308" font-size="2.7" text-anchor="start" fill="#000">84</text>
+<text x="221.200" y="89.308" font-size="2.7" text-anchor="start" fill="#000">100 mm</text>
+<rect x="122.000" y="91.100" width="163.000" height="5.600" fill="none" stroke="#000" stroke-width="0.18"/>
+<text x="123.200" y="94.908" font-size="2.7" text-anchor="start" fill="#000">Tubetto alluminio 8 × 5</text>
+<text x="163.200" y="94.908" font-size="2.7" text-anchor="start" fill="#000">11,5</text>
+<text x="185.200" y="94.908" font-size="2.7" text-anchor="start" fill="#000">15,5</text>
+<text x="221.200" y="94.908" font-size="2.7" text-anchor="start" fill="#000">50 mm, per tenerlo in morsa</text>
+<line x1="162.000" y1="74.300" x2="162.000" y2="96.700" stroke="#000" stroke-width="0.18"/>
+<line x1="184.000" y1="74.300" x2="184.000" y2="96.700" stroke="#000" stroke-width="0.18"/>
+<line x1="220.000" y1="74.300" x2="220.000" y2="96.700" stroke="#000" stroke-width="0.18"/>
+<text x="122.000" y="101.200" font-size="2.5" text-anchor="start" fill="#000">* 1 mm di lama e 1 mm da spianare per ogni pezzo.</text>
+<text x="122.000" y="109.700" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Come fare</text>
+<text x="122.000" y="115.700" font-size="2.9" text-anchor="start" fill="#000">1. Taglia 0,5–1 mm più lungo, poi arriva a quota sulla lima piana, controllando col calibro.</text>
+<text x="122.000" y="121.100" font-size="2.9" text-anchor="start" fill="#000">2. Le due facce devono essere parallele tra loro e perpendicolari all'asse.</text>
+<text x="122.000" y="126.500" font-size="2.9" text-anchor="start" fill="#000">3. Togli la bava dentro e fuori: i tubetti 12 × 8 devono scorrere sulla M8, quelli 8 × 5 sulla M5.</text>
+<text x="122.000" y="131.900" font-size="2.9" text-anchor="start" fill="#000">4. L'albero deve entrare a mano nella puleggia (foro 8,1) e nel cuscinetto 608. Non usare barra filettata.</text>
+<text x="122.000" y="137.300" font-size="2.9" text-anchor="start" fill="#000">5. Pos. 5: al posto del tubetto vanno bene due rondelle di spessore 8 × 12 × 1.</text>
+<text x="122.000" y="142.700" font-size="2.9" text-anchor="start" fill="#000">6. Pos. 7: è sottile. Taglia un pezzo da 3 mm e spianalo su carta abrasiva, su un piano.</text></svg>
