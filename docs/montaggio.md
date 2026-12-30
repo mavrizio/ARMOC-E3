@@ -71,14 +71,14 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 9 | Cuscinetto 608-2RS |
 | 8 | Cuscinetto 625-2RS |
 | 4 | Cuscinetto 6706, 30 × 37 × 4 mm (due per riduttore) |
-| 4 | Cuscinetto flangiato F695-2RS (due per rullo tendicinghia), con rondelle |
+| 4 | Cuscinetto flangiato F695-2RS, 5 × 13 × 4 mm (due per rullo tendicinghia) |
 | 2 | Spezzone di cinghia GT2 **aperta**, larga 10 mm, 246 mm (123 denti): basta un rotolo da 1 m |
 | 1 | Cinghia GT2 chiusa, 280 mm, larga 6 mm |
 | 1 | Puleggia GT2 20 denti, foro 5 mm (dalla Ender, se sfilabile) |
 | 2 | Barra rettificata 8 mm, lunga 41 mm |
 | – | Tubetto alluminio 12 × 8 mm: 42, 16, 6, 6, 1, 1 mm |
-| – | Tubetto alluminio 8 × 5 mm: 10, 1,5 mm |
-| 1 + 1 | Vite M8 × 120 e M8 × 50, con 2 dadi M8 autobloccanti |
+| – | Tubetto alluminio 8 × 5 mm: 10, 5, 5, 1,5 mm |
+| 1 + 1 | Vite M8 × 120 e M8 × 55 a gambo parziale (DIN 931), con 2 dadi M8 autobloccanti |
 | 9 | Vite M3 × 6 a testa bombata |
 | 6 | Vite M3 × 8 a testa bombata |
 | 4 / 6 / 5 | Vite autofilettante per plastica 2,6 × 5 / 2,6 × 6 / 2,6 × 8, testa bombata (OLED / convertitore e ADXL345 / ponticello ESP32 e mensola del relè) |
@@ -86,12 +86,12 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 19 | Vite M3 × 16 a testa bombata |
 | 8 / 18 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
 | 4 | Vite M3 × 12 a testa cilindrica (corona del riduttore al motore) |
-| 6 | Vite M2.5 × 12, con 4 dadi (finecorsa) |
-| 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 25 / × 40 |
+| 8 | Vite M2.5 × 12 a testa cilindrica, con 6 dadi (finecorsa e connettore XT60) |
+| 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 30 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
 | 1 | Dado M5 standard, alto 4 mm (DIN 934), per la manovella |
-| 3 | Rondella M5, spessa 1 mm, per la molla della spalla |
+| 5 | Rondella M5, spessa 1 mm: tre per la molla della spalla, una per ogni rullo tendicinghia |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
 | 64 | Inserto a caldo M3 × 5,7, diametro esterno 4,6, foro 4 mm (Ruthex RX-M3x5.7) |
 | 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
@@ -101,7 +101,7 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 1 | Molla di trazione della spalla, 0,8 × 8 × 30 mm (filo × esterno × lunghezza), circa 0,5 N/mm, allungabile fino a 70 mm |
 | 1 | Molla di trazione del gomito, 0,9 × 8 × 45 mm, circa 0,6 N/mm, allungabile fino a 90 mm |
 | 4 | Dado M3 (ventola) |
-| 1 | Piatto in acciaio 90 × 44 × 15 mm (zavorra) |
+| 1 | Piatto in acciaio S235 40 × 15 mm, lungo 90 mm (zavorra) |
 | 4 | Piedino in gomma adesivo 12 × 4 mm |
 
 ### Elettronica
@@ -131,7 +131,6 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 - 4 × Viti M4 × 25 a testa bombata – Per le alette del servo, con rondella sotto il dado
 - 4 × Viti autofilettanti 2 × 6 – Tra disco del servo e pignone, testa non oltre 4 mm
 - 4 × Dadi M4 autobloccanti
-- 2 × Dadi M2.5 – Per le due viti del connettore XT60
 - 2 × Rondelle di spessore 8 × 12 × 1 mm – Se non vuoi tagliare dal tubetto i due distanziali da 1 mm
 - 3 × Cavo motore a 4 fili, circa 1 m – Uno per motore. Vanno bene quelli della Ender, se arrivano.
 - 1 × Prolunga per servo a 3 fili, circa 1 m
@@ -148,10 +147,12 @@ Attrezzi: Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera; Due chiavi d
 
 ## Preparazione
 
+Viti, dadi e zavorra da comprare in ferramenta sono in [lista_ferramenta.pdf](disegni/lista_ferramenta.pdf).
+
 Le quote di tutti i pezzi da tagliare sono nel disegno [materiali_da_tagliare.pdf](disegni/materiali_da_tagliare.pdf): due fogli A4 in scala 1:1, da stampare al 100%.
 
 - **Taglia i due alberi.** Barra da 8 mm, lunghi 41 mm. Togli la bava con la lima: devono entrare a mano nella puleggia e nel cuscinetto 608.
-- **Taglia i distanziali.** Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10 e 1,5 mm.  
+- **Taglia i distanziali.** Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10, 5, 5 e 1,5 mm.  
 Le facce devono essere parallele: spianale sulla lima e controlla col calibro.
 
 ### Riduttori
@@ -254,7 +255,7 @@ La cinghia si mette dopo. Il perno della guancia entra nella cava curva.
 
 Infila la sede quadra della puleggia da 32 denti sulla chiave, finché poggia sul disco da 30 mm.  
 Vite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × 41 mm.  
-Infine il rullo tendicinghia, ancora lento e tutto lontano dalla puleggia motrice.
+Infine il rullo tendicinghia, con vite M5 × 30: dalla guancia, rondella da 1, F695, tubetto 8 × 5 da 5 mm, F695, dado. Le due flange stanno all'esterno. Lascialo lento e tutto lontano dalla puleggia motrice.
 
 ### 18. Cinghia del gomito col suo morsetto
 
@@ -273,6 +274,7 @@ Quattro viti svasate M3 × 14.
 
 Colonnina M5 all'interno, vite svasata M5 × 14 da fuori, e rullo tendicinghia.  
 Subito dopo un'asta di livellamento, con M5 × 12: più tardi la vite resta coperta.  
+Controlla che il dado del rullo non sfiori l'asta: il gioco è circa 0,4 mm. Se serve, giralo con un lato piatto verso l'asta.  
 Puleggia da 32 denti, vite M3 × 10 e albero come a destra.  
 Taglia il secondo spezzone, uguale al primo, passalo attorno alla puleggia motrice e fermalo col nastro.
 
@@ -305,7 +307,7 @@ Sotto le cinghie e tra le pulegge le dita si pizzicano: toglile prima di dare co
 ### 25. Avambraccio sul gomito
 
 La forcella abbraccia la cima del braccio.  
-Metti il triangolo a sinistra, infila la vite M8 × 50 da destra e il dado a sinistra.  
+Metti il triangolo a sinistra, infila la vite M8 × 55 da destra e il dado a sinistra.  
 Stringi solo fino a togliere il gioco.
 
 ### 26. Asta motrice sulla coda
@@ -321,7 +323,7 @@ Il perno sporgente sta a sinistra, dallo stesso lato del triangolo.
 ### 28. Chiudi le aste di livellamento
 
 L'asta già montata sale al triangolo, l'altra va dal triangolo al polso.  
-Sul triangolo due M5 × 20 con dado; sul polso M5 × 25 con dado.  
+Sul triangolo due M5 × 20 con dado; sul polso M5 × 30 con dado.  
 Muovi il braccio: la base del polso deve restare in piano.
 
 ### 29. Dita e servo nella pinza

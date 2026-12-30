@@ -110,8 +110,8 @@
    "count": 4
   },
   {
-   "name": "Dadi M2.5",
-   "note": "Per le due viti del connettore XT60",
+   "name": "Viti M2.5 × 12 e dadi M2.5",
+   "note": "Per il connettore XT60",
    "count": 2
   },
   {
@@ -155,8 +155,8 @@
   },
   {
    "name": "Rondelle M5, spesse 1 mm",
-   "note": "Tra il codino del braccio e l'occhiello della molla della spalla",
-   "count": 3
+   "note": "Tre per la molla della spalla, una per ogni rullo tendicinghia",
+   "count": 5
   },
   {
    "name": "Inserti M4 a caldo, foro 5,6 mm",
@@ -265,7 +265,7 @@
    "steps": [
     {
      "title": "Taglia i distanziali",
-     "note": "Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10 e 1,5 mm.\nLe facce devono essere parallele: spianale sulla lima e controlla col calibro."
+     "note": "Dal tubetto 12 × 8: 42, 16, 6, 6 mm e due da 1 mm. Dal tubetto 8 × 5: 10, 5, 5 e 1,5 mm.\nLe facce devono essere parallele: spianale sulla lima e controlla col calibro."
     }
    ]
   }
@@ -963,7 +963,7 @@
   },
   {
    "title": "Puleggia motrice destra",
-   "note": "Infila la sede quadra della puleggia da 32 denti sulla chiave, finché poggia sul disco da 30 mm.\nVite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, ancora lento e tutto lontano dalla puleggia motrice.",
+   "note": "Infila la sede quadra della puleggia da 32 denti sulla chiave, finché poggia sul disco da 30 mm.\nVite M3 × 10 dal foro da 8. Girala a mano: non deve sfiorare il cap. Poi l'albero da 8 × {shaft.length as length}.\nInfine il rullo tendicinghia, con vite M5 × 30: dalla guancia, rondella da 1, F695, tubetto 8 × 5 da 5 mm, F695, dado. Flange all'esterno. Lascialo lento e lontano dalla puleggia motrice.",
    "moves": [
     {
      "add": "drive_pulleys[0]",
@@ -1205,7 +1205,7 @@
   },
   {
    "title": "Avambraccio sul gomito",
-   "note": "La forcella abbraccia la cima del braccio.\nMetti il triangolo a sinistra, infila la vite M8 × 50 da destra e il dado a sinistra.\nStringi solo fino a togliere il gioco.",
+   "note": "La forcella abbraccia la cima del braccio.\nMetti il triangolo a sinistra, infila la vite M8 × 55 da destra e il dado a sinistra.\nStringi solo fino a togliere il gioco.",
    "moves": [
     {
      "add": "forearm",
@@ -1276,7 +1276,7 @@
   },
   {
    "title": "Chiudi le aste di livellamento",
-   "note": "L'asta già montata sale al triangolo, l'altra va dal triangolo al polso.\nSul triangolo due M5 × 20 con dado; sul polso M5 × 25 con dado.\nMuovi il braccio: la base del polso deve restare in piano.",
+   "note": "L'asta già montata sale al triangolo, l'altra va dal triangolo al polso.\nSul triangolo due M5 × 20 con dado; sul polso M5 × 30 con dado.\nMuovi il braccio: la base del polso deve restare in piano.",
    "moves": [
     {
      "add": "pin_screws[0]",

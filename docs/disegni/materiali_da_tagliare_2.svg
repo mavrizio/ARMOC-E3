@@ -11,7 +11,7 @@
 <text x="178.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">Quote in mm</text>
 <text x="178.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Tolleranze proposte</text>
 <text x="216.000" y="194.600" font-size="2.8" text-anchor="start" fill="#000">30 dicembre 2026</text>
-<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione A</text>
+<text x="216.000" y="199.600" font-size="2.8" text-anchor="start" fill="#000">Revisione B</text>
 <text x="252.000" y="198.000" font-size="3.6" text-anchor="start" fill="#000" font-weight="bold">Foglio 2 di 2</text>
 <text x="14.000" y="16.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Cinghia GT2 aperta, passo 2, larga 10 – 2 spezzoni da 123 denti</text>
 <circle cx="18" cy="35" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
@@ -152,10 +152,10 @@
 <polygon points="280.000,40.000 279.500,38.200 280.500,38.200" fill="#000"/>
 <text x="279.200" y="35.000" font-size="3" text-anchor="middle" fill="#000" transform="rotate(-90 279.200 35.000)">10</text>
 <text x="28.000" y="53.500" font-size="2.9" text-anchor="start" fill="#000">Taglia con le forbici nel vano tra due denti, a 90°. Conta i denti: 123 per spezzone. Basta un rotolo da 1 m.</text>
-<text x="14.000" y="64.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Zavorra, piatto in acciaio – 1 pezzo (circa 467 g)</text>
+<text x="14.000" y="64.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Zavorra, piatto S235 40 × 15 – 1 pezzo (circa 424 g)</text>
 <circle cx="18" cy="79" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
 <text x="18.000" y="80.200" font-size="3.4" text-anchor="middle" fill="#000" font-weight="bold">9</text>
-<rect x="28.000" y="76.000" width="90.000" height="44.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<rect x="28.000" y="76.000" width="90.000" height="40.000" fill="none" stroke="#000" stroke-width="0.35"/>
 <line x1="28.000" y1="75.200" x2="28.000" y2="69.800" stroke="#000" stroke-width="0.13"/>
 <line x1="118.000" y1="75.200" x2="118.000" y2="69.800" stroke="#000" stroke-width="0.13"/>
 <line x1="28.000" y1="71.000" x2="118.000" y2="71.000" stroke="#000" stroke-width="0.13"/>
@@ -163,13 +163,13 @@
 <polygon points="118.000,71.000 116.200,71.500 116.200,70.500" fill="#000"/>
 <text x="73.000" y="70.200" font-size="3" text-anchor="middle" fill="#000">90  0/−0,5</text>
 <line x1="27.200" y1="76.000" x2="22.800" y2="76.000" stroke="#000" stroke-width="0.13"/>
-<line x1="27.200" y1="120.000" x2="22.800" y2="120.000" stroke="#000" stroke-width="0.13"/>
-<line x1="24.000" y1="76.000" x2="24.000" y2="120.000" stroke="#000" stroke-width="0.13"/>
+<line x1="27.200" y1="116.000" x2="22.800" y2="116.000" stroke="#000" stroke-width="0.13"/>
+<line x1="24.000" y1="76.000" x2="24.000" y2="116.000" stroke="#000" stroke-width="0.13"/>
 <polygon points="24.000,76.000 24.500,77.800 23.500,77.800" fill="#000"/>
-<polygon points="24.000,120.000 23.500,118.200 24.500,118.200" fill="#000"/>
-<text x="23.200" y="98.000" font-size="3" text-anchor="middle" fill="#000" transform="rotate(-90 23.200 98.000)">44  0/−0,5</text>
-<rect x="128.000" y="76.000" width="15.000" height="44.000" fill="none" stroke="#000" stroke-width="0.35"/>
-<clipPath id="h171"><rect x="128" y="76" width="15" height="44"/></clipPath>
+<polygon points="24.000,116.000 23.500,114.200 24.500,114.200" fill="#000"/>
+<text x="23.200" y="96.000" font-size="3" text-anchor="middle" fill="#000" transform="rotate(-90 23.200 96.000)">40</text>
+<rect x="128.000" y="76.000" width="15.000" height="40.000" fill="none" stroke="#000" stroke-width="0.35"/>
+<clipPath id="h171"><rect x="128" y="76" width="15" height="40"/></clipPath>
 <g clip-path="url(#h171)" stroke="#000" stroke-width=".1"><line x1="84.00" y1="120" x2="128.00" y2="76"/><line x1="85.30" y1="120" x2="129.30" y2="76"/><line x1="86.60" y1="120" x2="130.60" y2="76"/><line x1="87.90" y1="120" x2="131.90" y2="76"/><line x1="89.20" y1="120" x2="133.20" y2="76"/><line x1="90.50" y1="120" x2="134.50" y2="76"/><line x1="91.80" y1="120" x2="135.80" y2="76"/><line x1="93.10" y1="120" x2="137.10" y2="76"/><line x1="94.40" y1="120" x2="138.40" y2="76"/><line x1="95.70" y1="120" x2="139.70" y2="76"/><line x1="97.00" y1="120" x2="141.00" y2="76"/><line x1="98.30" y1="120" x2="142.30" y2="76"/><line x1="99.60" y1="120" x2="143.60" y2="76"/><line x1="100.90" y1="120" x2="144.90" y2="76"/><line x1="102.20" y1="120" x2="146.20" y2="76"/><line x1="103.50" y1="120" x2="147.50" y2="76"/><line x1="104.80" y1="120" x2="148.80" y2="76"/><line x1="106.10" y1="120" x2="150.10" y2="76"/><line x1="107.40" y1="120" x2="151.40" y2="76"/><line x1="108.70" y1="120" x2="152.70" y2="76"/><line x1="110.00" y1="120" x2="154.00" y2="76"/><line x1="111.30" y1="120" x2="155.30" y2="76"/><line x1="112.60" y1="120" x2="156.60" y2="76"/><line x1="113.90" y1="120" x2="157.90" y2="76"/><line x1="115.20" y1="120" x2="159.20" y2="76"/><line x1="116.50" y1="120" x2="160.50" y2="76"/><line x1="117.80" y1="120" x2="161.80" y2="76"/><line x1="119.10" y1="120" x2="163.10" y2="76"/><line x1="120.40" y1="120" x2="164.40" y2="76"/><line x1="121.70" y1="120" x2="165.70" y2="76"/><line x1="123.00" y1="120" x2="167.00" y2="76"/><line x1="124.30" y1="120" x2="168.30" y2="76"/><line x1="125.60" y1="120" x2="169.60" y2="76"/><line x1="126.90" y1="120" x2="170.90" y2="76"/><line x1="128.20" y1="120" x2="172.20" y2="76"/><line x1="129.50" y1="120" x2="173.50" y2="76"/><line x1="130.80" y1="120" x2="174.80" y2="76"/><line x1="132.10" y1="120" x2="176.10" y2="76"/><line x1="133.40" y1="120" x2="177.40" y2="76"/><line x1="134.70" y1="120" x2="178.70" y2="76"/><line x1="136.00" y1="120" x2="180.00" y2="76"/><line x1="137.30" y1="120" x2="181.30" y2="76"/><line x1="138.60" y1="120" x2="182.60" y2="76"/><line x1="139.90" y1="120" x2="183.90" y2="76"/><line x1="141.20" y1="120" x2="185.20" y2="76"/><line x1="142.50" y1="120" x2="186.50" y2="76"/><line x1="143.80" y1="120" x2="187.80" y2="76"/></g>
 <line x1="128.000" y1="75.200" x2="128.000" y2="69.800" stroke="#000" stroke-width="0.13"/>
 <line x1="143.000" y1="75.200" x2="143.000" y2="69.800" stroke="#000" stroke-width="0.13"/>
@@ -177,10 +177,10 @@
 <polygon points="128.000,71.000 129.800,70.500 129.800,71.500" fill="#000"/>
 <polygon points="143.000,71.000 141.200,71.500 141.200,70.500" fill="#000"/>
 <text x="135.500" y="70.200" font-size="3" text-anchor="middle" fill="#000">15</text>
-<line x1="24.000" y1="98.000" x2="122.000" y2="98.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
-<line x1="73.000" y1="73.000" x2="73.000" y2="123.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="24.000" y1="96.000" x2="122.000" y2="96.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
+<line x1="73.000" y1="73.000" x2="73.000" y2="119.000" stroke="#000" stroke-width="0.13" stroke-dasharray="3 .8 .6 .8"/>
 <text x="14.000" y="127.000" font-size="2.7" text-anchor="start" fill="#000">Va nella cornice da 90,8 × 44,8 sul fondo. Zavorra più biadesivo: non oltre 16 mm, sopra c'è la ventola.</text>
-<text x="14.000" y="131.600" font-size="2.7" text-anchor="start" fill="#000">Smussa gli spigoli 1 mm. Vanno bene anche tre piatti da 5 mm incollati.</text>
+<text x="14.000" y="131.600" font-size="2.7" text-anchor="start" fill="#000">Smussa gli spigoli 1 mm. Vanno bene anche tre piatti 40 × 5 incollati. Tagli e acquisto: lista_ferramenta.pdf.</text>
 <text x="14.000" y="136.200" font-size="2.7" text-anchor="start" fill="#000">Copri con nastro isolante o Kapton: i morsetti della scheda sono a circa 12 mm.</text>
 <text x="14.000" y="146.000" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Gomma adesiva, spessa 1–2 – 2 strisce</text>
 <circle cx="18" cy="164" r="3.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
@@ -306,6 +306,6 @@
 <text x="162.000" y="116.300" font-size="2.5" text-anchor="start" fill="#000">I cavi in metri sono indicativi: provali sul braccio prima di tagliare.</text>
 <text x="162.000" y="124.800" font-size="3.4" text-anchor="start" fill="#000" font-weight="bold">Si comprano già a misura, non si tagliano</text>
 <text x="164.000" y="130.800" font-size="2.9" text-anchor="start" fill="#000">• Cinghia GT2 chiusa 280 × 6 (rotazione)</text>
-<text x="164.000" y="136.000" font-size="2.9" text-anchor="start" fill="#000">• Viti M8 × 120 e M8 × 50 con dado autobloccante</text>
+<text x="164.000" y="136.000" font-size="2.9" text-anchor="start" fill="#000">• Viti M8 × 120 e M8 × 55 a gambo parziale, con dado autobloccante</text>
 <text x="164.000" y="141.200" font-size="2.9" text-anchor="start" fill="#000">• Distanziale esagonale M5 femmina-femmina, 15</text>
-<text x="164.000" y="146.400" font-size="2.9" text-anchor="start" fill="#000">• Rondelle M5 spesse 1 (3 pezzi, molla della spalla)</text></svg>
+<text x="164.000" y="146.400" font-size="2.9" text-anchor="start" fill="#000">• Rondelle M5 spesse 1 (5 pezzi: molla della spalla e rulli)</text></svg>

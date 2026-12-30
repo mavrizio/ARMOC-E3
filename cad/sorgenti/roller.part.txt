@@ -3,8 +3,9 @@ part "Rullo tendicinghia" {
   color "#c9ccd0"
   mass 9 g
   bought
-  designation "2 cuscinetti flangiati F695-2RS affiancati, 5 x 13 x 4 mm, con rondelle"
-  sketch half on xz { half_shape = polygon([[2.5 mm, 0], [3.8 mm, 0], [3.8 mm, 2 mm], [6.5 mm, 2 mm], [6.5 mm, 13 mm], [2.5 mm, 13 mm]]) }
+  designation "2 cuscinetti flangiati F695-2RS, 5 x 13 x 4 mm, flange all'esterno, con tubetto 8 x 5 lungo 5 mm e rondella M5 da 1 mm"
+  // why: tra le due flange restano 11 mm, cosi la cinghia da 10 passa libera; in mezzo un tubetto 8 x 5 lungo 5, verso la guancia una rondella da 1
+  sketch half on xz { half_shape = polygon([[2.5 mm, 0], [5 mm, 0], [5 mm, 1 mm], [7.5 mm, 1 mm], [7.5 mm, 2 mm], [6.5 mm, 2 mm], [6.5 mm, 5 mm], [4 mm, 5 mm], [4 mm, 10 mm], [6.5 mm, 10 mm], [6.5 mm, 13 mm], [7.5 mm, 13 mm], [7.5 mm, 14 mm], [2.5 mm, 14 mm]]) }
   body = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -5,6 +5,6 @@ part "Dado M8 autobloccante basso" {
   bought
   designation "DIN 985 M8"
   sketch plan on xy { nut_shape = ngon(6, across: 13 mm) - circle(d: 8 mm) }
-  nut = extrude(plan, 6.5 mm)
+  nut = extrude(plan, 8 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
