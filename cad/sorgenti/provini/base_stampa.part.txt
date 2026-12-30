@@ -71,6 +71,9 @@ part "Base" {
   let fan_z = 43.4 mm
   sketch grille_plan on body.back { grille = repeat(slot(from: [-13 mm, 0], to: [13 mm, 0], width: 3.4 mm), at: row(from: [47 mm, fan_z - 14 mm], to: [47 mm, fan_z + 14 mm], count: 5)) }
   grille = cut(grille_plan, depth: 5 mm)
+  // Tre barrette fisse nella griglia: i ponti restano sotto i 12 mm e l'ultima fascia, tra i fori delle viti, non parte nel vuoto
+  sketch bar_plan on xz(-66 mm) { bars = rect(1.2 mm, 31.6 mm, center: [-59 mm, fan_z]) + rect(1.2 mm, 31.6 mm, center: [-47 mm, fan_z]) + rect(1.2 mm, 31.6 mm, center: [-35 mm, fan_z]) }
+  grille_bars = extrude(bar_plan, 4 mm, both: true)
   fan_screws = hole(body.back, at: grid(center: [47 mm, fan_z], count: [2, 2], step: [32 mm, 32 mm]), d: 3.4 mm, depth: 5 mm)
   // Finestra larga per micro-USB e microSD: la 4.2.7 si aggiorna dalla scheda di memoria
   sketch port_plan on body.left { ports = rect(46 mm, 17 mm, center: [48 mm, 19 mm], corner: 2 mm) }

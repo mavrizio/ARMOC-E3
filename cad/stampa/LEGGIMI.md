@@ -51,7 +51,7 @@ Totale circa 1494 g, senza supporti e scarti.
 Alternative agli stessi pezzi, **non da stampare in più**. Non servono supporti.
 
 - [`K1_fondo`](Kobra_X/K1_fondo.3mf) al posto di `15_fondo` e `17_mensola_rele`
-- [`K2_base`](Kobra_X/K2_base.3mf) al posto di `16_base`. Dal 30 dicembre 2026 ha tre costole sottili nella finestra micro-USB e microSD: accorciano il ponte da 43 a circa 11 mm, senza supporti. **Toglile dopo la stampa** con un tronchesino. `16_base` e l'STL non le hanno
+- [`K2_base`](Kobra_X/K2_base.3mf) al posto di `16_base`. Dal 30 dicembre 2026 ha tre costole sottili nella finestra micro-USB e microSD: accorciano il ponte da 43 a circa 11 mm, senza supporti. **Toglile dopo la stampa** con un tronchesino. Le tre barrette nella griglia della ventola invece restano: servono alla fascia tra i fori delle viti, che altrimenti partirebbe quasi nel vuoto. `16_base` e l'STL non le hanno
 - [`K3_braccio`](Kobra_X/K3_braccio.3mf) al posto di `14_braccio`
 - [`K4_piatto_girevole`](Kobra_X/K4_piatto_girevole.3mf) e [`04b_montante`](A1_mini/04b_montante.3mf) (A1 mini) al posto di `04_torretta`: stessi due pezzi, separati, con riempimento gyroid. Il tubo del piatto è 39,95 mm: provalo in un 6808 prima di mettere gli inserti
 
