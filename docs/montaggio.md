@@ -94,7 +94,7 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 5 | Rondella M5, spessa 1 mm: tre per la molla della spalla, una per ogni rullo tendicinghia |
 | 1 | Distanziale esagonale M5 femmina-femmina, 15 mm |
 | 64 | Inserto a caldo M3 × 5,7, diametro esterno 4,6, foro 4 mm (Ruthex RX-M3x5.7) |
-| 6 | Inserto M3 × 6, diametro 5 mm (riduttori e chiave) |
+| 6 | Inserto M3 × 6, diametro esterno 5 mm: due nella corona e uno nella chiave di ogni riduttore |
 | 1 | Inserto a caldo M5 × 9,5, foro 6,4 mm (Ruthex GE-M5X95-001), per la manovella |
 | 2 | Inserto a caldo M5 × 5,8, diametro esterno 7,1, foro 6,4 mm (Ruthex RX-M5Sx5.8), per coda dell'avambraccio e codino del braccio |
 | 2 + 2 | Vite ad occhiello M4 × 10 e inserto a caldo M4 × 6, diametro esterno 6, foro 5,6 mm |
@@ -147,7 +147,8 @@ Attrezzi: Chiavi a brugola 2, 2,5 e 3 mm, meglio con testa a sfera; Due chiavi d
 
 ## Preparazione
 
-Viti, dadi e zavorra da comprare in ferramenta sono in [lista_ferramenta.pdf](disegni/lista_ferramenta.pdf).
+Viti, dadi e zavorra da comprare in ferramenta sono in [lista_ferramenta.pdf](disegni/lista_ferramenta.pdf).  
+Quale inserto va in quale foro, con le figure di ogni pezzo: [mappa_inserti.pdf](disegni/mappa_inserti.pdf).
 
 Le quote di tutti i pezzi da tagliare sono nel disegno [materiali_da_tagliare.pdf](disegni/materiali_da_tagliare.pdf): due fogli A4 in scala 1:1, da stampare al 100%.
 
@@ -165,6 +166,7 @@ Prima di montarli prova ogni riduttore al banco con il firmware attuale: 4 giri 
 
 ### 1. Inserti nella base
 
+I fori sono segnati in [mappa_inserti.pdf](disegni/mappa_inserti.pdf). Qui e nella torretta sono tutti M3 × 5,7, salvo i due M4 × 6 degli occhielli.  
 Saldatore a circa 240 °C per il PETG. Spingi dritto e fermati a filo.  
 Otto nelle colonne, quattro nelle staffe del motore, sei nella faccia inclinata, due sopra per il fermo.
 
@@ -176,8 +178,8 @@ Tre per lato nella traversa posteriore.
 
 ### 3. Inserti in braccio, pinza e pannelli
 
-Tre M5: manovella, coda dell'avambraccio, codino del braccio.  
-Quattro M3 nel braccio, due sulla spianata di ogni puleggia da 100 denti, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.  
+Tre M5: il lungo da 9,5 nella manovella, i due da 5,8 nella coda dell'avambraccio e nel codino del braccio.  
+M3 × 5,7: quattro nel braccio, due sulla spianata di ogni puleggia da 100 denti, quattro nella pinza, quattro dietro il pannello, cinque nel fondo, per la scheda.  
 Convertitore, sensori e ponticello non hanno inserti: usano viti autofilettanti da 2,6 mm nei prefori da 2.
 
 ### 4. Cuscinetti di base e torretta
