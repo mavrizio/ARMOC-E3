@@ -41,7 +41,7 @@ Da togliere: circa 1,4 mm per lato e 1,55 mm sopra e sotto.
 5. Prova spesso il connettore e fermati appena entra a mano.
 6. Monta la piastrina dietro la parete, con le sedi dei dadi verso l'interno: viti svasate M3 × 14 da fuori, dadi M3 nelle sedi.
 
-L'interasse di 25 mm è misurato "circa": le asole della piastrina accettano ±0,3 mm.
+Interasse di 25 mm **confermato da Maurizio** il 31 dicembre 2026. Le asole della piastrina accettano ±0,3 mm.
 
 ## Misure ancora stimate dei pezzi comprati
 
