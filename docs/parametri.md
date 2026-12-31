@@ -87,7 +87,7 @@ Massa in comune in un punto solo.
 
 ## Schede e segnali
 
-La scheda prevista è la **Creality V4.2.7**, ancora da collaudare. Rispetto alla 4.2.2 ha STEP e DIR scambiati.
+La scheda prevista è la **Creality V4.2.7**, collaudata al banco il 28 dicembre 2026 ([`collaudo.md`](collaudo.md)); restano la temperatura dei driver e PB11. Rispetto alla 4.2.2 ha STEP e DIR scambiati.
 
 | Segnale | Pin della 4.2.7 | Dove |
 |---|---|---|

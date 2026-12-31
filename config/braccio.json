@@ -81,7 +81,7 @@
     "modello": "Creality V4.2.7",
     "microcontrollore": "STM32F103RET6",
     "logica_V": 3.3,
-    "stato": "da collaudare",
+    "stato": "collaudata al banco il 28-12-2026, tranne temperatura driver e PB11",
     "pin": {
       "X": {
         "step": "PB9",
