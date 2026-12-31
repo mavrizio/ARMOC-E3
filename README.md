@@ -38,7 +38,7 @@ in 3D: un braccio palettizzatore a 3 assi con pinza.
 | [`cad/sorgenti`](cad/sorgenti/LEGGIMI.md) | Modello parametrico |
 | [`config/braccio.json`](config/braccio.json) | Lunghezze, riduzioni, limiti e pin per il firmware |
 | [`docs/montaggio.md`](docs/montaggio.md) | Materiali, montaggio e cablaggio |
-| [`docs/disegni`](docs/disegni/) | Manuale in PDF: lista ferramenta, tagli, inserti, sequenza di montaggio |
+| [`docs/disegni`](docs/disegni/) | Manuale in PDF: lista ferramenta, tagli, inserti, sequenza di montaggio, schema elettrico |
 | [`docs/modifiche_v1.1.md`](docs/modifiche_v1.1.md) | Difetti trovati montando e correzioni |
 | [`docs/parametri.md`](docs/parametri.md) | Cinematica, scelte e verifiche |
 | [`docs/collaudo.md`](docs/collaudo.md) | Collaudo a banco delle schede |

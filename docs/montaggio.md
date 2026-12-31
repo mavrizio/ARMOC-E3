@@ -390,6 +390,8 @@ Salda adesso due fili al contatto NC, lunghi almeno 25 cm.
 
 ### 38. Cabla i 24 V: fusibile, relè e fungo
 
+Schema completo, elenco dei fili e prove: [`schema_elettrico.pdf`](disegni/schema_elettrico.pdf).
+
 Alimentatore staccato dalla presa.  
 Potenza: XT60 + → fusibile → 30 del relè; 87 → + della scheda e ingresso + del convertitore.  
 Comando: dopo il fusibile → contatto NC del fungo → 86; 85 → massa.  
@@ -406,7 +408,7 @@ Servo: rosso e nero al convertitore, segnale al pin IN di BL_T (PB0). Il pin V d
 
 Rotazione → X, spalla (motore sinistro) → Y, gomito (motore destro) → Z. I finecorsa allo stesso modo: X-, Y-, Z-.  
 Su questa scheda X- ha i pin nudi: rimetti il guscio o salda i fili.  
-Ventola a un'uscita 24 V sempre accesa: controllala col tester.  
+Ventola al morsetto FAN, 24 V sempre accesa: controllala col tester.  
 Nel foro centrale lascia un'ansa morbida: la torretta gira di 150° per lato. Passa i cavi lontano da cinghia e puleggia.
 
 ### 41. Collega il display

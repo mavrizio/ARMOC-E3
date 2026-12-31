@@ -102,6 +102,8 @@ La scheda prevista è la **Creality V4.2.7**, ancora da collaudare. Rispetto all
 
 Il “tutto ok” è un filo diretto, senza transistor: l'ESP32 lo tiene basso con un'uscita open-drain. Se si spegne o il filo si stacca,
 il pull-up della scheda lo porta alto e il firmware deve leggerlo come allarme: decelerare, fermarsi e **tenere i motori alimentati**.
+Un livello fisso però non basta: un ESP32 senza alimentazione può tirare giù la linea e sembrare "ok". Nel firmware conviene un'onda quadra,
+con allarme se mancano i fronti. Il collegamento non cambia.
 Prima di collegarlo misura il pin S a riposo: deve stare a 3,3 V. Non collegare il + di J1.
 
 Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
