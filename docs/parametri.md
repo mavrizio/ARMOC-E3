@@ -110,13 +110,17 @@ Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
 
 | GPIO | Uso |
 |---|---|
-| 4 / 5 / 6 | SPI: clock / MISO / MOSI |
+| 4 / 5 | SPI, in comune: clock / MISO |
+| 6 / 20 | MOSI (pin SDA) del sensore nella base / sul polso, su fili separati |
 | 7 / 10 | CS del sensore nella base / sul polso |
 | 0 / 1 | OLED I2C: SDA / SCL |
 | 3 | “tutto ok”, open-drain |
 | 21 | telemetria, solo trasmissione |
-| 20 | libero |
 | 2, 8, 9 | da evitare, servono all'avvio |
+
+I due ADXL345 hanno il MOSI separato perché, con CS alto, il chip ascolta in I2C e può scambiare per un comando il traffico diretto all'altro
+(datasheet, "Preventing Bus Traffic Errors"). Il firmware deve tenere alto il MOSI del sensore non interrogato.
+Il GPIO 20 è anche l'RX della UART0: console sulla USB, UART0 da non inizializzare su quel pin.
 
 ## Misure
 

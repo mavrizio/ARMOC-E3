@@ -123,14 +123,14 @@
     "gpio_proposta": {
       "spi_sck": 4,
       "spi_miso": 5,
-      "spi_mosi": 6,
+      "spi_mosi_base": 6,
+      "spi_mosi_polso": 20,
       "cs_base": 7,
       "cs_polso": 10,
       "i2c_sda": 0,
       "i2c_scl": 1,
       "tutto_ok": 3,
-      "telemetria_tx": 21,
-      "libero": 20
+      "telemetria_tx": 21
     },
     "nota_gpio": "proposta, da confermare nel firmware dell'ESP32",
     "adxl345_base": {

@@ -418,7 +418,8 @@ Cavo piatto originale, sullo stesso attacco che aveva nella stampante. La tacca 
 ### 42. Collega sensori e OLED all'ESP32
 
 Piedinatura proposta, da confermare nel firmware. Tutto a 3,3 V.  
-ADXL345 in SPI: SCL → 4, SDO → 5, SDA → 6; CS base → 7, CS polso → 10.  
+ADXL345 in SPI: SCL → 4 e SDO → 5 in comune. Base: SDA → 6, CS → 7. Polso: SDA → 20, CS → 10.  
+I due SDA restano separati: sullo stesso filo i sensori possono disturbarsi.  
 OLED in I2C: SDA → 0, SCK → 1.  
 Evita i pin 2, 8 e 9, che servono all'avvio.  
 ESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Così la USB non alimenta il resto.
@@ -426,7 +427,7 @@ ESP32 dai 5 V del convertitore, col diodo in serie: la banda verso l'ESP32. Cos�
 ### 43. Collega l'ESP32 alla scheda
 
 Prima, a scheda accesa e fili staccati, misura il pin S di J1: a riposo deve stare a 3,3 V. Se è a 5 V non collegarlo.  
-Pin 3 → S di J1 (PA4), massa in comune. Il + di J1 resta libero.  
+Pin 3 → S di J1 (PA4). La massa è già in comune dal convertitore. Il + di J1 resta libero.  
 È la linea “tutto ok”: l'ESP32 la tiene bassa; se si spegne o si stacca un filo, la scheda dovrebbe leggere allarme.  
 Facoltativo e da verificare: pin 21 → PB11, il quarto polo del connettore del display, per inviare gli angoli.  
 Prima di chiudere prova che la spina USB-C entri a fondo e che la microSD si tolga con le dita o una pinzetta.
