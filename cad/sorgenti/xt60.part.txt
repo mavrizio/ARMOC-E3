@@ -1,20 +1,21 @@
 partdown 3
 part "Ingresso XT60" {
   // why: flangia 34,3 x 15,8 x 3,2, corpo 18,9 x 11,6, interasse 25 e fori 3,3 mm misurati dall'utente
-  // rough: bocca davanti e sporgenza dietro stimate, non misurate
+  // rough: disegno della presa e sporgenza dietro stimati, non misurati
   color "#f2c230"
   mass 8 g
   bought
-  designation "Connettore XT60 maschio da pannello (XT60E-M) con 2 viti M3"
+  designation "Connettore XT60 femmina da pannello (Amass XT60E-F) con 2 viti M3 svasate"
   sketch flange_plan on xy { flange_shape = rect(34.3 mm, 15.8 mm, corner: 3 mm) }
   flange = extrude(flange_plan, 3.2 mm)
-  ears = hole(flange.end, at: [[-12.5 mm, 0], [12.5 mm, 0]], d: 3.3 mm)
-  sketch shell_plan on flange.end { shell_shape = polygon([[-7.8 mm, -4 mm], [5.4 mm, -4 mm], [7.8 mm, -1.6 mm], [7.8 mm, 1.6 mm], [5.4 mm, 4 mm], [-7.8 mm, 4 mm]]) }
-  mouth = extrude(shell_plan, 8 mm)
-  sketch well_plan on mouth.end { well_shape = polygon([[-6.6 mm, -2.9 mm], [4.8 mm, -2.9 mm], [6.7 mm, -1 mm], [6.7 mm, 1 mm], [4.8 mm, 2.9 mm], [-6.6 mm, 2.9 mm]]) }
-  well = cut(well_plan, depth: 7 mm)
   sketch back_plan on xy(0.5 mm) { back_shape = rect(18.9 mm, 11.6 mm, corner: 1 mm) }
   back_body = extrude(back_plan, 9 mm, down: true)
+  // why: foto dell'utente: fori svasati e presa incassata a filo della flangia
+  ears = hole(flange.end, at: [[-12.5 mm, 0], [12.5 mm, 0]], d: 3.3 mm, countersink_d: 5.9 mm)
+  sketch well_plan on flange.end { well_shape = polygon([[-7.8 mm, -4 mm], [5.4 mm, -4 mm], [7.8 mm, -1.6 mm], [7.8 mm, 1.6 mm], [5.4 mm, 4 mm], [-7.8 mm, 4 mm]]) - circle(d: 5.6 mm, center: [-3.6 mm, 0]) - circle(d: 5.6 mm, center: [3.6 mm, 0]) }
+  well = cut(well_plan, depth: 8 mm)
+  sketch pole_plan on flange.end { poles = circle(d: 3.5 mm, center: [-3.6 mm, 0]) + circle(d: 3.5 mm, center: [3.6 mm, 0]) }
+  poles = cut(pole_plan, depth: 8 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_seats = axis(ears, at: flange.end)
 }

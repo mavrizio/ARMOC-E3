@@ -84,8 +84,8 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 4 / 6 / 5 | Vite autofilettante per plastica 2,6 × 5 / 2,6 × 6 / 2,6 × 8, testa bombata (OLED / convertitore e ADXL345 / ponticello ESP32 e mensola del relè) |
 | 14 | Vite M3 × 10 a testa bombata |
 | 19 | Vite M3 × 16 a testa bombata |
-| 8 / 18 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
-| 12 | Vite M3 × 12 a testa cilindrica (4 corona dei riduttori, 6 finecorsa, 2 connettore XT60) |
+| 8 / 20 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
+| 10 | Vite M3 × 12 a testa cilindrica (4 corona dei riduttori, 6 finecorsa) |
 | 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 30 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
@@ -119,7 +119,7 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 1 | Relè QitinDasen JD2912, bobina **24 V**, 40 A, 4 pin NO, con zoccolo cablato (confezione da 5) |
 | 1 | Diodo 1N4007, sulla bobina del relè, se il relè non ne ha già uno |
 | 1 | Portafusibile da pannello 5 × 20 mm con fusibile T 5 A |
-| 1 | XT60 da pannello (XT60E-M) |
+| 1 | XT60 femmina da pannello (Amass XT60E-F), più un XT60 maschio per il cavo dell'alimentatore |
 | 1 | Ventola 24 V 40 × 40 × 10 mm |
 | 1 | Condensatore 1000 µF 10 V, all'uscita del convertitore |
 | 1 | Condensatore 470 µF 10 V, dopo il diodo, vicino all'ESP32 |
@@ -230,7 +230,9 @@ La cinghia deve flettere di circa 2 mm.
 ### 12. Connettori sul retro
 
 Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.  
-XT60 da fuori con due viti M3 × 12 cilindriche, dadi M3 dentro.  
+XT60 da fuori con due viti svasate M3 × 14, dadi M3 dentro.  
+È femmina: sul cavo dell'alimentatore va un XT60 maschio. Collega e scollega solo ad alimentatore spento.  
+Portafusibile: il + dell'XT60 va sul contatto in punta, quello laterale va al relè.  
 Sulla base stampata prima del 31 dicembre 2026 monta dietro la parete la piastrina del piatto 21.
 
 ### 13. Riduttori e motori fuori dalle guance

@@ -27,6 +27,8 @@ Piatto [`20_rinforzi_base`](../cad/stampa/A1_mini/20_rinforzi_base.3mf): due bar
 
 In basso restano liberi circa 5 mm. Nel modello le barrette non toccano fondo, ventola, motore e zavorra.
 
+Finestre della base per USB-C dell'ESP32-C3, microSD e micro-USB della Creality: **provate da Maurizio** il 31 dicembre 2026, perfette.
+
 ## XT60 sulla base stampata prima del 31 dicembre 2026
 
 Piatto [`21_dima_e_piastrina_xt60`](../cad/stampa/A1_mini/21_dima_e_piastrina_xt60.3mf): la dima, lunga 54,6 mm, e la piastrina da montare dentro, 33 × 19 × 3,6 mm.
@@ -37,7 +39,7 @@ Da togliere: circa 1,4 mm per lato e 1,55 mm sopra e sotto.
 3. Fora da 2 mm attraverso la dima, poi togli la dima e passa a 3,3 mm. Legno premuto dietro, bassa velocità.
 4. Solo dopo allarga la finestra con la lima piatta, dritto attraverso la parete, senza fare leva. Angoli un po' tondi.
 5. Prova spesso il connettore e fermati appena entra a mano.
-6. Monta la piastrina dietro la parete, con le sedi dei dadi verso l'interno: viti M3 × 12 da fuori, dadi M3 nelle sedi.
+6. Monta la piastrina dietro la parete, con le sedi dei dadi verso l'interno: viti svasate M3 × 14 da fuori, dadi M3 nelle sedi.
 
 L'interasse di 25 mm è misurato "circa": le asole della piastrina accettano ±0,3 mm.
 
@@ -47,8 +49,8 @@ Da prendere col calibro prima di montarli, perché toccano parti stampate.
 
 | Pezzo | Misura | Nel modello |
 |---|---|---|
-| Portafusibile | corpo filettato, cappuccio, dado | 12, 16 e 17 mm; foro 12,4 |
-| Fungo | sporgenza dietro il pannello, contatti compresi | 40 mm, massimo circa 46 |
+| Portafusibile | cappuccio e dado | 16 e 17 mm; cappuccio fino a 19. Foro da 12 e lunghezza 39 mm confermati dall'annuncio |
+| Fungo | sporgenza dietro il pannello, contatti compresi | 40 mm, massimo circa 46; in arrivo |
 | Zoccolo del relè | larghezza × profondità × altezza | 28 × 28 × 28 mm |
 | ADXL345 | centro dei fori dal bordo | 2,6 mm |
 | ESP32-C3 | primo pin dal bordo, lato USB | 2,1 mm |

@@ -813,7 +813,7 @@
   },
   {
    "title": "Connettori sul retro",
-   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.\nXT60 da fuori con due viti M3 × 12 cilindriche, dadi M3 dentro.",
+   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.\nXT60 da fuori con due viti svasate M3 × 14, dadi M3 dentro.\nÈ femmina: sul cavo dell'alimentatore va un XT60 maschio. Collega e scollega solo ad alimentatore spento.\nPortafusibile: il + dell'XT60 va sul contatto in punta, quello laterale va al relè.",
    "moves": [
     {
      "add": "xt60",

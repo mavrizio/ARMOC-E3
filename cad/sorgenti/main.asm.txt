@@ -101,7 +101,7 @@ assembly "Braccio palettizzatore" {
   use leg_s = part("screw_round.part", length: 16 mm, copies: 8)
   use leg_i = part("insert.part", length: 5.7 mm, drop: 9.5 mm, copies: 8)
   use turn_motor_s = part("screw_round.part", length: 8 mm, copies: 4)
-  use xt_s = part("screw_cyl.part", copies: 2)
+  use xt_s = part("screw_flat.part", length: 14 mm, copies: 2)
   use xt_n = part("nut.part", drop: 7.2 mm, copies: 2)
   use fan_s = part("screw_round.part", length: 16 mm, copies: 4)
   use fan_n = part("nut.part", drop: 14 mm, copies: 4)
