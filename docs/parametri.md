@@ -146,4 +146,6 @@ Piedinatura proposta per l'ESP32-C3, da confermare nel firmware:
 | ADXL345, fori dal bordo | 2,6 mm | da foto, da misurare |
 | Servo S03N | vedi montaggio | corpo e disco misurati; fori delle alette **provati** nelle asole del corpo pinza |
 | Pignone sul disco del servo | 4 fori a 7,4 mm dal centro | **provato sul pezzo**, 29 dicembre 2026: calza e i fori coincidono |
-| Foro XT60 | vedi montaggio | misure tipiche, da controllare |
+| Foro XT60E | 19,4 × 12,1 mm, viti M3 a 25 mm | connettore **misurato** il 31 dicembre 2026: flangia 34,3 × 15,8 × 3,2, corpo 18,9 × 11,6, fori 3,3 mm |
+| Portafusibile | foro 12,4 mm, cappuccio 16, dado 17 | **ipotesi, da misurare** |
+| Zoccolo del relè, ponticello ESP32, ADXL345 | vedi sopra e V1.1 | **da misurare** prima di montarli |

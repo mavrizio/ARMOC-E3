@@ -30,6 +30,7 @@ Stampali in quest'ordine: il primo piatto serve a provare gli accoppiamenti.
 | [`18_ponticello_esp32`](A1_mini/18_ponticello_esp32.3mf) | ponticello ESP32 V1.1 | no | 1 g |
 | [`19_colonnina_provvisoria`](A1_mini/19_colonnina_provvisoria.3mf) | 2 colonnine M5 provvisorie (una di scorta) | no | 2 g |
 | [`20_rinforzi_base`](A1_mini/20_rinforzi_base.3mf) | 2 rinforzi da incollare negli angoli dietro, solo per la base stampata prima del 31 dicembre 2026 | no | 11 g |
+| [`21_dima_e_piastrina_xt60`](A1_mini/21_dima_e_piastrina_xt60.3mf) | dima di taglio e piastrina interna per l'XT60, solo per la base stampata prima del 31 dicembre 2026 | no | 3 g |
 
 Totale circa 1494 g, senza supporti e scarti.
 
@@ -48,6 +49,8 @@ Totale circa 1494 g, senza supporti e scarti.
 - **Piatto 16 (o K2)**: la ventola è 3,4 mm più in alto, sopra la zavorra, e il finecorsa di rotazione 1,3 mm. Le versioni precedenti vanno rifatte. Dal 30 dicembre 2026 la griglia ha sei file di feritoie più corte, che non toccano più i fori delle viti, con una barretta centrale.
 - **Piatto 17**: mensola del relè, rifatta il 29 dicembre 2026. Il lato destro ha un'apertura da 22,4 mm per la guida in rilievo della linguetta (21 mm), con due angoli corti che fermano il relè. Nella prima versione la guida poggiava sugli angoli. I fori sono gli stessi: il fondo non cambia. Il piatto K1 la contiene già aggiornata, `A1_mini_completo` no.
 - **Staffa del finecorsa** (piatto 03): ha ora un po' di gioco per le teste delle viti. È alta 31 mm su una base stretta, aggiungi un brim.
+- **31 dicembre 2026**: base con angoli posteriori pieni, foro dell'XT60 sul connettore vero e prefori da 2,5 mm; montante (04, 04b) e staffa del finecorsa (03) con asole per viti M3. Le stampe precedenti si adattano: vedi [`modifiche_v1.1.md`](../../docs/modifiche_v1.1.md).
+- **`A1_mini_completo` e `Kobra_X_Completo` sono superati**: contengono pezzi vecchi. Stampa solo dai singoli piatti.
 
 ## Kobra X, 260 × 260 mm
 

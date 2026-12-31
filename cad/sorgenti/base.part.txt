@@ -8,8 +8,8 @@ part "Base" {
   param wall = 4 mm in 3..6 mm "Spessore pareti"
   // why: cuscinetti 6808-2RS, 40 x 52 x 7 mm
   param bearing_d = 52.1 mm in 51.8..52.5 mm "Sede cuscinetti rotazione"
-  param xt_w = 16.6 mm in 15..20 mm "Larghezza foro XT60"
-  param xt_h = 9 mm in 8..14 mm "Altezza foro XT60"
+  param xt_w = 19.4 mm in 19..21 mm "Larghezza foro XT60"
+  param xt_h = 12.1 mm in 11.7..14 mm "Altezza foro XT60"
 
   // Profilo a leggio, faccia frontale inclinata
   sketch side_view on yz { profile = polygon([[-106.375 mm, 7 mm], [68 mm, 7 mm], [68 mm, 100 mm], [-56 mm, 100 mm]]) }
@@ -65,9 +65,10 @@ part "Base" {
   panel_inserts = cut(panel_insert_plan, depth: 10.5 mm)
 
   // Retro: alimentazione, fusibile e ventola
+  // why: XT60E misurato dal vero: corpo 18,9 x 11,6 mm, fori M3 a 25 mm, piu 0,5 mm di gioco
   sketch xt_plan on body.back { slot60 = rect(xt_w, xt_h, center: [-12 mm, 32 mm], corner: 1 mm) }
   xt_opening = cut(xt_plan, depth: 5 mm)
-  xt_screws = hole(body.back, at: [[-22.25 mm, 32 mm], [-1.75 mm, 32 mm]], d: 2.8 mm, depth: 5 mm)
+  xt_screws = hole(body.back, at: [[-24.5 mm, 32 mm], [0.5 mm, 32 mm]], d: 3.3 mm, depth: 5 mm)
   fuse_hole = hole(body.back, at: [15 mm, 32 mm], d: 12.4 mm, depth: 5 mm)
   // why: ventola 3,4 mm piu in alto, sopra la zavorra arretrata
   let fan_z = 43.4 mm
@@ -99,8 +100,8 @@ part "Base" {
   sketch switch_posts_plan on posts_at { posts_area = rect(6.4 mm, 9 mm, center: [-8.2 mm, 0], corner: 1 mm) + rect(6.4 mm, 9 mm, center: [8.2 mm, 0], corner: 1 mm) }
   switch_posts = extrude(switch_posts_plan, 5 mm)
   frame switch_floor = place(origin: [-56.280 mm, 31.712 mm, 62.5 mm], z: [0, 0, -1], x: [0.49090, 0.87121, 0])
-  // Fori pilota: la vite M2.5 si fa il filetto
-  sketch switch_dots on switch_floor { pilots = circle(d: 2.1 mm, center: [-7.5 mm, 0]) + circle(d: 2.1 mm, center: [7.5 mm, 0]) }
+  // Fori pilota: la vite M3 si fa il filetto
+  sketch switch_dots on switch_floor { pilots = circle(d: 2.5 mm, center: [-7.5 mm, 0]) + circle(d: 2.5 mm, center: [7.5 mm, 0]) }
   switch_pilots = cut(switch_dots, depth: 11 mm)
 
   // why: si stampa capovolta, piano superiore sul piatto

@@ -1,6 +1,6 @@
 {
- "title": "Strappo della cinghia",
- "format": "5.160",
+ "title": "Strappo della cinghia (edited)",
+ "format": "5.161",
  "target": 2,
  "maxDeflection": "0.5 mm",
  "body": "clamps[0]",
@@ -11,11 +11,11 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1v4ffk42166136261;axis=z;parts=0k03q,1,0 155qd,2,0 232r6,2,0 2blx4,1,0 2exv5,3,0 2hyzw,1,0 3iw6r,3,0 3zzpo,2,1 40t0x,1,0 48azf,1,0 4h9r5,1,0 4lt13,2,0 56l8h,1,0 5ljes,9,0 5r9a5,1,0 5tj6w,1,0 6q8um,1,0 7g9nl,1,0 7uqs8,2,1 81ajn,3,0 8fuu8,1,0 8xzi1,2,0 991gl,1,0 9n1a6,30,2 ac2iu,8,0 bd1yz,1,0 cie9w,4,0 cj2mt,10,0 djetd,1,0 ek91l,1,0 fh292,1,0 gzcab,4,0 h1tgr,1,0 ic7df,1,0 ipuna,1,0 jgupf,48,0 ji8wt,6,0 kavqg,1,0 kdhmc,1,0 kjl90,2,0 kp6z4,6,0 kroi0,1,0 lb1tb,2,0 lj373,1,0 ls23s,15,0 m8o8z,1,0 mo44u,1,0 mpvj2,1,0 mrqp3,1,1 nje2c,1,0 nkvge,2,0 npji3,1,0 o15ei,1,0 ojxsz,1,0 ow00m,4,0 ozsqy,2,0 qx0xy,3,0 ro9hh,1,0 roq1i,1,0 rrmd8,3,0 ryhdy,1,0 sklzg,4,0 sv87v,2,0 tp2r7,1,0 vl0gx,1,0 we4p2,2,0 wi3sj,64,2 wz857,1,0 xmy3z,8,0 xuwu1,2,0 y2u18,1,0 ya8t3,1,0 z4rq9,1,0;3zzpo:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;7uqs8:contact=-19.45,19.45,-19.45,19.45 -5,5,0.5,5 27.886,38.2,27.886,38.2;9n1a6:contact=-19.45,19.45,-6.295,0.705,-0.7,6.3 -5,5,-2.799,-2.799,2.799,2.799 27.886,38.2,27.886,27.886,38.2,38.2;mrqp3:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;wi3sj:contact=-19.45,19.45,-5.498,1.502,-1.5,5.5 -5,5,-1.999,-1.999,1.999,1.999 27.886,38.2,27.886,27.886,30.8,30.8;mrqp3:material=PETG;9n1a6:material=304 stainless;400 N mm * 4 * 0.8 / 10.19 mm @  @ 400*4*0.8/10.19=125.6133;clamps.thick @ clamps.thick:mm1:6 @ clamps.thick=6;clamps.width @ clamps.width:mm1:10 @ clamps.width=10;mrqp3:layout=4500,0,0.6,-4.3,-0.3,38.9,10,10.3;7uqs8:layout=29300,47.5,13.9,-39.5,-31.8,38.9,10,10.3;3zzpo:layout=13100,39.5,-4.5,-39.5,-18.4,38.9,10,10.3;ya8t3:layout=0,0,0,-79,0,38.9,10,10.3;#=1elgip3",
-  "touches": "0=1;0:mrqp3=1;0:9n1a6=1;1=1;1:mrqp3=0.43;1:9n1a6=1;2=1;2:mrqp3=1;2:7uqs8=1;2:3zzpo=1;3=1;3:mrqp3=1;3:7uqs8=1;3:3zzpo=1;4=1;4:mrqp3=1;4:7uqs8=1;4:3zzpo=1;5=1;5:mrqp3=1;5:7uqs8=1;5:3zzpo=1",
+  "loads": "source=dtrzyba2166136261;axis=z;parts=0k03q,1,0 155qd,2,0 232r6,2,0 2blx4,1,0 2exv5,3,0 2hyzw,1,0 3iw6r,2,0 3zzpo,2,1 40t0x,1,0 48azf,1,0 4h9r5,1,0 4lt13,2,0 56l8h,1,0 5ljes,9,0 5r9a5,1,0 5tj6w,1,0 6q8um,1,0 7g9nl,1,0 7uqs8,2,1 81ajn,3,0 8fuu8,1,0 8xzi1,2,0 991gl,1,0 9n1a6,30,2 ac2iu,8,0 bd1yz,1,0 cie9w,4,0 cj2mt,10,0 djetd,1,0 ek91l,1,0 fh292,1,0 gzcab,10,0 h1tgr,1,0 ic7df,1,0 ipuna,1,0 jgupf,48,0 kavqg,1,0 kdhmc,1,0 kjl90,2,0 kp6z4,6,0 kroi0,1,0 lb1tb,2,0 lj373,1,0 ls23s,15,0 m8o8z,1,0 mo44u,1,0 mpvj2,1,0 mrqp3,1,1 nje2c,1,0 nkvge,2,0 npji3,1,0 o15ei,1,0 ojxsz,1,0 ow00m,4,0 ozsqy,2,0 qx0xy,3,0 ro9hh,1,0 roq1i,1,0 rrmd8,3,0 ryhdy,1,0 sv87v,2,0 tp2r7,1,0 vl0gx,1,0 we4p2,2,0 wi3sj,64,2 wz2l8,1,0 wz857,1,0 xmy3z,8,0 xuwu1,2,0 y2u18,1,0 ya8t3,1,0 ygmpz,8,0 z4rq9,1,0;3zzpo:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;7uqs8:contact=-19.45,19.45,-19.45,19.45 -5,5,0.5,5 27.886,38.2,27.886,38.2;9n1a6:contact=-19.45,19.45,-6.295,0.705,-0.7,6.3 -5,5,-2.799,-2.799,2.799,2.799 27.886,38.2,27.886,27.886,38.2,38.2;mrqp3:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;wi3sj:contact=-19.45,19.45,-5.497,1.503,-1.5,5.5 -5,5,-1.999,-1.999,1.999,1.999 27.886,38.2,27.886,27.886,30.8,30.8;mrqp3:material=PETG;9n1a6:material=304 stainless;400 N mm * 4 * 0.8 / 10.19 mm @  @ 400*4*0.8/10.19=125.6133;clamps.thick @ clamps.thick:mm1:6 @ clamps.thick=6;clamps.width @ clamps.width:mm1:10 @ clamps.width=10;mrqp3:layout=4500,0,0.6,-4.3,-0.3,38.9,10,10.3;7uqs8:layout=29300,47.5,13.9,-39.5,-31.8,38.9,10,10.3;3zzpo:layout=13100,39.5,-4.5,-39.5,-18.4,38.9,10,10.3;ya8t3:layout=0,0,0,-79,0,38.9,10,10.3;#=by3drp",
+  "touches": "0=1;0:mrqp3=1;0:9n1a6=1;1=1;1:mrqp3=0.42;1:9n1a6=1;2=1;2:mrqp3=1;2:7uqs8=1;2:3zzpo=1;3=0;4=1;4:mrqp3=1;4:3zzpo=1;5=1;5:mrqp3=1;5:7uqs8=1;5:3zzpo=1",
   "strength": "formed=",
-  "answer": "source=dy3fn3z2166136261;axis=z;solid=2249668669;strength=4211618530;up=[-0.97,0,0.242];asked=328528770;seconds=5",
-  "edges": "kmufrl=x 8.61~8.61 -16.1~16.1 median max0:5.2 max:16.1,y 0~0 -5~5 median min0:-1.7 max:5,z 31.03~31.03 27.89~32.2 near max:32.2 min:27.89|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;w1jagr=x 11.54~11.54 -16.1~16.1 near max:16.1 max0:5.2,y 0~0 -5~5 middle min:-5 max:5,z 30.06~30.06 27.89~32.2 middle max:32.2 min:27.89|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;7t50me=x 14.37~14.37 -16.1~16.1 near max:16.1 max0:5.2,y 0~0 -5~5 middle min:-5 max:5,z 28.82~28.82 27.89~32.2 near min:27.89 max:32.2|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;18c3wr4=x -11.54~-11.54 -16.1~16.1 near min:-16.1 min0:-5.2,y 0~0 -5~5 middle min:-5 max:5,z 30.06~30.06 27.89~32.2 middle max:32.2 min:27.89|screws hole [0,0,1] from [-5.2,-1.7,31.78] to [-1.8,1.7,36.7] 0t7z-m3x4-300-j26u-@p8lg"
+  "answer": "source=dm90eay2166136261;axis=z;solid=2249668669;strength=4211618530;up=[-0.97,0,0.242];asked=2734244083;seconds=3",
+  "edges": "kmufrl=x 8.61~8.61 -16.1~16.1 median max0:5.2 max:16.1,y 0~0 -5~5 median min0:-1.7 max:5,z 31.03~31.03 27.89~32.2 near max:32.2 min:27.89|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;oinws6=x 17.99~17.99 7.35~19.45 near max:19.45 min0:16.1,y -0.08~-0.08 -3.2~3.2 middle min:-3.2 max:3.2,z 34.49~34.49 33.69~38.2 near min:33.69 max:38.2|block flat [0.87,0,-0.5] from [16.1,-5,27.89] to [19.45,5,33.69] 0t7z-lpm3-110-@3zh2;p2htks=x -17.85~-17.85 -19.45~-16.1 middle min:-19.45 max:-16.1,y -4.52~-4.52 -5~5 near min:-5 min0:-3.2,z 30.92~30.92 27.89~33.69 middle max:33.69 min:27.89|block convex [0,-1,0] from [-19.45,-3.2,33.69] to [-7.35,3.2,38.2] 0t7z-m3x4-107-15e8-@df1p;ffdeyp=x -13.79~-13.79 -18.55~18.55 near max0:-16.1 min1:16.1,y 5~5 5~5 near min:5 min:5,z 29.7~29.7 27.89~37.1 near min:27.89 max:37.1|block flat [-0.87,0,-0.5] from [-19.45,-5,27.89] to [-16.1,5,33.69] 0t7z-lpm3-110-@kjmc|block flat [0.87,0,-0.5] from [16.1,-5,27.89] to [19.45,5,33.69] 0t7z-lpm3-110-@3zh2"
  },
  "partBox": [
   [-19.45,-5,27.89],
@@ -49,31 +49,32 @@
    "supports": false
   },
   {
-   "name": "Cinghia, capo in tiro 2",
    "faces": [
-    "block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc"
+    "block convex [0,-1,0] from [7.35,-3.2,33.69] to [19.45,3.2,38.2] 0t7z-s0yb-107-wmlj-@df1p"
    ],
-   "spot": ["11.54 mm",0,"30.06 mm"],
-   "force": ["11.8 N",0,"30.8 N"],
+   "spot": ["17.99 mm","-0.08 mm","34.49 mm"],
+   "force": ["0.0857809346 N","-0.225040998 N","0.752394963 N"],
    "supports": false
   },
   {
-   "name": "Cinghia, capo in tiro 3",
    "faces": [
-    "block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc"
+    "block flat [-0.87,0,-0.5] from [-19.45,-5,27.89] to [-16.1,5,33.69] 0t7z-lpm3-110-@kjmc"
    ],
-   "spot": ["14.37 mm",0,"28.82 mm"],
-   "force": ["14.7 N",0,"29.5 N"],
+   "spot": ["-17.85 mm","-4.52 mm","30.92 mm"],
+   "force": ["0.559514878 N","0.435642631 N","0.348222055 N"],
    "supports": false
   },
   {
-   "name": "Cinghia, capo lento",
    "faces": [
-    "block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc"
+    "block flat [0,1,0] from [-18.55,5,27.89] to [18.55,5,37.1] 0t7z-lpm3-52-@lbxk"
    ],
-   "spot": ["-11.54 mm",0,"30.06 mm"],
+   "spot": ["-13.79 mm","5 mm","29.7 mm"],
    "force": ["-7.2 N",0,"18.7 N"],
    "supports": false
   }
- ]
+ ],
+ "original": {
+  "mark": 1174011190,
+  "setup": "{\"title\":\"Strappo della cinghia\",\"target\":2,\"maxDeflection_mm\":0.5,\"partBox\":[[-19.45,-5,27.89],[19.45,5,38.2]],\"partUp\":[-0.97,0,0.242],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Vite 1\",\"faces\":[\"screws concave [0,0,1] from [-6.7,-3.2,36.7] to [-0.3,3.2,38.2] 0t7z-m3x4-79-yd7w-@3a27\"]},{\"name\":\"Vite 2\",\"faces\":[\"screws concave [0,0,1] from [0.3,-3.2,36.7] to [6.7,3.2,38.2] 0t7z-s0yb-79-po91-@mot2\"]}],\"forces\":[{\"name\":\"Cinghia, capo in tiro 1\",\"faces\":[\"block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc\"],\"spot\":[8.61,0,31.03],\"newtons\":[9.1,0,32.8],\"supports\":false},{\"name\":\"Cinghia, capo in tiro 2\",\"faces\":[\"block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc\"],\"spot\":[11.54,0,30.06],\"newtons\":[11.8,0,30.8],\"supports\":false},{\"name\":\"Cinghia, capo in tiro 3\",\"faces\":[\"block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc\"],\"spot\":[14.37,0,28.82],\"newtons\":[14.7,0,29.5],\"supports\":false},{\"name\":\"Cinghia, capo lento\",\"faces\":[\"block concave [0,-1,0] from [-16.1,-5,27.89] to [16.1,5,32.2] 0t7z-lpm3-99-@fkvc\"],\"spot\":[-11.54,0,30.06],\"newtons\":[-7.2,0,18.7],\"supports\":false}],\"madeFor\":{\"loads\":\"source=d1v4ffk42166136261;axis=z;parts=0k03q,1,0 155qd,2,0 232r6,2,0 2blx4,1,0 2exv5,3,0 2hyzw,1,0 3iw6r,3,0 3zzpo,2,1 40t0x,1,0 48azf,1,0 4h9r5,1,0 4lt13,2,0 56l8h,1,0 5ljes,9,0 5r9a5,1,0 5tj6w,1,0 6q8um,1,0 7g9nl,1,0 7uqs8,2,1 81ajn,3,0 8fuu8,1,0 8xzi1,2,0 991gl,1,0 9n1a6,30,2 ac2iu,8,0 bd1yz,1,0 cie9w,4,0 cj2mt,10,0 djetd,1,0 ek91l,1,0 fh292,1,0 gzcab,4,0 h1tgr,1,0 ic7df,1,0 ipuna,1,0 jgupf,48,0 ji8wt,6,0 kavqg,1,0 kdhmc,1,0 kjl90,2,0 kp6z4,6,0 kroi0,1,0 lb1tb,2,0 lj373,1,0 ls23s,15,0 m8o8z,1,0 mo44u,1,0 mpvj2,1,0 mrqp3,1,1 nje2c,1,0 nkvge,2,0 npji3,1,0 o15ei,1,0 ojxsz,1,0 ow00m,4,0 ozsqy,2,0 qx0xy,3,0 ro9hh,1,0 roq1i,1,0 rrmd8,3,0 ryhdy,1,0 sklzg,4,0 sv87v,2,0 tp2r7,1,0 vl0gx,1,0 we4p2,2,0 wi3sj,64,2 wz857,1,0 xmy3z,8,0 xuwu1,2,0 y2u18,1,0 ya8t3,1,0 z4rq9,1,0;3zzpo:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;7uqs8:contact=-19.45,19.45,-19.45,19.45 -5,5,0.5,5 27.886,38.2,27.886,38.2;9n1a6:contact=-19.45,19.45,-6.295,0.705,-0.7,6.3 -5,5,-2.799,-2.799,2.799,2.799 27.886,38.2,27.886,27.886,38.2,38.2;mrqp3:contact=-19.45,19.45,-19.45,19.45 -5,5,-5,5 27.886,38.2,27.886,38.2;wi3sj:contact=-19.45,19.45,-5.498,1.502,-1.5,5.5 -5,5,-1.999,-1.999,1.999,1.999 27.886,38.2,27.886,27.886,30.8,30.8;mrqp3:material=PETG;9n1a6:material=304 stainless;400 N mm * 4 * 0.8 / 10.19 mm @  @ 400*4*0.8/10.19=125.6133;clamps.thick @ clamps.thick:mm1:6 @ clamps.thick=6;clamps.width @ clamps.width:mm1:10 @ clamps.width=10;mrqp3:layout=4500,0,0.6,-4.3,-0.3,38.9,10,10.3;7uqs8:layout=29300,47.5,13.9,-39.5,-31.8,38.9,10,10.3;3zzpo:layout=13100,39.5,-4.5,-39.5,-18.4,38.9,10,10.3;ya8t3:layout=0,0,0,-79,0,38.9,10,10.3;#=1elgip3\",\"touches\":\"0=1;0:mrqp3=1;0:9n1a6=1;1=1;1:mrqp3=0.43;1:9n1a6=1;2=1;2:mrqp3=1;2:7uqs8=1;2:3zzpo=1;3=1;3:mrqp3=1;3:7uqs8=1;3:3zzpo=1;4=1;4:mrqp3=1;4:7uqs8=1;4:3zzpo=1;5=1;5:mrqp3=1;5:7uqs8=1;5:3zzpo=1\",\"edges\":\"kmufrl=x 8.61~8.61 -16.1~16.1 median max0:5.2 max:16.1,y 0~0 -5~5 median min0:-1.7 max:5,z 31.03~31.03 27.89~32.2 near max:32.2 min:27.89|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;w1jagr=x 11.54~11.54 -16.1~16.1 near max:16.1 max0:5.2,y 0~0 -5~5 middle min:-5 max:5,z 30.06~30.06 27.89~32.2 middle max:32.2 min:27.89|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;7t50me=x 14.37~14.37 -16.1~16.1 near max:16.1 max0:5.2,y 0~0 -5~5 middle min:-5 max:5,z 28.82~28.82 27.89~32.2 near min:27.89 max:32.2|screws hole [0,0,1] from [1.8,-1.7,31.78] to [5.2,1.7,36.7] 0t7z-s0yb-300-2z5p-@qtuz;18c3wr4=x -11.54~-11.54 -16.1~16.1 near min:-16.1 min0:-5.2,y 0~0 -5~5 middle min:-5 max:5,z 30.06~30.06 27.89~32.2 middle max:32.2 min:27.89|screws hole [0,0,1] from [-5.2,-1.7,31.78] to [-1.8,1.7,36.7] 0t7z-m3x4-300-j26u-@p8lg\"},\"format\":\"5.161\"}"
+ }
 }

@@ -11,7 +11,7 @@ part "Staffa finecorsa gomito" {
   // Appoggi e asole: si regola il punto di scatto
   sketch pad_view on yz(37 mm) { pads = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 7 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 7 mm) }
   pads = extrude(pad_view, 3.4 mm, down: true)
-  sketch slot_view on yz(41 mm) { slots = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 2.8 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 2.8 mm) }
+  sketch slot_view on yz(41 mm) { slots = slot(from: [-34.905 mm, 27.329 mm], to: [-32.905 mm, 30.793 mm], width: 3.3 mm) + slot(from: [-47.895 mm, 34.829 mm], to: [-45.895 mm, 38.293 mm], width: 3.3 mm) }
   slots = cut(slot_view, depth: 9 mm)
   screws = hole(foot.top, at: [[43.4 mm, -28 mm], [43.4 mm, -16 mm]], d: 3.4 mm)
   // Gioco per le teste delle viti: toccavano la parete di 0,05 mm

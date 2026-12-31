@@ -5,7 +5,7 @@ Non è ancora stata provata su un esemplare reale: dove qualcosa non torna, fida
 
 > **Attenzione.** Il fungo toglie corrente ai motori e **il braccio scende**, solo rallentato dalle molle.
 > Sostienilo e tieni le mani lontane da aste, cinghie e pulegge. Non collegare o staccare motori con la corrente accesa.
-> Fai controllare progetto e cablaggio a una persona qualificata prima dell'uso.
+> Prima di dare corrente segui le prove dei passi 44–47, con la mano sul fungo.
 
 ![Interno della base](img/interno_base.png)
 
@@ -15,7 +15,7 @@ Non è ancora stata provata su un esemplare reale: dove qualcosa non torna, fida
 Prima di stampare confronta col calibro:  
 fori display 88 mm × 65 mm; dal circuito alla faccia dell'LCD, poco meno di 9,3 mm.  
 Servo: fori delle alette 49 mm × 10 mm, corpo 40 mm × 20 mm.  
-Foro XT60: 16,6 mm × 9 mm.  
+Foro XT60: 19,4 mm × 12,1 mm, viti M3 a 25 mm (misurato sul connettore vero).  
 Correggi le misure diverse nella scheda Editor.  
 Finecorsa: punta della leva a 23,2 mm dai fori. Convertitore: fori 30,6 mm × 16,3 mm.  
 ESP32-C3 SuperMini: circuito 22,5 mm × 18 mm, spesso 1,2 mm. ADXL345: fori dal bordo 2,6 mm.  
@@ -85,8 +85,7 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 14 | Vite M3 × 10 a testa bombata |
 | 19 | Vite M3 × 16 a testa bombata |
 | 8 / 18 / 4 | Vite M3 svasata × 8 / × 14 / × 16 |
-| 4 | Vite M3 × 12 a testa cilindrica (corona del riduttore al motore) |
-| 8 | Vite M2.5 × 12 a testa cilindrica, con 6 dadi (finecorsa e connettore XT60) |
+| 12 | Vite M3 × 12 a testa cilindrica (4 corona dei riduttori, 6 finecorsa, 2 connettore XT60) |
 | 2 / 1 / 3 / 3 / 1 | Vite M5 a testa bombata × 12 / × 14 / × 20 / × 30 / × 40 |
 | 1 / 2 | Vite M5 svasata × 14 / × 30 |
 | 8 | Dado M5 autobloccante |
@@ -100,7 +99,7 @@ Anche il **pignone del servo** è provato (29 dicembre 2026): va bene e i quattr
 | 2 + 2 | Vite ad occhiello M4 × 10 e inserto a caldo M4 × 6, diametro esterno 6, foro 5,6 mm |
 | 1 | Molla di trazione della spalla, 0,8 × 8 × 30 mm (filo × esterno × lunghezza), circa 0,5 N/mm, allungabile fino a 70 mm |
 | 1 | Molla di trazione del gomito, 0,9 × 8 × 45 mm, circa 0,6 N/mm, allungabile fino a 90 mm |
-| 4 | Dado M3 (ventola) |
+| 10 | Dado M3 (4 ventola, 4 finecorsa, 2 connettore XT60) |
 | 1 | Piatto in acciaio S235 40 × 15 mm, lungo 90 mm (zavorra) |
 | 4 | Piedino in gomma adesivo 12 × 4 mm |
 
@@ -202,13 +201,13 @@ Otto 625: due per asta e due nella punta dell'avambraccio, con in mezzo il dista
 ### 7. Montante e finecorsa sul piatto
 
 Tre viti M3 × 16 da sotto: dopo, la base le copre.  
-Finecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M2.5 × 12 e dadi, a metà asola.  
+Finecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M3 × 12 cilindriche e dadi, a metà asola.  
 Avvita i due occhielli M4.
 
 ### 8. Ventola, fermo e finecorsa sulla base
 
 Prima la ventola, dall'interno, con l'aria che soffia fuori: viti M3 × 16 da fuori, dadi dentro. Dopo, il finecorsa ne coprirebbe uno.  
-Finecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.  
+Finecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M3 × 12 cilindriche: si fanno il filetto, senza forzare.  
 Fermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.
 
 ### 9. Infila il piatto nella base
@@ -230,7 +229,9 @@ La cinghia deve flettere di circa 2 mm.
 
 ### 12. Connettori sul retro
 
-Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.
+Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.  
+XT60 da fuori con due viti M3 × 12 cilindriche, dadi M3 dentro.  
+Sulla base stampata prima del 31 dicembre 2026 monta dietro la parete la piastrina del piatto 21.
 
 ### 13. Riduttori e motori fuori dalle guance
 

@@ -110,11 +110,6 @@
    "count": 4
   },
   {
-   "name": "Viti M2.5 × 12 e dadi M2.5",
-   "note": "Per il connettore XT60",
-   "count": 2
-  },
-  {
    "name": "Rondelle di spessore 8 × 12 × 1 mm",
    "note": "Se non vuoi tagliare dal tubetto i due distanziali da 1 mm",
    "count": 2
@@ -608,7 +603,7 @@
   },
   {
    "title": "Montante e finecorsa sul piatto",
-   "note": "Tre viti M3 × 16 da sotto: dopo, la base le copre.\nFinecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M2.5 × 12 e dadi, a metà asola.\nAvvita i due occhielli M4.",
+   "note": "Tre viti M3 × 16 da sotto: dopo, la base le copre.\nFinecorsa della spalla sulla linguetta e quello del gomito sulla staffa: viti M3 × 12 cilindriche e dadi, a metà asola.\nAvvita i due occhielli M4.",
    "moves": [
     {
      "add": "post",
@@ -664,8 +659,8 @@
     },
     {
      "add": [
-      "switch_n[2]",
-      "switch_n[3]"
+      "switch_n_e[0]",
+      "switch_n_e[1]"
      ],
      "on": "bracket",
      "from": "+x",
@@ -695,7 +690,7 @@
   },
   {
    "title": "Ventola, fermo e finecorsa sulla base",
-   "note": "Prima la ventola, dall'interno, con l'aria che soffia fuori: viti M3 × 16 da fuori, dadi dentro. Dopo, il finecorsa ne coprirebbe uno.\nFinecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M2.5 × 12: si fanno il filetto, senza forzare.\nFermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.",
+   "note": "Prima la ventola, dall'interno, con l'aria che soffia fuori: viti M3 × 16 da fuori, dadi dentro. Dopo, il finecorsa ne coprirebbe uno.\nFinecorsa sotto il piano, componenti in giù e leva verso il centro. Due viti M3 × 12 cilindriche: si fanno il filetto, senza forzare.\nFermo con due viti svasate M3 × 8. Inserisci già il cavo del finecorsa.",
    "moves": [
     {
      "add": "fan",
@@ -818,12 +813,26 @@
   },
   {
    "title": "Connettori sul retro",
-   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.",
+   "note": "Salda prima 25 cm di cavo su XT60 e portafusibile: rosso sul +, nero sul –.\nXT60 da fuori con due viti M3 × 12 cilindriche, dadi M3 dentro.",
    "moves": [
     {
      "add": "xt60",
      "on": "base",
      "from": "+y"
+    },
+    {
+     "add": "xt_s",
+     "on": "base",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "xt_n",
+     "on": "xt60",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
     },
     {
      "add": "fuse",

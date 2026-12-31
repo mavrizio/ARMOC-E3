@@ -17,7 +17,7 @@ part "Montante centrale" {
   tab = extrude(tab_view, 3.5 mm)
   sketch pad_view on yz(6 mm) { pads = slot(from: [34.283 mm, 109.457 mm], to: [38.147 mm, 108.421 mm], width: 7 mm) + slot(from: [38.166 mm, 123.945 mm], to: [42.029 mm, 122.910 mm], width: 7 mm) }
   pads = extrude(pad_view, 3.5 mm, down: true)
-  sketch slot_view on yz(9 mm) { tab_slots = slot(from: [34.283 mm, 109.457 mm], to: [38.147 mm, 108.421 mm], width: 2.8 mm) + slot(from: [38.166 mm, 123.945 mm], to: [42.029 mm, 122.910 mm], width: 2.8 mm) }
+  sketch slot_view on yz(9 mm) { tab_slots = slot(from: [34.283 mm, 109.457 mm], to: [38.147 mm, 108.421 mm], width: 3.3 mm) + slot(from: [38.166 mm, 123.945 mm], to: [42.029 mm, 122.910 mm], width: 3.3 mm) }
   tab_slots = cut(slot_view, depth: 8 mm)
   sketch right_plan on head.end { right_ring = circle(d: bearing_d, center: [47.6 mm, 82 mm]) }
   right_seat = cut(right_plan, depth: 7 mm)

@@ -1,18 +1,20 @@
 partdown 3
 part "Ingresso XT60" {
-  // rough: sagoma indicativa, da confrontare con il pezzo comprato
+  // why: flangia 34,3 x 15,8 x 3,2, corpo 18,9 x 11,6, interasse 25 e fori 3,3 mm misurati dall'utente
+  // rough: bocca davanti e sporgenza dietro stimate, non misurate
   color "#f2c230"
   mass 8 g
   bought
-  designation "Connettore XT60 maschio da pannello (XT60E-M) con 2 viti M2.5"
-  sketch flange_plan on xy { flange_shape = rect(27 mm, 12 mm, corner: 3 mm) }
-  flange = extrude(flange_plan, 2 mm)
-  ears = hole(flange.end, at: [[-10.25 mm, 0], [10.25 mm, 0]], d: 2.7 mm)
+  designation "Connettore XT60 maschio da pannello (XT60E-M) con 2 viti M3"
+  sketch flange_plan on xy { flange_shape = rect(34.3 mm, 15.8 mm, corner: 3 mm) }
+  flange = extrude(flange_plan, 3.2 mm)
+  ears = hole(flange.end, at: [[-12.5 mm, 0], [12.5 mm, 0]], d: 3.3 mm)
   sketch shell_plan on flange.end { shell_shape = polygon([[-7.8 mm, -4 mm], [5.4 mm, -4 mm], [7.8 mm, -1.6 mm], [7.8 mm, 1.6 mm], [5.4 mm, 4 mm], [-7.8 mm, 4 mm]]) }
   mouth = extrude(shell_plan, 8 mm)
   sketch well_plan on mouth.end { well_shape = polygon([[-6.6 mm, -2.9 mm], [4.8 mm, -2.9 mm], [6.7 mm, -1 mm], [6.7 mm, 1 mm], [4.8 mm, 2.9 mm], [-6.6 mm, 2.9 mm]]) }
   well = cut(well_plan, depth: 7 mm)
-  sketch back_plan on xy(0.5 mm) { back_shape = rect(15.8 mm, 8.2 mm) }
+  sketch back_plan on xy(0.5 mm) { back_shape = rect(18.9 mm, 11.6 mm, corner: 1 mm) }
   back_body = extrude(back_plan, 9 mm, down: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(ears, at: flange.end)
 }

@@ -13,8 +13,8 @@ in 3D: un braccio palettizzatore a 3 assi con pinza.
 
 | Parte | Stato |
 |---|---|
-| Firmware di banco | v0.3.0, prova un motore alla volta |
-| Meccanica | progettata e verificata al calcolatore, **primi provini stampati e provati** |
+| Firmware di banco | v0.4.2, provato sulla Creality 4.2.7: motori, finecorsa e servo |
+| Meccanica | V1.0 stampata quasi tutta e in montaggio; correzioni in [`docs/modifiche_v1.1.md`](docs/modifiche_v1.1.md) |
 | Riduttori 4:1 | in montaggio, da provare al banco |
 | Firmware del braccio | da scrivere |
 
@@ -27,7 +27,7 @@ in 3D: un braccio palettizzatore a 3 assi con pinza.
 - ESP32-C3 e due ADXL345 per misurare inclinazione e vibrazioni
 
 > Senza corrente il braccio scende, solo rallentato dalle molle. Le verifiche sono stime al calcolatore:
-> fai controllare progetto e cablaggio a una persona qualificata prima dell'uso.
+> prima di dare corrente segui le prove in [`docs/montaggio.md`](docs/montaggio.md).
 
 ## Cosa c'è nel repository
 
@@ -38,16 +38,19 @@ in 3D: un braccio palettizzatore a 3 assi con pinza.
 | [`cad/sorgenti`](cad/sorgenti/LEGGIMI.md) | Modello parametrico |
 | [`config/braccio.json`](config/braccio.json) | Lunghezze, riduzioni, limiti e pin per il firmware |
 | [`docs/montaggio.md`](docs/montaggio.md) | Materiali, montaggio e cablaggio |
+| [`docs/disegni`](docs/disegni/) | Manuale in PDF: lista ferramenta, tagli, inserti, sequenza di montaggio |
+| [`docs/modifiche_v1.1.md`](docs/modifiche_v1.1.md) | Difetti trovati montando e correzioni |
 | [`docs/parametri.md`](docs/parametri.md) | Cinematica, scelte e verifiche |
 | [`docs/collaudo.md`](docs/collaudo.md) | Collaudo a banco delle schede |
 | [`firmware`](firmware/) | Progetto PlatformIO |
 
 Per iniziare: stampa [`01_provini.3mf`](cad/stampa/A1_mini/01_provini.3mf) e controlla gli accoppiamenti.
 
-## Firmware di banco v0.3.0
+## Firmware di banco v0.4.2
 
-Il progetto PlatformIO è in [firmware](firmware/). Il target è una Creality
-V1.1.5 con ATmega1284P a 16 MHz e pannello originale ST7920 128×64 con encoder.
+Il progetto PlatformIO è in [firmware](firmware/). Funziona su due
+schede, Creality V4.2.7 (`creality_v427`, quella del braccio) e V1.1.5 (`creality_v115`), con il
+pannello originale ST7920 128×64 con encoder.
 Il monitor seriale USB funziona a 115200 baud.
 
 - Ruota l'encoder per scegliere X, Y, Z o E0 e premi per aprire il menu

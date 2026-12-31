@@ -1,0 +1,12 @@
+partdown 3
+part "Vite M3 cilindrica" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4762 M3 x 12"
+  sketch half on xz { half_shape = polygon([[0, -12 mm], [1.45 mm, -12 mm], [1.45 mm, 0], [2.75 mm, 0], [2.75 mm, 3 mm], [0, 3 mm]]) }
+  screw = revolve(half, axis: y)
+  sketch hex_plan on xy(3 mm) { hex_shape = ngon(6, across: 2.5 mm) }
+  hex = cut(hex_plan, depth: 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

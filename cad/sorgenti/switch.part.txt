@@ -13,7 +13,8 @@ part "Finecorsa originale Ender" {
   screw_holes = hole(pcb.top, at: [[-pitch / 2, 0], [pitch / 2, 0]], d: 3.3 mm)
   sketch case_plan on xy(1.5 mm) { case_shape = rect(13.2 mm, 6.6 mm, center: [2.3 mm, 16.4 mm]) }
   case_body = extrude(case_plan, 6.1 mm)
-  sketch plug_plan on xy(1.5 mm) { plug_shape = rect(9.9 mm, 7.6 mm, center: [0, -2.7 mm]) }
+  // why: le viti M3 (testa 5,5 mm) sono state provate dal vero e ci stanno: il connettore non supera 9,5 mm
+  sketch plug_plan on xy(1.5 mm) { plug_shape = rect(9.5 mm, 7.6 mm, center: [0, -2.7 mm]) }
   socket = extrude(plug_plan, 5.9 mm)
   sketch pin_plan on xy(0.1 mm) { pins = repeat(circle(d: 1.4 mm), at: [[-2.5 mm, 2 mm], [0, 2 mm], [2.5 mm, 2 mm], [-3 mm, 10 mm], [2.3 mm, 10 mm], [7.4 mm, 10 mm]]) }
   pins = extrude(pin_plan, 1.6 mm, down: true)
